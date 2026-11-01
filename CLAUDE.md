@@ -65,9 +65,9 @@ If I say "restore" or "go back", restore the file from the newest matching backu
 # STATUS WORDS
 Use exactly these:
 - "Committed": saved on my PC only
-- "Pushed": on GitHub, only after I confirm it
+- "Pushed": on GitHub (you ran git push and it succeeded)
 - "Live": I confirmed it on the site or app
-I push with GitHub Desktop. After every commit, tell me to open GitHub Desktop and click Push origin. Never say "fixed" or "live" unless I confirmed it.
+Push for me: after every commit (the backup commit and the change commit), run git push yourself. If the push fails, tell me in one plain sentence and tell me to open GitHub Desktop and click Push origin. Never say "fixed" or "live" unless I confirmed it.
 
 # SCOPE (every change)
 - Do only what the request says. If it says keep the current look, adjust it, don't redesign it. Never add design decisions I didn't ask for (colors, sizes, effects, layouts).
