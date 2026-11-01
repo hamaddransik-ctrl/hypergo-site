@@ -57,7 +57,7 @@ Before editing any file:
 If I say "restore" or "go back", restore the file from the newest matching backup, or from git history if needed, and show me what changed.
 
 # NEVER DO THESE
-- Never browse or open my live website or app, and never use browser tools. Work only from files in this repo.
+- Browser testing is allowed only to check your own changes, and only like this: as few page reloads as possible (Hyperzod blocks my internet for a while after too many, see reference/notes/README.md), use in-page navigation instead of reloads, never place an order or a purchase, never type a password or sign in, remove any test cart items afterwards, and keep personal data (names, phones, addresses) out of code, notes and screenshots.
 - Never ask me to paste the contents of a Hyperzod box. Each box only holds the loader lines listed in HOW THIS REPO WORKS.
 - Never blame cache, a stale copy or a deploy delay for a fix that didn't work (see WHEN I SAY IT STILL DOESN'T WORK).
 - Never tell me to edit, replace or add a part of a file, prompt or instruction. Always give the complete final version, ready to paste in full.
