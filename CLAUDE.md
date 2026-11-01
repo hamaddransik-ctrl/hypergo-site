@@ -15,10 +15,12 @@ Files and where they load:
 - reference/HyperGo_Hyperzod_Reference.txt: selectors, Hyperzod behavior and known failures. Read it before writing any selector or Hyperzod code. The current repo files are the source of truth, not old comments in it.
 - reference/home.html, reference/store.html, reference/search.html, reference/product.html: saved copies of the real website pages (home, a merchant store, search results for "Burgers", a product page), copied from the browser while logged out. Use them to find real selectors and page structure before writing any CSS or JS for the website. They cover the website only, not the app screens, and are snapshots that can go out of date. If a selector you need isn't in them, ask me for a new copy of that page.
 - backups/: backup copies. Add new ones, never edit or delete existing ones.
+- reference/notes/: what was built so far, what I decided and what is still open (moved from Claude Cowork on 1 Nov 2026). Read reference/notes/README.md at the start of a task, and the note for the screen you are changing.
 - Temporary diagnostics: the hgdiag panel is marked with TEMP-DIAGNOSTIC-START and TEMP-DIAGNOSTIC-END comments. The Eruda tool (secret word hgeruda) is marked with TEMP-ERUDA-START and TEMP-ERUDA-END comments. Never edit or remove either one unless I ask.
 
 Rules:
 - Edit the existing file in place. Never append a second copy of code, and never create a new file unless I ask, because duplicate code creates competing observers and selectors.
+- When a design changes, remove the old design from the code (its JS and its CSS). Never keep old designs in any file.
 - Global code runs on both web and app. Web-only code goes in web-*, app-only code goes in app-*. Never put Web or App code in Global.
 - Some Global CSS is created at runtime by the JS (style IDs like hg-extra-style). When a style change doesn't take effect, check the JS before adding more CSS.
 - If a change needs a new file or a new line in a Hyperzod box, tell me the exact full text to paste and which box it goes in.

@@ -1,0 +1,10 @@
+# Stores near you rows, R-toys reload, photo quality, store tabs on computers (26 Oct 2026)
+
+Commit bf40222 (backups backups/2026-10-26_1626_*, marker 2026-10-26-1658).
+
+1. **Stores near you showed no products** (grey placeholders forever). Cause: the bug sweep (2b27e40) keyed the product cache by language + store, but two readers (fillProducts, storeBlock) still used the store id alone, so the rows never filled. Fixed with one key (menuKey). Tested in the pane: rows fill as you scroll.
+2. **App refreshing on R-toys** (from Search). Found: R-toys product descriptions carry its old website's media: 186 pictures (up to 2539 x 1654, redfanbh.com) and 106 YouTube players; Hyperzod puts every description in the store page, so 48 YouTube players + ~80 big pictures loaded at once (hidden). Likely too much for an iPhone page, so the app reloads (not confirmed on a phone). Fix: their sources are parked (data-hg-src) when Hyperzod receives the products (Vuex subscribe); restored inside the product window (#productInfo). Pane: live YouTube players 48 → 1.
+3. **Blurry product photos in rows**: Hyperzod's small copies are 150 x 150, shown 112–146px wide. Now the small copy shows first and the full photo (800 x 800) replaces it when the picture comes near the screen (Stores near you, Search rows, Little joys, cart "You may also like", store page photos). Not yet checked visually.
+4. **Store tabs on computers**: Filter sat still and the tabs scrolled under its edge ("Jumping Toys" cut). Now Filter rides with the tabs on computers too (option B), a tab chosen off-screen is brought whole to the row's start, and near the start the row goes all the way back. A new Swiper on the same tabs is measured again. The last two tweaks (off-screen check, snap to start) not yet re-tested.
+
+Testing stopped: after many reloads, Hyperzod's API rate-limited Nouf's computer's internet (429, then "boot-failed" in the pane). Her own devices on the same internet may also fail to load HyperGo for a short while. Keep page reloads to a minimum when testing on her computer.
