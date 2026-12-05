@@ -1,4 +1,4 @@
-/* hg-version 2026-10-28-2029 */
+/* hg-version 2026-12-05-2220 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -913,7 +913,7 @@
      each put on the same cream-peach background with a soft glow and shadow, stored in the repo's cat-icons folder and
      matched by Hyperzod category id. A category not listed keeps Hyperzod's own image.
      (Older sets: cat-photos = product cut-outs, cat-photos-real = real-scene photos.) */
-  const CAT_PHOTO_BASE = "https://pexy613.github.io/hypergo-site/cat-icons/";
+  const CAT_PHOTO_BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/cat-icons/";
   const CAT_PHOTOS = {
     "6a9beeebdda6795f8c065933": "food", "6a9bf071dda6795f8c065936": "retail-trade", "6a9bee55dda6795f8c065932": "flowers",
     "6a9bef69288fb9d9e903a7e4": "beauty", "6a9bee60288fb9d9e903a7e2": "electronics", "6a9bf0ae288fb9d9e903a7e8": "perfumes",
@@ -926,7 +926,7 @@
      (2026-10-28) Pictures: the HyperGo character with a store's product (Alia Flowers, a BE sneaker, a Hot Wheels set,
      a perfume), 900x600, in the repo's occasion-photos folder (Nouf). The category pictures are only used on the
      category tiles. */
-  const OCC_IMG_BASE = "https://pexy613.github.io/hypergo-site/occasion-photos/";
+  const OCC_IMG_BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/occasion-photos/";
   const OCCASIONS = [
     { en: "Get well soon", ar: "سلامتك", cat: "6a9bee55dda6795f8c065932", img: "occ-flowers" },
     { en: "Treat yourself", ar: "دلّل نفسك", cat: "6a9bef4fdda6795f8c065935", img: "occ-fashion" },
@@ -1070,7 +1070,7 @@
      Each one opens its store and shows only while that store is in the customer's nearby list and taking orders.
      Photos: the stores' own photos (Nouf's Merchants folder), cropped to each frame, in the repo's campaigns folder.
      The "This weekend only, free delivery" banner is NOT here on purpose (not true yet). */
-  const CAMP_BASE = "https://pexy613.github.io/hypergo-site/campaigns/";
+  const CAMP_BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/campaigns/";
   const CAMPAIGNS = [
     { id: "6a92c1dce473eb7393060782", kind: "k1", img: "make-their-day",
       en: { a: "Make their", b: "day.", cta: "Shop flowers" }, ar: { a: "اصنع", b: "يومهم.", cta: "تسوّق الورد" } },
@@ -3814,7 +3814,7 @@
        Hyperzod has found no orders; with orders, ours goes and Hyperzod's list shows.
        Cart page: once Hyperzod shows its empty cart.
      - Computers (cart panel), and My Orders opened from Account: the same as a card inside Hyperzod's empty block. */
-  const PZ_CUT = "https://pexy613.github.io/hypergo-site/occasion-cutouts/";
+  const PZ_CUT = "https://hamaddransik-ctrl.github.io/hypergo-site/occasion-cutouts/";
   const PZ_TXT = {
     en: { reoT: "Reorder", reoA: "Nothing to reorder", reoB: "yet.", reoP: "When you order, your shops show up here so you can order again in one tap.",
       cartT: "Your cart", cartA: "Your cart is", cartB: "empty.", cartP: "Add something from a shop near you and it will show up here.",

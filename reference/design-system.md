@@ -1,7 +1,7 @@
 <!-- hg-version 2026-10-26-1658 -->
 # HyperGo Design System (as built)
 
-Generated from the repo code (pexy613/hypergo-site) on 2026-10-05. It describes what exists in the code today, not a target, except section 9 (decided target looks), section 10a (approved standards) and section 10b (open decisions).
+Generated from the repo code (hamaddransik-ctrl/hypergo-site) on 2026-10-05. It describes what exists in the code today, not a target, except section 9 (decided target looks), section 10a (approved standards) and section 10b (open decisions).
 
 Legend: **GF.css** = global-footer.css (2026-10-04-2003) · **GF1** = global-footer-1.js (2026-10-05-1428) · **GF2** = global-footer-2.js · **GL** = global-launch.js · **WH** = web-head.css · **WC** = web-custom.css · **WF** = web-footer.js · **AF** = app-footer.js. Words in brackets are runtime style ids (e.g. GF1 (extra) = `hg-extra-style`, (acct), (lang), (forms), (nav), (ph), (rtl), (desk); app-new.js (cart), (wm); GL (launch); WF (sp), (langdd)). 2026-10-26: (cat), (home88), (catnav), (brands-fill), the search discovery box, pull-to-refresh and the old store checkout bar are removed with the old design. `Lnnn` = line number in that file. "Mobile" = `max-width:959.98px` (some rules use `959px`), "Desktop" = `min-width:960px`. Global = website + app.
 

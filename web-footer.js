@@ -1,4 +1,4 @@
-/* hg-version 2026-10-26-1834 */
+/* hg-version 2026-12-05-2220 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -9,7 +9,7 @@
     if (window.__hgWebNewDesign) return;
     window.__hgWebNewDesign = 1;
     document.documentElement.classList.add("hg-new-app");
-    var BASE = "https://pexy613.github.io/hypergo-site/";
+    var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/";
     var V = "?v=" + Math.floor(Date.now() / 60000);
     var l = document.createElement("link");
     l.rel = "stylesheet";

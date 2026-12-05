@@ -78,7 +78,7 @@ Push for me: after every commit (the backup commit and the change commit), run g
 
 # VERSION MARKER (every change)
 - Put a marker comment on line 1 of every file you change, like /* hg-version 2026-09-30-1930 */, and update it each time.
-- In your final reply, give me the public link of each changed file (https://pexy613.github.io/hypergo-site/<file name>) and the marker. I check it myself. Don't ask me to confirm it and don't repeat the check steps.
+- In your final reply, give me the public link of each changed file (https://hamaddransik-ctrl.github.io/hypergo-site/<file name>) and the marker. I check it myself. Don't ask me to confirm it and don't repeat the check steps.
 
 # REPLY STYLE
 Short. No intro, no recap. Format: what changed, file, backup name, marker and link, what I should see. Then stop. Explain only when I ask or when something is critical.

@@ -1,4 +1,4 @@
-/* hg-version 2026-10-26-1834 */
+/* hg-version 2026-12-05-2220 */
 /* COMING SOON SCREEN + HIDDEN TEAM ENTRY (2026-10-22, design B1; app and website): HyperGo isn't open to the public yet,
    so the app and the website open on a "coming soon" screen. It shows no password field: the team holds the HyperGo logo
    for 3 seconds, a "Team access" sheet slides up, and the team password unlocks that phone or browser for 24 hours
@@ -15,7 +15,7 @@
   try { localStorage.removeItem("hg-team-ok"); } catch (e) {}
   var HOLD_MS = 3000;
   var DAY_MS = 24 * 60 * 60 * 1000;
-  var BASE = "https://pexy613.github.io/hypergo-site/coming-soon/";
+  var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/coming-soon/";
   function fnv(s) {
     var x = 0x811c9dc5;
     for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }

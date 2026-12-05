@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0106 */
+/* hg-version 2026-12-05-2220 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -111,7 +111,7 @@
   if (window.__hgAFLoader) return;
   window.__hgAFLoader = 1;
   try {
-    var BASE = "https://pexy613.github.io/hypergo-site/";
+    var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/";
     /* GitHub Pages tells phones to keep these files for 10 minutes, so the app could keep showing an older copy after a
        push. A fresh "v" each minute makes the app ask for the newest app-new.css / app-new.js. */
     var V = "?v=" + Math.floor(Date.now() / 60000);
