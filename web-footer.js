@@ -846,9 +846,14 @@
   /* (2026-12-06) a category needs a delivery location: without one, Hyperzod's router sends the visitor back to Home and
      nothing seems to happen. So when it refuses, the visitor goes to Home with Hyperzod's own "Search for your location"
      panel open (what the landing page's "Shop With HyperGo" button does), and once that panel closes the category is
-     opened again; if a location was chosen it opens, if not the visitor simply stays on Home. */
+     opened, only if a location was chosen; if not, the visitor simply stays on Home. */
   var pending = "", watching = false;
   function store() { try { return document.querySelector("#app").__vue_app__.config.globalProperties.$store; } catch (e) { return null; } }
+  /* a location was chosen in the panel (Hyperzod keeps it in Address: currentAddress, selectedAddress or deliveryAddress) */
+  function hasLocation(S) {
+    var A = (S.state && S.state.Address) || {};
+    return !!((A.currentAddress && A.currentAddress.address) || A.selectedAddress || (A.deliveryAddress && A.deliveryAddress.address));
+  }
   function openCategory(R, href) {
     Promise.resolve(R.push(href)).then(function (fail) {
       var now = R.currentRoute && R.currentRoute.value ? R.currentRoute.value.fullPath : location.pathname;
@@ -862,7 +867,7 @@
           if (open || !was || !pending) return;
           var go = pending;
           pending = "";
-          setTimeout(function () { try { R.push(go); } catch (x) {} }, 300);
+          if (hasLocation(S)) setTimeout(function () { try { R.push(go); } catch (x) {} }, 300);
         });
       }
       Promise.resolve(R.push("/" + lang() + "/home")).then(function () {
