@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0215 */
+/* hg-version 2026-12-06-0235 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -839,8 +839,42 @@
     var a = t.closest("a[data-hgf-int],[data-hgf-home]"), R = router();
     if (!a || !R || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
+    if (a.classList.contains("hgf-cat")) { openCategory(R, a.getAttribute("href")); return; }
     R.push(a.hasAttribute("data-hgf-home") ? "/" + lang() : a.getAttribute("href"));
   });
+
+  /* (2026-12-06) a category needs a delivery location: without one, Hyperzod's router sends the visitor back to Home and
+     nothing seems to happen. So when it refuses, the visitor goes to Home with Hyperzod's own "Search for your location"
+     panel open (what the landing page's "Shop With HyperGo" button does), and once that panel closes the category is
+     opened, only if a location was chosen; if not, the visitor simply stays on Home. */
+  var pending = "", watching = false;
+  function store() { try { return document.querySelector("#app").__vue_app__.config.globalProperties.$store; } catch (e) { return null; } }
+  /* a location was chosen in the panel (Hyperzod keeps it in Address: currentAddress, selectedAddress or deliveryAddress) */
+  function hasLocation(S) {
+    var A = (S.state && S.state.Address) || {};
+    return !!((A.currentAddress && A.currentAddress.address) || A.selectedAddress || (A.deliveryAddress && A.deliveryAddress.address));
+  }
+  function openCategory(R, href) {
+    Promise.resolve(R.push(href)).then(function (fail) {
+      var now = R.currentRoute && R.currentRoute.value ? R.currentRoute.value.fullPath : location.pathname;
+      if (!fail && now.indexOf("/m-category/") >= 0) return;
+      var S = store();
+      if (!S) return;
+      pending = href;
+      if (!watching && typeof S.watch === "function") {
+        watching = true;
+        S.watch(function (st) { return !!(st.NotPersist && st.NotPersist.sidePanel && st.NotPersist.sidePanel.location); }, function (open, was) {
+          if (open || !was || !pending) return;
+          var go = pending;
+          pending = "";
+          if (hasLocation(S)) setTimeout(function () { try { R.push(go); } catch (x) {} }, 300);
+        });
+      }
+      Promise.resolve(R.push("/" + lang() + "/home")).then(function () {
+        setTimeout(function () { try { S.commit("sidePanel", ["location", true]); } catch (x) {} }, 300);
+      });
+    }).catch(function () {});
+  }
 
   var queued = false;
   function queue() {
