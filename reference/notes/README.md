@@ -19,7 +19,7 @@ The app and website work moved from Claude Cowork to Claude Code on 1 Nov 2026. 
 ## Open items (as of 1 Nov)
 - Shop by occasion on phones: "Get well soon" and "Treat yourself" are cut off ("Get well so…"). Nouf hasn't chosen: wider phone cards or shorter titles.
 - Owner decisions: Arabic add-button wording (global-footer-1.js "أضف للسلة" vs app-new "أضف"); IBM Plex vs the phone font on the Arabic website (web-head.css); the per-minute `?v=` cache-buster (about 800 KB downloaded again each minute); whether to keep styling Hyperzod's fallback search results.
-- White top strip after going back to Home: waiting for Nouf's screenshots; TEMP-DIAGNOSTIC is in app-footer.js (never edit or remove it unless she asks).
+- White top strip after going back to Home: fixed on 22 Oct (app-footer.js, catOnScreen). Its hgstrip diagnostic panel was removed on 6 Dec 2026 (backup: backups/2026-12-06_0106_app-footer.js). If the strip turns white again, restore the panel from that backup.
 - Owed to Hyperzod: point 21 (a product whose list photo is empty but the pop-up shows it) and point 5 (a recording with our tap fix switched off). Check our #hg-orders-back and Delivery Type CSS don't double up with Hyperzod's own fixes (hyperzod-response-22-oct.md).
 - Not verified yet: sharp product photos (stores-list-rtoys-photos-tabs-26-oct.md), the last computer tab tweaks, empty Reorder for a customer who has orders, "+" stepper flashing (needs a recording), store-open time on a real phone.
 - Not built: breadcrumb on store pages, tip amounts, picture preload, removing Hyperzod's 2.5 s success animation.

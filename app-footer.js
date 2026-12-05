@@ -1,4 +1,4 @@
-/* hg-version 2026-10-25-1859 */
+/* hg-version 2026-12-06-0106 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -250,7 +250,6 @@
   /* (2026-10-20): the point test (elementFromPoint) and the strip height are measured only after page changes, not on
      every scroll frame. Scrolling does not change which screen sits under the strip; page changes do. */
   let needHit = true, hitStore = false, hitCat = false, stripH = 47, leaveT0 = 0;
-  const SD = window.__hgStripDbg = { n: 0, t: 0, br: "-", hit: "-", y: 0, cat: "-", age: "-" }; /* TEMP-DIAGNOSTIC */ /* read-only readings for the hgstrip panel */
   /* what sits just under the strip: a store page, or our category page (#hgn-catpage) */
   function readHit() {
     if (!needHit) return;
@@ -260,7 +259,6 @@
       const el = document.elementFromPoint(Math.round(window.innerWidth / 2), y);
       hitStore = !!(el && el.closest && el.closest(".scheme-merchant-page"));
       hitCat = !!(el && el.closest && el.closest("#hgn-catpage"));
-      SD.hit = el ? ((el.id ? "#" + el.id : "") + "." + String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className).slice(0, 24)) : "none"; SD.y = y; /* TEMP-DIAGNOSTIC */
     } catch (e) { hitStore = false; hitCat = false; }
   }
   function storeOnScreen(strip) {
@@ -283,13 +281,11 @@
     needHit = true;
     readHit();
     if (now - leaveT0 < 2000) schedule();
-    SD.cat = hitCat; SD.age = now - leaveT0; /* TEMP-DIAGNOSTIC */
     return hitCat;
   }
 
   function updateStrip() {
     ticking = false;
-    SD.n++; SD.t = performance.now(); SD.br = "start"; /* TEMP-DIAGNOSTIC */
     const strip = document.querySelector(".native-status-bar-bg");
     if (!strip) return;
     if (needHit) stripH = strip.getBoundingClientRect().height || 47;
@@ -306,7 +302,6 @@
         setIf(strip.style, "transition", "none");
         setIf(strip.style, "background-color", "transparent");
       }
-      SD.br = "store"; /* TEMP-DIAGNOSTIC */
       return;
     }
     const root = document.getElementById("MultiVendorHeaderRoot");
@@ -317,7 +312,6 @@
     if (modal || /scrim/.test(strip.className)) {
       removeIf(strip.style, "background-color");
       removeIf(strip.style, "transition");
-      SD.br = "pop-up"; /* TEMP-DIAGNOSTIC */
       return;
     }
     /* Search has its own one-colour bar (page colour #FFFCF9 since 2026-10-20, was purple). Do not let the Home
@@ -328,13 +322,11 @@
     if (document.getElementById("MultiVendorSearch") || html.classList.contains("hg-search-page") || catOnScreen(html) || html.classList.contains("hgn-page-open")) {
       setIf(strip.style, "transition", "none");
       setIf(strip.style, "background-color", "rgb(255,252,249)");
-      SD.br = "off-white"; /* TEMP-DIAGNOSTIC */
       return;
     }
     if (!root || html.classList.contains("native-status-bar-transparent")) {
       removeIf(strip.style, "background-color");
       removeIf(strip.style, "transition");
-      SD.br = "no header"; /* TEMP-DIAGNOSTIC */
       return;
     }
     const box = root.getBoundingClientRect();
@@ -349,7 +341,6 @@
     const c = mix(t);
     setIf(strip.style, "transition", "none");   /* follow the finger exactly, no lag */
     setIf(strip.style, "background-color", "rgba(" + c.join(",") + "," + a.toFixed(3) + ")");
-    SD.br = "home"; /* TEMP-DIAGNOSTIC */
   }
 
   function schedule() {
@@ -557,113 +548,3 @@
   }, { passive: true, capture: true });
   document.addEventListener("touchcancel", function () { st = null; }, { passive: true, capture: true });
 })();
-
-/* TEMP-DIAGNOSTIC-START (2026-10-22): white top strip after going back to Home. Read-only: it changes nothing on the page.
-   Switch on/off: type hgstrip in the search box. A dark box at the bottom then shows live numbers for the top strip and,
-   below them, the last changes with the time since the last back press. Its box hangs on <html>, outside <body>, so the
-   strip's own page watcher (body only) never sees it. Remove this whole block once the cause is found. */
-(function () {
-  if (window.__hgDiagStrip) return;
-  window.__hgDiagStrip = 1;
-  var FLAG = "hg-diag-strip", WORD = "hgstrip";
-  var on = false, box = null, log = [], last = "", tBack = 0, iv = 0;
-  function get() { try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; } }
-  function put(v) { try { if (v) localStorage.setItem(FLAG, "1"); else localStorage.removeItem(FLAG); } catch (e) {} }
-  function r(n) { return Math.round(n); }
-  function rect(el) { if (!el) return "none"; var b = el.getBoundingClientRect(); return "top " + r(b.top) + " bottom " + r(b.bottom) + " h " + r(b.height) + " " + getComputedStyle(el).display; }
-  function read() {
-    var html = document.documentElement, strip = document.querySelector(".native-status-bar-bg");
-    var cs = strip ? getComputedStyle(strip) : null;
-    var hv = getComputedStyle(html);
-    var sh = strip ? strip.getBoundingClientRect().height || 47 : 47;
-    var hit = document.elementFromPoint(Math.round(innerWidth / 2), Math.round(sh + 4));
-    var root = document.getElementById("MultiVendorHeaderRoot"), mvs = document.getElementById("MultiVendorSearch");
-    var cls = Array.prototype.filter.call(html.classList, function (c) { return /native|hgn-|hg-search|hg-acct|locked|hero|overlay/.test(c); }).join(" ");
-    return {
-      path: location.pathname.replace(/\/[0-9a-f]{24}/g, "/:id"),
-      strip: cs ? cs.backgroundColor : "none",
-      inl: strip ? (strip.style.backgroundColor || "-") : "-",
-      scls: strip ? strip.className.replace("native-status-bar-bg", "").trim() || "-" : "-",
-      srect: rect(strip),
-      vh: hv.getPropertyValue("--native-status-bar-height").trim() || "-",
-      fill: hv.getPropertyValue("--native-status-bar-fill").trim() || "-",
-      cls: cls || "-",
-      under: hit ? ((hit.id ? "#" + hit.id : "") + "." + String(hit.className && hit.className.baseVal !== undefined ? hit.className.baseVal : hit.className).slice(0, 40)) : "none",
-      store: !!(hit && hit.closest && hit.closest(".scheme-merchant-page")),
-      modal: !!document.querySelector(".v-overlay--active > .v-overlay__scrim"),
-      mvs: mvs ? (mvs.getClientRects().length ? "shown" : "hidden") : "no",
-      root: rect(root),
-      home: document.getElementById("hgn-home") ? "yes" : "no",
-      code: (function (q) { return q ? q.br + " #" + q.n + " " + r(performance.now() - q.t) + "ms ago, hit " + q.hit + " y" + q.y + ", cat " + q.cat + ", leave " + q.age : "none"; })(window.__hgStripDbg),
-      codeKey: (function (q) { return q ? q.br + " hit " + q.hit + " cat " + q.cat : "none"; })(window.__hgStripDbg),
-      scroll: r(window.scrollY) + " / " + (document.getElementById("MultiVendorHome") ? r(document.getElementById("MultiVendorHome").scrollTop) : "-")
-    };
-  }
-  function tick() {
-    var d = read();
-    var key = d.path + " | strip " + d.strip + " (inline " + d.inl + ", class " + d.scls + ") | html " + d.cls + " | under " + d.under +
-      " | search " + d.mvs + " | header " + d.root + " | home " + d.home + " | code " + d.codeKey;
-    if (key !== last) {
-      last = key;
-      log.unshift((tBack ? "+" + r(performance.now() - tBack) + "ms " : "") + key); /* newest first */
-      if (log.length > 8) log.pop();
-    }
-  }
-  function draw() {
-    if (!box) return;
-    var d = read();
-    box.textContent = "STRIP DIAGNOSTIC (type hgstrip again to hide)\n" +
-      "page " + d.path + "   back pressed " + (tBack ? r((performance.now() - tBack) / 100) / 10 + "s ago" : "-") + "\n" +
-      "strip colour " + d.strip + "   inline " + d.inl + "   class " + d.scls + "\n" +
-      "strip box " + d.srect + "   --native-status-bar-height " + d.vh + "   --native-status-bar-fill " + d.fill + "\n" +
-      "html " + d.cls + "\n" +
-      "under strip " + d.under + "   store " + d.store + "   pop-up " + d.modal + "   search page " + d.mvs + "\n" +
-      "home header " + d.root + "   our home " + d.home + "   scroll " + d.scroll + "\n" +
-      "strip code: " + d.code + "\n" +
-      "--- changes, newest first ---\n" + log.join("\n");
-  }
-  function show(v) {
-    on = v;
-    if (v && !box) {
-      box = document.createElement("div");
-      box.id = "hg-diag-strip";
-      box.style.cssText = "position:fixed;left:6px;right:6px;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:52vh;overflow:hidden;" +
-        "z-index:2147483646;background:rgba(0,0,0,.86);color:#fff;font:10px/1.35 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:8px;" +
-        "white-space:pre-wrap;word-break:break-all;pointer-events:none;direction:ltr;text-align:left;";
-      document.documentElement.appendChild(box);
-      iv = setInterval(function () { tick(); draw(); }, 16);
-    } else if (!v && box) {
-      clearInterval(iv); box.remove(); box = null; log = []; last = "";
-    }
-  }
-  window.addEventListener("popstate", function () { tBack = performance.now(); });
-  /* (2026-10-22-1655) the word is now found in more ways, because on the phone the plain input check did nothing:
-     any key or typing event, the field that has focus (checked every half second), any search field, and the search
-     word the live search puts in the page address (?q=hgstrip). Letters only and any case count ("Hg strip" too).
-     Any of these switches it on. Only typing the word again in the focused field switches it off, so going back to a
-     search page that still holds the word never hides it. Each switch waits until the word is gone before the next. */
-  var armOn = true, armOff = false;
-  function has(v) { return typeof v === "string" && v.toLowerCase().replace(/[^a-z]/g, "").indexOf(WORD) !== -1; }
-  function typed() { var a = document.activeElement; return !!(a && has(a.value)); }
-  function elsewhere() {
-    var q = "";
-    try { q = decodeURIComponent(location.search + " " + location.hash); } catch (e) { q = location.search; }
-    if (has(q)) return true;
-    var f = document.querySelectorAll("#MultiVendorSearch input, input[type=search]");
-    for (var i = 0; i < f.length; i++) if (has(f[i].value)) return true;
-    return false;
-  }
-  function check() {
-    var t = typed(), any = t || elsewhere();
-    if (!any) armOn = true;
-    if (!t) armOff = true;
-    if (!on && any && armOn) { armOn = false; armOff = !t; put(true); show(true); }
-    else if (on && t && armOff) { armOff = false; armOn = false; put(false); show(false); }
-  }
-  ["input", "keyup", "change", "compositionend"].forEach(function (t) {
-    document.addEventListener(t, function () { setTimeout(check, 0); }, true);
-  });
-  setInterval(check, 500);
-  if (get()) { show(true); armOff = !typed(); }
-})();
-/* TEMP-DIAGNOSTIC-END */

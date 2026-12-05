@@ -16,7 +16,7 @@ Files and where they load:
 - reference/home.html, reference/store.html, reference/search.html, reference/product.html: saved copies of the real website pages (home, a merchant store, search results for "Burgers", a product page), copied from the browser while logged out. Use them to find real selectors and page structure before writing any CSS or JS for the website. They cover the website only, not the app screens, and are snapshots that can go out of date. If a selector you need isn't in them, ask me for a new copy of that page.
 - backups/: backup copies. Add new ones, never edit or delete existing ones.
 - reference/notes/: what was built so far, what I decided and what is still open (moved from Claude Cowork on 1 Nov 2026). Read reference/notes/README.md at the start of a task, and the note for the screen you are changing.
-- Temporary diagnostics: the hgdiag panel is marked with TEMP-DIAGNOSTIC-START and TEMP-DIAGNOSTIC-END comments. The Eruda tool (secret word hgeruda) is marked with TEMP-ERUDA-START and TEMP-ERUDA-END comments. Never edit or remove either one unless I ask.
+- Temporary diagnostics: none are in the live files now (the last one, the hgstrip panel in app-footer.js, was removed on 6 Dec 2026; old ones are only in backups/). Any new one goes inside TEMP-DIAGNOSTIC-START and TEMP-DIAGNOSTIC-END comments. Never edit or remove one unless I ask.
 
 Rules:
 - Edit the existing file in place. Never append a second copy of code, and never create a new file unless I ask, because duplicate code creates competing observers and selectors.
