@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2220 */
+/* hg-version 2026-12-06-0215 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -686,6 +686,13 @@
     if (first) first.focus({ preventScroll: true });
     return true;
   }
+  /* (2026-12-06) the footer's English / العربية buttons use the same language switch */
+  window.__hgSetLang = function (code) {
+    var sm = sideMenu();
+    var l = sm && (sm.proxy.locales || []).filter(function (x) { return x && x.locale === code; })[0];
+    if (!l) return false;
+    try { sm.proxy.setLocale(l); return true; } catch (e) { return false; }
+  };
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("#AppBar #NavBtn") : null;
     if (b && WIDE.matches) {
@@ -697,4 +704,153 @@
   }, true);
   window.addEventListener("scroll", function () { if (menu) close(); }, true);
   window.addEventListener("resize", function () { if (menu) close(); });
+})();
+
+/* WEBSITE FOOTER (option 5 "on-brand", chosen by Hamad 2026-12-06; styles in web-custom.css). Hyperzod's own footer
+   (#MainFooter: logo, 5 links, app badges, Instagram, copyright on plain black) is kept in the page but hidden, and our
+   footer #hg-foot is drawn inside it: the title "Everything Bahrain loves, all in one place." (Made in Bahrain look), the
+   app badges and 3D pictures, Shop by category (8 categories, their Hyperzod ids are the ones app-new.js CAT_PHOTOS uses),
+   About / Contact / Privacy / Terms, Instagram, the "Join as a Vendor" card, copyright and English / العربية.
+   Every link, the logo and the badges are read from Hyperzod's hidden footer, so they stay the real ones; links inside the
+   site open with Hyperzod's router (no page reload). Redrawn when the language changes or Hyperzod redraws its footer.
+   Hyperzod's footer is not shown in the app and this file only runs on the website. */
+(function () {
+  "use strict";
+  if (window.__hgWebFoot) return;
+  window.__hgWebFoot = 1;
+  var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/";
+  var CATS = [
+    ["food", "6a9beeebdda6795f8c065933", "Food", "مطاعم"],
+    ["flowers", "6a9bee55dda6795f8c065932", "Flowers", "ورد"],
+    ["perfumes", "6a9bf0ae288fb9d9e903a7e8", "Perfumes", "عطور"],
+    ["fashion", "6a9bef4fdda6795f8c065935", "Fashion", "أزياء"],
+    ["electronics", "6a9bee60288fb9d9e903a7e2", "Electronics", "إلكترونيات"],
+    ["groceries", "6a9beef4dda6795f8c065934", "Groceries", "سوبرماركت"],
+    ["gifts", "6a9bf0d4288fb9d9e903a7e9", "Gifts", "هدايا"],
+    ["toys", "6a9bf205dda6795f8c065937", "Toys", "ألعاب"]
+  ];
+  var TXT = {
+    en: { a: "Everything Bahrain loves,", b: "all in one place.", sub: "Discover shops from all over Bahrain.", cats: "Shop by category",
+      hg: "HyperGo", about: "About Us", contact: "Contact Us", legal: "Legal", priv: "Privacy Policy", terms: "Terms And Conditions",
+      follow: "Follow us", sellT: "Grow your business with HyperGo.", sellP: "Open your shop online and reach more customers.",
+      join: "Join as a Vendor", copy: "© 2026 HyperGo. All rights reserved." },
+    ar: { a: "كل اللي تحبه في البحرين،", b: "في مكان واحد.", sub: "اكتشف محلات من كل أنحاء البحرين.", cats: "تسوّق حسب الفئة",
+      hg: "HyperGo", about: "من نحن", contact: "تواصل معنا", legal: "قانوني", priv: "سياسة الخصوصية", terms: "الشروط والأحكام",
+      follow: "تابعنا", sellT: "طوّر نشاطك التجاري مع HyperGo.", sellP: "افتح محلك أونلاين ووصل لعملاء أكثر.",
+      join: "انضم كبائع", copy: "© 2026 HyperGo. جميع الحقوق محفوظة." }
+  };
+  var SERR = '<svg viewBox="0 0 84 300" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M84 0H30L0 30L30 60L0 90L30 120L0 150L30 180L0 210L30 240L0 270L30 300H84Z"/></svg>';
+  var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>';
+  var GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var drawnKey = "";
+
+  function lang() { return (document.documentElement.getAttribute("lang") || "en").slice(0, 2) === "ar" ? "ar" : "en"; }
+  function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function router() { try { return document.querySelector("#app").__vue_app__.config.globalProperties.$router; } catch (e) { return null; } }
+  /* the display fonts of the title: the same Google Fonts link app-new.js adds (same id, so it is added only once) */
+  function fonts() {
+    if (document.getElementById("hgn-accent-fonts")) return;
+    var l = document.createElement("link");
+    l.id = "hgn-accent-fonts";
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@700;800&display=swap";
+    document.head.appendChild(l);
+  }
+  /* a link from Hyperzod's hidden footer: its address and whether it opens in a new tab */
+  function nat(mf, sel, fallback) {
+    var a = mf.querySelector(":scope > :not(#hg-foot) " + sel);
+    if (!a) return { href: fallback, blank: /^https?:/.test(fallback) && fallback.indexOf("hypergo.bh") < 0 };
+    return { href: a.getAttribute("href") || fallback, blank: a.getAttribute("target") === "_blank" };
+  }
+  function link(l, label, cls) {
+    var internal = l.href.charAt(0) === "/";
+    return '<a href="' + esc(l.href) + '"' + (cls ? ' class="' + cls + '"' : "") + (l.blank ? ' target="_blank" rel="noopener"' : "") +
+      (internal ? " data-hgf-int" : "") + ">" + label + "</a>";
+  }
+
+  function html(mf) {
+    var L = lang(), T = TXT[L];
+    var logo = mf.querySelector(":scope > :not(#hg-foot) img.logo");
+    var gp = mf.querySelector(":scope > :not(#hg-foot) a.android"), as = mf.querySelector(":scope > :not(#hg-foot) a.ios");
+    var badge = function (a) {
+      var img = a && a.querySelector("img");
+      return img ? '<a href="' + esc(a.getAttribute("href")) + '" target="_blank" rel="noopener"><img src="' + esc(img.getAttribute("src")) +
+        '" alt="' + esc(img.getAttribute("alt") || "") + '"></a>' : "";
+    };
+    var ig = nat(mf, ".social-links a", "https://www.instagram.com/hypergobh");
+    var cats = CATS.map(function (c) {
+      var href = "/" + L + "/m-category/" + c[0] + "/" + c[1] + "?categoryCollection=true";
+      return '<a class="hgf-cat" href="' + href + '" data-hgf-int><img src="' + BASE + "cat-icons/" + c[0] + '.webp" alt="" loading="lazy"><span>' +
+        (L === "ar" ? c[3] : c[2]) + "</span></a>";
+    }).join("");
+    return '<span class="hgf-serr">' + SERR + '</span><div class="hgf-wrap">' +
+      '<div class="hgf-hero"><div>' +
+        (logo ? '<img class="hgf-logo" src="' + esc(logo.getAttribute("src")) + '" alt="HyperGo" data-hgf-home>' : "") +
+        '<h2 class="hgf-h"><span class="hgn-jak">' + T.a + '</span><span class="hgn-serif">' + T.b + "</span></h2>" +
+        '<p class="hgf-sub">' + T.sub + '</p><div class="hgf-badges">' + badge(gp) + badge(as) + "</div></div>" +
+        '<div class="hgf-art" aria-hidden="true"><img class="hgf-a2" src="' + BASE + 'occasion-cutouts/flowers.webp" alt="" loading="lazy">' +
+          '<img class="hgf-a1" src="' + BASE + 'occasion-cutouts/gifts.webp" alt="" loading="lazy">' +
+          '<img class="hgf-a3" src="' + BASE + 'occasion-cutouts/party-stores.webp" alt="" loading="lazy">' +
+          '<i class="hgf-pearl" style="width:22px;height:22px;top:20px;inset-inline-start:12%"></i>' +
+          '<i class="hgf-pearl is-o" style="width:16px;height:16px;bottom:30px;inset-inline-end:20%"></i></div></div>' +
+      '<p class="hgf-label">' + T.cats + '</p><div class="hgf-cats">' + cats + "</div>" +
+      '<div class="hgf-cols">' +
+        '<div><p class="hgf-label">' + T.hg + "</p><ul><li>" + link(nat(mf, 'a[href*="about-us"]', "/" + L + "/page/about-us"), T.about) + "</li><li>" +
+          link(nat(mf, 'a[href*="contact-us"]', "/" + L + "/page/contact-us"), T.contact) + "</li></ul></div>" +
+        '<div><p class="hgf-label">' + T.legal + "</p><ul><li>" + link(nat(mf, 'a[href*="privacy-policy"]', "/" + L + "/page/privacy-policy"), T.priv) +
+          "</li><li>" + link(nat(mf, 'a[href*="terms-and-conditions"]', "/" + L + "/page/terms-and-conditions"), T.terms) + "</li></ul></div>" +
+        '<div><p class="hgf-label">' + T.follow + "</p>" + link(ig, "<i>" + IG + '</i><span dir="ltr">@hypergobh</span>', "hgf-ig") + "</div>" +
+        '<div class="hgf-sellc"><div class="hgf-sell"><b class="hgn-jak">' + T.sellT + "</b><p>" + T.sellP + "</p>" +
+          link(nat(mf, 'a[href*="tally.so"]', "https://tally.so/r/0Q0pz9"), T.join + GO, "hgf-pill") + "</div></div>" +
+      "</div>" +
+      '<div class="hgf-bottom"><span>' + T.copy + '</span><div class="hgf-lang">' +
+        '<button type="button" data-hgf-lang="en" aria-pressed="' + (L === "en") + '">English</button>' +
+        '<button type="button" data-hgf-lang="ar" lang="ar" aria-pressed="' + (L === "ar") + '">العربية</button></div></div>' +
+    "</div>";
+  }
+
+  function draw() {
+    var mf = document.getElementById("MainFooter");
+    if (!mf) return;
+    var f = mf.querySelector(":scope > #hg-foot"), L = lang();
+    /* draw once Hyperzod's own footer content is there (its links are read), again after a language change */
+    if (f && drawnKey === L) return;
+    if (!mf.querySelector(":scope > :not(#hg-foot) .footer-links a")) return;
+    fonts();
+    if (!f) { f = document.createElement("div"); f.id = "hg-foot"; mf.insertBefore(f, mf.firstChild); }
+    f.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    f.setAttribute("lang", L);
+    f.innerHTML = html(mf);
+    drawnKey = L;
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t || !t.closest("#hg-foot")) return;
+    var lb = t.closest("[data-hgf-lang]");
+    if (lb) {
+      var code = lb.getAttribute("data-hgf-lang");
+      if (code === lang()) return;
+      if (!(window.__hgSetLang && window.__hgSetLang(code))) {
+        location.href = location.pathname.replace(/^\/(en|ar)(?=\/|$)/, "/" + code) + location.search;
+      }
+      return;
+    }
+    var a = t.closest("a[data-hgf-int],[data-hgf-home]"), R = router();
+    if (!a || !R || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    R.push(a.hasAttribute("data-hgf-home") ? "/" + lang() : a.getAttribute("href"));
+  });
+
+  var queued = false;
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; try { draw(); } catch (e) {} });
+  }
+  try {
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(queue).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  } catch (e) {}
+  queue();
 })();

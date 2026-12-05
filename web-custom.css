@@ -1,164 +1,125 @@
+/* hg-version 2026-12-06-0215 */
 /* ============================================================
-   HYPERGO FOOTER — ARABIC TRANSLATIONS ONLY
-   NO FONT FAMILY / LAYOUT / COLOR CHANGES
+   HYPERGO WEBSITE FOOTER (option 5 "on-brand", chosen by Hamad 2026-12-06)
+   Website only (this file loads in the Web Custom HTML Head box). web-footer.js (WEBSITE FOOTER) draws #hg-foot inside
+   Hyperzod's own footer (#MainFooter) and keeps it there; Hyperzod's footer content stays in the page, hidden, so its real
+   links (About, Contact, Privacy, Terms, Join as a Vendor, app stores, Instagram) and logo are read from it.
+   Look = the Made in Bahrain panel (app-new.css, design-system 10c): deep Blue Magenta gradient #2D156F -> #1B0C43 with a
+   #5A29DE glow, the flag's five-point serrated edge in Opus at 12%, Opus text, no white and no black, Plus Jakarta Sans +
+   Instrument Serif italic (Appetite) for the title, Satin Deep Black cards, Appetite pill, green and soft orange pearls,
+   the 3D pictures (occasion-cutouts) and the category icons (cat-icons).
+   The old Arabic footer labels (font-size:0 + ::after) are removed: #hg-foot writes its own Arabic.
    ============================================================ */
 
-
-/* RTL MODE */
-#MainFooter:lang(ar) {
-  direction: rtl !important;
+/* Hyperzod's footer becomes the host: no black, no padding; its own content is hidden (not removed, it is read) */
+#MainFooter.v-footer {
+  background: none !important; /* beats Hyperzod's bg-footer_bg black */
+  padding: 0 !important;
+  margin-top: 48px;
 }
+#MainFooter > :not(#hg-foot) { display: none !important; } /* beats Hyperzod's own display on its container */
 
-
-/* ============================================================
-   ABOUT US
-   ============================================================ */
-
-#MainFooter:lang(ar) a[href*="about-us"] {
-  font-size: 0 !important;
+#hg-foot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 32px 32px 0 0;
+  color: #CCCBE3;
+  text-align: start;
+  background:
+    radial-gradient(90% 70% at 100% 0%, #5A29DE 0%, rgba(90, 41, 222, 0) 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(90, 41, 222, .35) 0%, rgba(90, 41, 222, 0) 70%),
+    linear-gradient(165deg, #2D156F 0%, #1B0C43 100%);
 }
-
-#MainFooter:lang(ar) a[href*="about-us"]::after {
-  content: "من نحن";
-
-  display: inline-block;
-
-  font-size: 15px !important;
-  line-height: 1.5;
-
-  font-family: inherit;
-  font-weight: inherit;
+#hg-foot[dir="rtl"] {
+  background:
+    radial-gradient(90% 70% at 0% 0%, #5A29DE 0%, rgba(90, 41, 222, 0) 60%),
+    radial-gradient(60% 60% at 100% 100%, rgba(90, 41, 222, .35) 0%, rgba(90, 41, 222, 0) 70%),
+    linear-gradient(195deg, #2D156F 0%, #1B0C43 100%);
 }
+#hg-foot *, #hg-foot *::before, #hg-foot *::after { box-sizing: border-box; }
+#hg-foot a { color: inherit; text-decoration: none; }
+#hg-foot ul { list-style: none; margin: 0; padding: 0; }
+#hg-foot h2, #hg-foot h4, #hg-foot p { margin: 0; }
 
+.hgf-serr { position: absolute; z-index: -1; top: 0; bottom: 0; inset-inline-end: 0; width: 44px; opacity: .12; color: #CCCBE3; pointer-events: none; }
+.hgf-serr svg { display: block; width: 100%; height: 100%; }
+#hg-foot[dir="rtl"] .hgf-serr svg { transform: scaleX(-1); }
 
-/* ============================================================
-   CONTACT US
-   ============================================================ */
+.hgf-wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-#MainFooter:lang(ar) a[href*="contact-us"] {
-  font-size: 0 !important;
-}
+/* title, app badges and the 3D pictures */
+.hgf-hero { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: center; padding: 40px 0 28px; }
+.hgf-logo { display: block; height: 52px; width: auto; margin-bottom: 20px; cursor: pointer; }
+#hg-foot .hgf-h { display: flex; flex-direction: column; gap: 2px; color: #CCCBE3; }
+#hg-foot .hgf-h .hgn-jak { font-size: 32px; line-height: 1.05; color: #CCCBE3; }
+#hg-foot .hgf-h .hgn-serif { font-size: 48px; line-height: .95; color: #ACE4AA; }
+#hg-foot[dir="rtl"] .hgf-h .hgn-jak, #hg-foot[dir="rtl"] .hgf-h .hgn-serif { font-size: 32px; line-height: 1.35; }
+.hgf-sub { font-size: 15px; line-height: 1.5; color: #A3A2B6; margin: 12px 0 20px !important; }
+.hgf-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+.hgf-badges a { display: block; }
+.hgf-badges img { display: block; height: 44px; width: auto; border-radius: 9px; }
+.hgf-art { position: relative; height: 210px; }
+.hgf-art img { position: absolute; filter: drop-shadow(0 24px 30px rgba(27, 12, 67, .6)); }
+.hgf-art .hgf-a1 { width: 180px; inset-inline-start: calc(50% - 90px); top: 10px; z-index: 2; }
+.hgf-art .hgf-a2 { width: 140px; inset-inline-start: 0; top: 70px; transform: rotate(-8deg); }
+.hgf-art .hgf-a3 { width: 140px; inset-inline-end: 0; top: 60px; transform: rotate(7deg); }
+.hgf-pearl { position: absolute; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #F2FFF0, #ACE4AA 55%, #72C26E); }
+.hgf-pearl.is-o { background: radial-gradient(circle at 32% 30%, #FFD9CC, #FF8C66 55%, #E63A00); }
 
-#MainFooter:lang(ar) a[href*="contact-us"]::after {
-  content: "تواصل معنا";
+/* Shop by category: Satin Deep Black cards (same card as Made in Bahrain) */
+.hgf-label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #A3A2B6; margin-bottom: 14px !important; }
+#hg-foot[dir="rtl"] .hgf-label { letter-spacing: 0; font-size: 14px; }
+.hgf-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 36px; }
+.hgf-cat { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 6px 10px; border-radius: 16px; background: #1B2023; min-width: 0; }
+.hgf-cat img { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; object-fit: cover; }
+.hgf-cat span { font-size: 12px; font-weight: 700; color: #CCCBE3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-  display: inline-block;
+/* links, Instagram and the seller card */
+.hgf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 32px 0; border-top: 1px solid rgba(204, 203, 227, .14); }
+.hgf-cols li { padding: 6px 0; font-size: 16px; color: #CCCBE3; }
+.hgf-cols li a:hover { color: #ACE4AA; }
+.hgf-sellc { grid-column: 1 / -1; }
+.hgf-ig { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(204, 203, 227, .3); border-radius: 999px; padding: 7px 16px 7px 7px; font-weight: 700; font-size: 15px; color: #CCCBE3; }
+#hg-foot[dir="rtl"] .hgf-ig { padding: 7px 7px 7px 16px; }
+.hgf-ig i { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #CCCBE3; color: #2D156F; }
+.hgf-ig svg { width: 17px; height: 17px; }
+.hgf-sell { background: #1B2023; border-radius: 20px; padding: 22px; }
+#hg-foot .hgf-sell b { display: block; font-size: 20px; line-height: 1.25; color: #CCCBE3; }
+.hgf-sell p { font-size: 14px; line-height: 1.5; color: #A3A2B6; margin: 6px 0 16px !important; }
+.hgf-pill { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 20px; border-radius: 21px; background: #ACE4AA; color: #1B2023 !important; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.hgf-pill svg { width: 14px; height: 14px; }
+#hg-foot[dir="rtl"] .hgf-pill svg { transform: scaleX(-1); }
 
-  font-size: 15px !important;
-  line-height: 1.5;
+/* copyright and language */
+.hgf-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px 0 28px; border-top: 1px solid rgba(204, 203, 227, .14); font-size: 13px; color: #A3A2B6; }
+.hgf-lang { display: flex; gap: 6px; }
+.hgf-lang button { font: inherit; font-size: 13px; cursor: pointer; border-radius: 999px; padding: 6px 14px; border: 1px solid rgba(204, 203, 227, .25); background: none; color: #CCCBE3; }
+.hgf-lang button[aria-pressed="true"] { background: #CCCBE3; color: #2D156F; font-weight: 700; border-color: #CCCBE3; cursor: default; }
 
-  font-family: inherit;
-  font-weight: inherit;
-}
-
-
-/* ============================================================
-   PRIVACY POLICY
-   ============================================================ */
-
-#MainFooter:lang(ar) a[href*="privacy-policy"] {
-  font-size: 0 !important;
-}
-
-#MainFooter:lang(ar) a[href*="privacy-policy"]::after {
-  content: "سياسة الخصوصية";
-
-  display: inline-block;
-
-  font-size: 15px !important;
-  line-height: 1.5;
-
-  font-family: inherit;
-  font-weight: inherit;
-}
-
-
-/* ============================================================
-   TERMS & CONDITIONS
-   ============================================================ */
-
-#MainFooter:lang(ar) a[href*="terms-and-conditions"] {
-  font-size: 0 !important;
-}
-
-#MainFooter:lang(ar) a[href*="terms-and-conditions"]::after {
-  content: "الشروط والأحكام";
-
-  display: inline-block;
-
-  font-size: 15px !important;
-  line-height: 1.5;
-
-  font-family: inherit;
-  font-weight: inherit;
-}
-
-
-/* ============================================================
-   JOIN AS A VENDOR
-   ============================================================ */
-
-#MainFooter:lang(ar) a[href*="tally.so"] {
-  font-size: 0 !important;
-}
-
-#MainFooter:lang(ar) a[href*="tally.so"]::after {
-  content: "انضم كبائع";
-
-  display: inline-block;
-
-  font-size: 15px !important;
-  line-height: 1.5;
-
-  font-family: inherit;
-  font-weight: inherit;
-}
-
-
-/* ============================================================
-   COPYRIGHT
-   ============================================================ */
-
-#MainFooter:lang(ar) .copyright {
-  font-size: 0 !important;
-}
-
-#MainFooter:lang(ar) .copyright::after {
-  content: "© 2026 HyperGo. جميع الحقوق محفوظة.";
-
-  display: inline-block;
-
-  font-size: 13px !important;
-  line-height: 1.5;
-
-  font-family: inherit;
-  font-weight: inherit;
-}
-
-
-/* ============================================================
-   RTL TEXT BEHAVIOR
-   ============================================================ */
-
-#MainFooter:lang(ar) a,
-#MainFooter:lang(ar) .copyright {
-  direction: rtl;
-  unicode-bidi: isolate;
-}
-
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
-@media (max-width: 700px) {
-
-  #MainFooter:lang(ar) a[href*="about-us"]::after,
-  #MainFooter:lang(ar) a[href*="contact-us"]::after,
-  #MainFooter:lang(ar) a[href*="privacy-policy"]::after,
-  #MainFooter:lang(ar) a[href*="terms-and-conditions"]::after,
-  #MainFooter:lang(ar) a[href*="tally.so"]::after {
-    font-size: 14px !important;
-  }
-
+/* computers */
+@media (min-width: 960px) {
+  #hg-foot { border-radius: 32px 32px 0 0; }
+  .hgf-serr { width: 90px; }
+  .hgf-wrap { padding: 0 32px; }
+  .hgf-hero { grid-template-columns: 1.2fr 1fr; gap: 24px; padding: 64px 0 48px; }
+  .hgf-logo { height: 64px; margin-bottom: 28px; }
+  #hg-foot .hgf-h .hgn-jak { font-size: 44px; }
+  #hg-foot .hgf-h .hgn-serif { font-size: 66px; }
+  #hg-foot[dir="rtl"] .hgf-h .hgn-jak, #hg-foot[dir="rtl"] .hgf-h .hgn-serif { font-size: 44px; }
+  .hgf-sub { font-size: 16px; margin: 16px 0 26px !important; }
+  .hgf-badges img { height: 48px; }
+  .hgf-art { height: 300px; }
+  .hgf-art .hgf-a1 { width: 260px; inset-inline-start: 22%; }
+  .hgf-art .hgf-a2 { width: 200px; top: 90px; }
+  .hgf-art .hgf-a3 { width: 200px; top: 80px; }
+  .hgf-cats { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; margin-bottom: 52px; }
+  .hgf-cat { padding: 8px 8px 12px; border-radius: 18px; transition: transform .2s ease; }
+  .hgf-cat:hover { transform: translateY(-3px); }
+  .hgf-cat span { font-size: 14px; }
+  .hgf-cols { grid-template-columns: repeat(3, 1fr) 1.3fr; gap: 32px; padding: 40px 0; }
+  .hgf-sellc { grid-column: auto; }
+  .hgf-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
 }
