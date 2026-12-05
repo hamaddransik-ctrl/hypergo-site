@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2220 */
+/* hg-version 2026-12-05-2230 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -38,7 +38,6 @@
     try { return getComputedStyle(html).getPropertyValue("--hg-gutter").trim() !== ""; } catch (e) { return true; }
   }
   function pageReady() {
-    if (document.getElementById("hg-cs")) return true; /* the coming soon screen is the page */
     /* a panel Hyperzod opened (the address panel for someone with no address yet, sign in) is what to show */
     if (document.querySelector(".v-navigation-drawer--active, .v-overlay--active")) return !!window.__hgnSideways;
     if (!window.__hgnSideways) return false; /* app-new.js has not run yet */

@@ -10,7 +10,7 @@ The app and website work moved from Claude Cowork to Claude Code on 1 Nov 2026. 
 
 ## Testing: things that bit us
 - Hyperzod's API rate-limits Nouf's internet after many page reloads (HTTP 429, "Boot failed"); her own phone on the same Wi-Fi can fail too. Reload as little as possible; test with in-page navigation (router.push) instead of reloads.
-- The site is behind a "Coming soon" screen (global-footer-1.js, team unlock kept 24h in localStorage `hg-team-ok-v2`). For testing, hide #hg-cs and remove the html class hg-team-locked; never type the password.
+- The "Coming soon" screen (team password, logo hold) was removed on 5 Dec 2026; the site is open to everyone. Its code is in backups/2026-12-05_2230_global-footer-1.js.
 - Never place orders or purchases; remove any test cart items afterwards; keep personal data (names, phones, addresses) out of code, screenshots and notes.
 - Nouf expects to SEE options (mockups/screenshots) before choosing, not only a text question.
 - Flash checks that worked: record each animation frame (requestAnimationFrame) and log when Hyperzod's own layout is visible before ours (e.g. .scheme-merchant-page without html.hgn-store).
