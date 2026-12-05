@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2220 */
+/* hg-version 2026-12-05-2245 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -3750,7 +3750,12 @@
         i.setAttribute("placeholder", "ابحث في " + i.getAttribute("placeholder").slice(8));
       });
     });
-    hits.forEach((h) => { h[0].nodeValue = h[0].nodeValue.replace(h[1], WORDS[h[1]]); });
+    /* (2026-12-05) the product sheet's big button says "أضف للسلة" (global-footer-1.js, like "Add item" in English); it goes
+       straight there, never through "أضف" first, so the word does not change twice. Small buttons keep "أضف". */
+    hits.forEach((h) => {
+      const big = h[1] === "يضيف" && h[0].parentElement && h[0].parentElement.closest(".product-popup #add_to_cart_hide_from_mobile_app");
+      h[0].nodeValue = h[0].nodeValue.replace(h[1], big ? "أضف للسلة" : WORDS[h[1]]);
+    });
   }
 
   /* STORE OPENING HEAD START (2026-10-25, Nouf's recording: a store took about 2 seconds to open). Opening a store,

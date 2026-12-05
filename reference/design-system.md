@@ -1,4 +1,4 @@
-<!-- hg-version 2026-10-26-1658 -->
+<!-- hg-version 2026-12-05-2205 -->
 # HyperGo Design System (as built)
 
 Generated from the repo code (hamaddransik-ctrl/hypergo-site) on 2026-10-05. It describes what exists in the code today, not a target, except section 9 (decided target looks), section 10a (approved standards) and section 10b (open decisions).
@@ -141,7 +141,7 @@ Legend: **GF.css** = global-footer.css (2026-10-04-2003) · **GF1** = global-foo
 
 **Families (declared in code)**
 - English: no family is declared anywhere in the repo; every rule uses `font-family:inherit` (GF1 L1274, L1285, L1780-1782; GL L53; WC). See UNKNOWN 1.
-- Arabic (website only): `"IBM Plex Sans Arabic", Arial, sans-serif !important` on `html:lang(ar) body, button, input, textarea, select` and `html:lang(ar) body *` (WH L7-28); same stack for `.hg-landing:lang(ar)` and `#MainFooter:lang(ar)` (WH L65-71, L153-159).
+- Arabic (website only; 2026-12-05, Hamad: the phone's own font, same as the app): `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif !important` on `html:lang(ar) body, button, input, textarea, select` and `html:lang(ar) body *` (WH L7-28); same stack for `.hg-landing:lang(ar)` and `#MainFooter:lang(ar)` (WH L65-71, L153-159).
 - Arabic in launch sub-labels: `'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif` (GL L79).
 - Monospace (temp diagnostic only): `9px/1.3 Menlo,Consolas,monospace` (AF L420).
 
@@ -393,7 +393,7 @@ Card borders are 1px hairlines (colors in section 1). Exceptions: language card 
 
 ## 7. Arabic/RTL rules that already exist
 
-- **Fonts (website):** `html:lang(ar)` → IBM Plex Sans Arabic stack, weights 500/600/700, letter-spacing 0 on headings (WH L7-58); `.hg-landing:lang(ar)` landing typography (WH L65-148); `#MainFooter:lang(ar)` font (WH L153-159).
+- **Fonts (website):** `html:lang(ar)` → the phone's own font stack (2026-12-05), weights 500/600/700, letter-spacing 0 on headings (WH L7-58); `.hg-landing:lang(ar)` landing typography (WH L65-148); `#MainFooter:lang(ar)` font (WH L153-159).
 - **Footer (website):** `#MainFooter:lang(ar)` direction rtl; English link text hidden (`font-size:0`) and Arabic text shown via `::after` (15px / 1.5; 14px at ≤700px; copyright 13px); `unicode-bidi:isolate` (WC whole file).
 - **Placeholders mirrored:** `html[dir="rtl"]` home placeholder bars start at 100% and card blocks run 270deg (WH L297-329); `html[dir="rtl"].hg-native-app` search skeleton mirrored (GF.css L1741-1754).
 - **"+" / add-control position:** `html[dir='rtl']` / `html[lang^='ar']` flip `right` → `left` at 8px, 4px or 10px (GF.css L92, L340-348, L602-606, L739-743, L871-875; GF1 (extra) L2020, L2113, L2294). Non-RTL rules are written as `html:not([dir='rtl']):not([lang^='ar'])` (GF1 L1952, L2019).
@@ -528,7 +528,7 @@ These apply to a component only when a future change touches that component. Do 
 22. Search category circles row: _Approved standard. The code may not match yet._ the GF.css set: padding 16px, column-gap 10px, row-gap 18px, heading 18px / 760, margin 22px 0 14px. Evidence: 4 rules; matches #3.
 23. Primary button: _Approved standard. The code may not match yet._ radius 13px, shadow `0 7px 18px rgba(90,41,222,.18)` (replaces 12, 14, 16px). The launch section keeps its own look. Evidence: account and checkout, the main button screens.
 24. Search chip radius: _Approved standard. The code may not match yet._ 12px for search chips; popular chips stay 999px (different chip type). Evidence: 11px vs 12px is one chip split by screen size.
-25. Arabic font stack: _Approved standard. The code may not match yet._ `"Aktiv Grotesk Arabic","IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif` (never embed Aktiv). Evidence: brand list; GL already uses this order minus Aktiv.
+25. Arabic font stack: _Replaced 2026-12-05 (Hamad): the phone's own font on the app and the website, the --hg-font stack in app-new.css._ Was: `"Aktiv Grotesk Arabic","IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif`.
 26. Focus indicator: _Approved standard. The code may not match yet._ `#5A29DE` border + `0 0 0 4px rgba(90,41,222,.12)` (replaces the 3px outline and the 2px pill ring). Evidence: 2 rules (forms) vs 1 each.
 27. Product popup name: _Approved standard. The code may not match yet._ keep both: 20px mobile, 22px desktop. Evidence: normal mobile vs desktop sizing, like 18px vs 26px section titles.
 
@@ -563,7 +563,7 @@ Parts (app-new.js / app-new.css, Home unless noted):
 - Made in Bahrain (design O, 2026-10-26, brand colours only, no white): shops that joined in the last 14 days (from the store id). Panel: radial `#5A29DE` over a `#2D156F` to `#1B0C43` gradient, r24, the flag's five-point serrated edge in Opus `#CCCBE3` at 12%. Title "Made in" Plus Jakarta Sans 800 in Opus (24/30 phone, 30/36 computer) and "Bahrain" Instrument Serif italic in Appetite `#ACE4AA` (38/34 phone, 46/40 computer; Arabic in the phone font 800). Line under it in Opus, the count in Appetite bold. Cards: Satin Deep Black `#1B2023`, r18 (r20 computer), Opus name 15/20 bold, category `#A3A2B6` 12/16; picture box 104px (118 computer) r12: the cover photo, or the logo (64px) on `#F0EFF7`. Tag: "Joined today/yesterday" soft orange `#FF8C66` with Satin text, older ones `#323639` with Opus text. Phone: sideways row of 196px cards. Computer: 5 cards in a row and an Appetite "See all N" pill with Satin text (more than 5 shops), which opens all of them (/home?hgn=new). Orange never sits on the purple.
 - New tag (green gloss, flush in the bottom-start corner of the tile, top-end corner r10, word 12px in from the tile edge, 16px on computers, so the corner curve never cuts it): at most 2 category tiles, the ones with the most shops that joined in the last 14 days.
 - Opening veil (app, 2026-10-25): #FFFCF9 full screen with the 38px spinner (4px #EDE7FF, top #5A29DE), same as the website veil; on until the new design is drawn, fades .25s, lifts by itself after 6s (app-footer.js OPENING VEIL).
-- Shop by occasion: ticket cards (photo, stub with the two side notches and no dashed line (2026-10-28), category under the title, purple go button); the photo is 3:2 on phones and computers (172x115 / about 324x216), notches on its bottom edge. Export 1200x800.
+- Shop by occasion: ticket cards (photo, stub with the two side notches and no dashed line (2026-10-28), category under the title, purple go button); the photo is 3:2 on phones and computers (196x131 on phones since 2026-12-05, was 172x115 / about 324x216 on computers), notches on its bottom edge. Export 1200x800.
 - Banner carousel shape (2026-10-25): 2:1 on phones and computers (358x179 / about 664x332), one design shows whole everywhere. Export 1500x750.
 - Stores near you: pale green Free delivery chip when the delivery fee is 0.
 - Header: gloss gradient `#8640FC` (top 40%) to `#7432EE`; glossy white cart button.

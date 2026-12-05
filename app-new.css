@@ -1,4 +1,4 @@
-/* hg-version 2026-10-28-2036 */
+/* hg-version 2026-12-05-2245 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1043,8 +1043,10 @@ html.hg-new-app .hgn-joy-shop .hgn-joy.is-ph .hgn-joy-p{height:12px;margin-top:0
    occasion-photos folder, never the category pictures. Photo on top, a ticket stub under it (2026-10-28: no dashed
    tear line, only the two notches; Nouf). */
 /* (2026-10-25) the photo is 3:2 on phones and computers, so one 1200x800 design shows whole everywhere; the stub's two notches
-   sit on the photo's bottom edge, measured from the card's width (it was 124px tall on phones, 150px on computers) */
-html.hg-new-app .hgn-tk{container-type:inline-size;position:relative;flex:0 0 172px;min-width:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;scroll-snap-align:start;
+   sit on the photo's bottom edge, measured from the card's width (it was 124px tall on phones, 150px on computers).
+   (2026-12-05) phone cards 196px wide (were 172px; the Made in Bahrain card width) so "Get well soon" and "Treat yourself"
+   show whole; chosen by Hamad */
+html.hg-new-app .hgn-tk{container-type:inline-size;position:relative;flex:0 0 196px;min-width:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;scroll-snap-align:start;
   text-decoration:none;background:#FFFFFF;box-shadow:0 12px 24px -14px rgba(54,25,133,.45),0 0 0 1px rgba(54,25,133,.06);-webkit-tap-highlight-color:transparent;}
 html.hg-new-app .hgn-tk-pic{position:relative;display:block;height:auto;aspect-ratio:3/2;overflow:hidden;background:#EDE8FB;}
 html.hg-new-app .hgn-tk-pic img{display:block;width:100%;height:100%;object-fit:cover;}
