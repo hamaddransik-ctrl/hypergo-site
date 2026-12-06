@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1410 */
+/* hg-version 2026-12-06-1420 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1951,3 +1951,13 @@ html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-p
   html.hgn-bnav-on:has(.v-overlay--active,input:focus,textarea:focus) #hgn-bnav{display:none;}
   html.hgn-bnav-on body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));}
 }
+
+/* DELIVERY INSTRUCTIONS AT CHECKOUT (2026-12-06, Hamad: "almost can't tell which is highlighted"): Hyperzod marks the chosen
+   card only with a 2px near-black border. Now the same language as the chosen rider tip: unchosen = white card with the
+   #E6E1F3 ring; chosen = solid #5A29DE, white text, white icon, and a white check badge in the top corner. */
+html body .scheme-checkout-instruction.scheme-checkout-instruction{background:#FFFFFF!important;border:0!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px #E6E1F3!important;color:#1B2023!important;transition:background-color .15s,box-shadow .15s!important;}
+html body .scheme-checkout-instruction.scheme-checkout-instruction--selected{background:#5A29DE!important;box-shadow:0 8px 18px -10px rgba(90,41,222,.7)!important;color:#FFFFFF!important;}
+html body .scheme-checkout-instruction.scheme-checkout-instruction--selected *{color:#FFFFFF!important;}
+html body .scheme-checkout-instruction.scheme-checkout-instruction--selected img{filter:brightness(0) invert(1);}
+html body .scheme-checkout-instruction.scheme-checkout-instruction--selected::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:18px;height:18px;border-radius:50%;
+  background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A29DE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px 12px no-repeat;}
