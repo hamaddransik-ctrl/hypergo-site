@@ -1,4 +1,4 @@
-<!-- hg-version 2026-12-06-1700 -->
+<!-- hg-version 2026-12-06-1730 -->
 # HyperGo Design System (as built)
 
 Generated from the repo code (hamaddransik-ctrl/hypergo-site) on 2026-10-05. It describes what exists in the code today, not a target, except section 9 (decided target looks), section 10a (approved standards) and section 10b (open decisions).
@@ -93,7 +93,7 @@ Legend: **GF.css** = global-footer.css (2026-10-04-2003) · **GF1** = global-foo
 |---|---|---|
 | `#D93600` + `#fff` text | Product discount badge | GF.css L392; GF1 (extra) L1892, L2302 |
 | `#FF3B4E` (border `#8640FC`) | Header cart badge | GF1 (cart) L1107-1108 |
-| `#FF4000` | Search page cart badge | GF.css L48 |
+| ~~`#FF4000`~~ | Search page cart badge: green pearl since 2026-12-06 (see CART BADGE at the end) | GF.css L20 |
 | `#fff` bg + `#5A29DE` text | Checkout-bar count badge | GF1 (extra) L2187 |
 | `#E5384F` | Log out row, error field border, delete button text | GF1 L1317, L1591, L1601 |
 | `#FFECEF` | Delete button background (edit profile) | GF1 (forms) L1601 |
@@ -611,3 +611,4 @@ Parts (app-new.js / app-new.css, Home unless noted):
 - ARABIC SHOP NAMES (2026-12-06): English names in Arabic pages keep their own direction (unicode-bidi: plaintext) so a cut name ends with "..." on the right side of the word.
 - ARABIC WORDING (2026-12-06): Hyperzod's Arabic labels (Settings > Language > Language Client) were machine translated ("No" said "number", "Save" said "he saves"); 187 were rewritten in plain Gulf-friendly Modern Standard Arabic ("السلة", "إتمام الطلب", "تأكيد الطلب", "متجر" for merchant). The new list is backups/2026-12-06_1530_language-labels-new.json.
 - CHOSEN ADDRESS (2026-12-06, address picker sheet): cards white r14 with a #E6E1F3 ring and the card shadow; the chosen address 2px #5A29DE ring on #F8F5FF (as the chosen language card), a 20px #5A29DE tick circle (white check) in the top inline-end corner, and Hyperzod's "Active" tag in #5A29DE with white text. Payment: Cash is the only method and already shows a purple tick.
+- CART BADGE (2026-12-06, Hamad: "yes should match"): one look on every cart button: green pearl (radial #EFFFEC > #ACE4AA > #7CC878) with a 2px #8640FC ring and the item count in #1B2023 10px/800, 17px tall, r9, on the top inline-end corner. Home now shows the count (read from the cart store) instead of a plain dot; the Search page badge is no longer orange. The computer header count was already green #ACE4AA with a dark number.
