@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0830 */
+/* hg-version 2026-12-06-0845 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -1052,14 +1052,14 @@
   const ATXT = {
     en: { joysA: "Little", joysB: "joys", joysSub: "Gifts and flowers from shops near you", joysFree: "Gifts and flowers, delivered free",
       mibA: "Made in", mibB: "Bahrain", mibAll: (n) => "See all " + n, isNew: "New",
-      mibSub: (n) => "<b>" + n + "</b> local shop" + (n === 1 ? "" : "s") + " joined in the last 2 weeks",
+      mibSub: () => "New local shops near you", /* (2026-12-06, pro-team pass) was "<b>2</b> local shops joined in the last 2 weeks": a small number read weak */
       age: (d) => d <= 0 ? "Joined today" : d === 1 ? "Joined yesterday" : "Joined " + d + " days ago",
       your: "Your order", from: "Your order from ", more: (n) => "+" + n + " more",
       st: { 1: "Order placed", 2: "Being prepared", 3: "Ready, waiting for the rider", 4: "On the way to you" },
       pst: { 3: "Ready for pickup", 4: "Collected" }, route: ["Shop", "On the way", "Your door"] },
     ar: { joysA: "أفراح", joysB: "صغيرة", joysSub: "هدايا وورد من محلات قريبة منك", joysFree: "هدايا وورد، والتوصيل مجاني",
       mibA: "صُنع في", mibB: "البحرين", mibAll: (n) => "عرض الكل (" + n + ")", isNew: "جديد",
-      mibSub: (n) => "محلات محلية جديدة خلال آخر أسبوعين: <b>" + n + "</b>",
+      mibSub: () => "محلات محلية جديدة قريبة منك",
       age: (d) => d <= 0 ? "انضم اليوم" : d === 1 ? "انضم أمس" : d === 2 ? "انضم قبل يومين" : "انضم قبل " + d + (d <= 10 ? " أيام" : " يومًا"),
       your: "طلبك", from: "طلبك من ", more: (n) => "+" + n + " " + (n === 1 ? "طلب آخر" : "طلبات أخرى"),
       st: { 1: "تم استلام الطلب", 2: "قيد التحضير", 3: "جاهز، بانتظار المندوب", 4: "في الطريق إليك" },
@@ -2379,7 +2379,7 @@
     if (cat) meta.push('<span class="hgn-cc-mi">' + esc(catLabel(cat)) + "</span>");
     const closed = m.is_open === false || m.is_accepting_orders === false;
     return '<a class="hgn-cc' + (closed ? " is-closed" : "") + '" href="' + esc(href) + '" data-href="' + esc(href) + '">' +
-      '<span class="hgn-cc-img' + (cover ? "" : " is-logo") + '">' + ((cover || logo) ? '<img src="' + esc(cover || logo) + '" alt="" loading="lazy" decoding="async">' : "") +
+      '<span class="hgn-cc-img' + (cover ? "" : " is-logo") + '">' + ((cover || logo) ? '<img src="' + esc(cover || logo) + '" alt="" loading="lazy" decoding="async">' : '<span class="hgn-cc-ini">' + esc(initials(nameOf(m) || m.name)) + "</span>") + /* (2026-12-06) no cover and no logo: the store's initials on the purple stage, not an empty box */
       (closed ? '<span class="hgn-cc-closed">' + esc(C.closed) + "</span>" : "") + "</span>" +
       '<span class="hgn-cc-row"><span class="hgn-cc-name">' + esc(nameOf(m) || m.name) + "</span>" +
       (km ? '<span class="hgn-cc-dist">' + sIcon("pin") + /* same pin as the store info card */ "<bdi>" + esc(km) + "</bdi></span>" : "") + "</span>" +
