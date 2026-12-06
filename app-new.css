@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0345 */
+/* hg-version 2026-12-06-0400 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -803,8 +803,8 @@ html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .v-field__append-inner > div{width:16px!important;height:16px!important;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .v-field__append-inner > div::before{width:16px!important;height:16px!important;background:var(--hg-muted)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.35' r='5.17'/%3E%3Cpath d='M10.25 10.1L15 14.8'/%3E%3C/svg%3E") center/16px 16px no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.35' r='5.17'/%3E%3Cpath d='M10.25 10.1L15 14.8'/%3E%3C/svg%3E") center/16px 16px no-repeat!important;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header #hg-search-cart{grid-column:3!important;grid-row:1!important;width:var(--hg-bar-btn)!important;height:var(--hg-bar-btn)!important;margin:0!important;border:1px solid var(--hg-line)!important;background:var(--hg-bg)!important;}
-/* the strip under the clock is the page colour too (it was purple with the old header; app-footer.js sets the same colour) */
-html.hg-new-app.hg-search-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:var(--hg-bg)!important;}
+/* the strip under the clock is the purple stage's top colour #2D156F (2026-12-06; app-footer.js sets the same colour) */
+html.hg-new-app.hg-search-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:#2D156F!important;} /* (2026-12-06) the purple stage's flat top */
 /* start screen: our sections replace the old ones (Hyperzod's category circles and the website's chips).
    (2026-10-20) always hidden in the app, no longer waiting for html.hgn-sland-on from the JS, so they never show for a frame */
 html.hg-new-app body #app #MultiVendorSearch .scheme-global-search-recent,
@@ -830,6 +830,72 @@ html.hg-new-app #hgn-sland[dir="rtl"] .hgn-sl-all::after{content:"\00a0\2039";}
 /* recent and popular searches: outlined chips (Talabat: 34 tall, 12pt icon, 7 to the text, 8 apart, 14 between rows) */
 html.hg-new-app #hgn-sland .hgn-sl-chips{display:flex;flex-wrap:wrap;gap:var(--hg-chip-row-gap) var(--hg-chip-gap);}
 html.hg-new-app #hgn-sland .hgn-sl-chip{display:inline-flex;align-items:center;gap:4.5px;max-width:100%;height:var(--hg-chip-h);margin:0;padding-block:1.2px 0;padding-inline:13px 11.3px;border:1px solid var(--hg-line);border-radius:calc(var(--hg-chip-h) / 2);background:var(--hg-bg);font:inherit;font-size:var(--hg-chip-size);line-height:18px;letter-spacing:var(--hg-chip-ls);font-weight:500;color:var(--hg-ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+
+/* ---------- PURPLE STAGE: STORES NEAR YOU / FAVOURITES / MADE IN BAHRAIN PAGE AND SEARCH (2026-12-06, purple look chosen by Hamad) ----------
+   The page is lavender #F4F2FA; its top sits on Home's purple stage (the footer gradient, the flag's serrated edge in Opus at
+   12%, bottom corners 32) down to the first store card, which overlaps it (app-new.js sets the height in --hgn-stage-h).
+   The title is Plus Jakarta Sans 800 Opus with an Instrument Serif italic word in Appetite (Arabic: phone font 800, no italics).
+   On the purple: buttons and tabs are see-through (Opus 14% fill, Opus 30% edge, white text), the chosen one is Appetite
+   with Satin Deep Black text (the footer's pill). The sticky bars show the top of the stage when the page scrolls.
+   Store cards on phones: white, 20 corners, the shadow of the Home cards. Search results keep their tabs and filters on
+   lavender: white pills with an #E6E1F3 edge, the chosen one Blue Magenta. */
+html.hg-new-app #hgn-page{background:#F4F2FA;}
+html.hg-new-app #hgn-page::before,html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch::before{content:"";position:absolute;inset-inline:0;top:0;height:var(--hgn-stage-h,0px);border-radius:0 0 32px 32px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 300' preserveAspectRatio='none'%3E%3Cpath fill='%23CCCBE3' fill-opacity='.12' d='M84 0H30L0 30L30 60L0 90L30 120L0 150L30 180L0 210L30 240L0 270L30 300H84Z'/%3E%3C/svg%3E") right top/64px 100% no-repeat,radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);}
+html.hg-new-app #hgn-page[dir="rtl"]::before,html.hg-new-app:is([lang^="ar"],[dir="rtl"]).hgn-shead-on body #app #MultiVendorSearch::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 300' preserveAspectRatio='none'%3E%3Cpath fill='%23CCCBE3' fill-opacity='.12' d='M0 0H54L84 30L54 60L84 90L54 120L84 150L54 180L84 210L54 240L84 270L54 300H0Z'/%3E%3C/svg%3E") left top/64px 100% no-repeat,radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}
+html.hg-new-app #hgn-page > *{position:relative;}
+html.hg-new-app #hgn-page > .hgn-page-top{position:sticky;background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);background-size:100% var(--hgn-stage-h,100%);background-repeat:no-repeat;box-shadow:none;}
+html.hg-new-app #hgn-page[dir="rtl"] > .hgn-page-top{background:radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);background-size:100% var(--hgn-stage-h,100%);background-repeat:no-repeat;}
+html.hg-new-app #hgn-page .hgn-page-bar{background:none;box-shadow:none;padding-top:calc(var(--native-status-bar-height,0px) + 14px);padding-bottom:6px;}
+html.hg-new-app #hgn-page .hgn-page-title{font-size:26px;line-height:30px;color:#CCCBE3;}
+html.hg-new-app #hgn-page .hgn-page-title .hgn-jak{color:#CCCBE3;}
+html.hg-new-app #hgn-page .hgn-page-title .hgn-serif{font-size:32px;line-height:30px;color:#ACE4AA;}
+html.hg-new-app #hgn-page[dir="rtl"] .hgn-page-title .hgn-serif{font-size:26px;}
+html.hg-new-app #hgn-page :is(.hgn-page-back,.hgn-tab,.hgn-flt){background:rgba(204,203,227,.14);border:0;box-shadow:inset 0 0 0 1px rgba(204,203,227,.3);color:#FFFFFF;}
+html.hg-new-app #hgn-page .hgn-tabs{height:auto;gap:8px;padding:6px var(--hg-gutter) 0;border:0;background:none;}
+html.hg-new-app :is(#hgn-page,#hgn-sres) .hgn-tab{height:38px;min-width:0;padding:0 16px;border-radius:19px;align-items:center;font-size:14px;font-weight:600;}
+html.hg-new-app :is(#hgn-page,#hgn-sres) .hgn-tab > span{padding:0;}
+html.hg-new-app :is(#hgn-page,#hgn-sres) .hgn-tab.is-on > span::after{display:none;}
+html.hg-new-app #hgn-page :is(.hgn-tab,.hgn-flt).is-on{background:#ACE4AA;box-shadow:none;color:#1B2023;font-weight:600;}
+html.hg-new-app #hgn-page .hgn-filters{box-shadow:none;background:none;padding-bottom:22px;}
+html.hg-new-app #hgn-sres .hgn-tabs{height:auto;gap:8px;padding:6px var(--hg-gutter) 0;border:0;background:none;}
+html.hg-new-app #hgn-sres :is(.hgn-tab,.hgn-flt){background:#FFFFFF;border:0;box-shadow:inset 0 0 0 1px #E6E1F3;color:#1B2023;}
+html.hg-new-app #hgn-sres :is(.hgn-tab,.hgn-flt).is-on{background:#5A29DE;box-shadow:none;color:#FFFFFF;}
+html.hg-new-app #hgn-sres .hgn-filters{box-shadow:none;background:none;}
+@media (max-width:959.98px){
+  html.hg-new-app .hgn-sblist{padding:4px 16px 24px;}
+  html.hg-new-app .hgn-sblist .hgn-sb{margin:0 0 12px;padding-block:14px 16px;padding-inline:16px 0;border:0;border-radius:20px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);}
+}
+/* Search: lavender page, the purple stage behind the top bar, the title and the category tabs */
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch{position:relative;background:#F4F2FA!important;}
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch > *{position:relative;}
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
+html.hg-new-app:is([lang^="ar"],[dir="rtl"]).hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
+html.hg-new-app .hgn-shead-back,html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header #hg-search-cart{border:0!important;background:#FFFFFF!important;}
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .v-field{border:0!important;background:#FFFFFF!important;}
+html.hg-new-app #hgn-stitle{margin:6px 0 0;padding:0 var(--hg-gutter);color:#CCCBE3;}
+html.hg-new-app #hgn-stitle .hgn-jak{font-size:28px;line-height:34px;color:#CCCBE3;}
+html.hg-new-app #hgn-stitle .hgn-serif{font-size:34px;line-height:34px;color:#ACE4AA;}
+html.hg-new-app #hgn-stitle[dir="rtl"] .hgn-serif{font-size:28px;}
+html.hg-new-app #hgn-stabs{height:auto;gap:8px;padding:12px var(--hg-gutter) 0;border:0;background:none;}
+html.hg-new-app #hgn-stabs .hgn-tab{height:38px;min-width:0;padding:0 16px;border-radius:19px;align-items:center;background:rgba(204,203,227,.14);box-shadow:inset 0 0 0 1px rgba(204,203,227,.3);color:#FFFFFF;font-size:14px;font-weight:600;}
+html.hg-new-app #hgn-stabs .hgn-tab > span{padding:0;}
+html.hg-new-app #hgn-stabs .hgn-tab.is-on{background:#ACE4AA;box-shadow:none;color:#1B2023;}
+html.hg-new-app #hgn-stabs .hgn-tab.is-on > span::after{display:none;}
+html.hg-new-app #hgn-sland > .hgn-sl-sec:first-child,html.hg-new-app #hgn-sfav{margin-top:34px;}
+html.hg-new-app #hgn-sland .hgn-sl-h,html.hg-new-app #hgn-sfav .hgn-h2{font-family:"Plus Jakarta Sans",var(--hg-font);font-weight:800;color:#1B2023;}
+html.hg-new-app:is([lang^="ar"],[dir="rtl"]) :is(#hgn-sland .hgn-sl-h,#hgn-sfav .hgn-h2){font-family:var(--hg-font);}
+html.hg-new-app #hgn-sland .hgn-sl-chip{border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E1F3;color:#1B2023;}
+@media (min-width:960px){
+  html.hg-new-app #hgn-page .hgn-page-bar .hgn-page-title{font-size:40px;line-height:48px;}
+  html.hg-new-app #hgn-page .hgn-page-bar .hgn-page-title .hgn-serif{font-size:50px;line-height:48px;}
+  html.hg-new-app #hgn-page[dir="rtl"] .hgn-page-bar .hgn-page-title .hgn-serif{font-size:40px;}
+  html.hg-new-app #hgn-page .hgn-page-bar.hgn-page-bar{padding-top:28px;padding-bottom:14px;}
+  html.hg-new-app #hgn-page .hgn-tabs.hgn-tabs{padding-inline:0;}
+  html.hg-new-app #hgn-stitle{padding:0;margin-top:28px;}
+  html.hg-new-app #hgn-stitle .hgn-jak{font-size:40px;line-height:48px;}
+  html.hg-new-app #hgn-stitle .hgn-serif{font-size:50px;line-height:48px;}
+}
 html.hg-new-app #hgn-sland .hgn-sl-chip:active{background:var(--hg-field);}
 html.hg-new-app #hgn-sland .hgn-sl-ic{flex:none;display:flex;width:14px;height:14px;color:var(--hg-ink);}
 html.hg-new-app #hgn-sland .hgn-sl-ic svg{width:100%;height:100%;display:block;}

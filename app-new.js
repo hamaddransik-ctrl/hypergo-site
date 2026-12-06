@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0330 */
+/* hg-version 2026-12-06-0400 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -899,9 +899,9 @@
   }
 
   const TXT = {
-    en: { heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
+    en: { nearA: "Stores", nearB: "near you", favsA: "Your", favsB: "favourites", heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
     },
-    ar: { heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
+    ar: { nearA: "متاجر", nearB: "قريبة منك", favsA: "", favsB: "مفضلتك", heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
     }
   };
 
@@ -2481,6 +2481,24 @@
     const q = r && r.query && r.query.hgn;
     return isHomePath(currentPath()) && (q === "stores" || q === "favs" || q === "new") ? q : "";
   }
+  /* PURPLE STAGE ON STORES NEAR YOU AND SEARCH (2026-12-06, purple look chosen by Hamad): the page's top sits on the website
+     footer's deep purple (app-new.css, #hgn-page::before and #MultiVendorSearch::before); its height is set here, in
+     --hgn-stage-h: down to the first store card plus 36 (the card overlaps the purple), or down to the end of the anchor. */
+  function stageTitle(a, b) {
+    return (a ? '<span class="hgn-jak">' + esc(a) + "</span> " : "") + '<span class="hgn-serif">' + esc(b) + "</span>";
+  }
+  function stageFit(host, scope, sel, endSel) {
+    if (!host || !scope) return;
+    const hb = host.getBoundingClientRect();
+    const card = sel && scope.querySelector(sel);
+    const end = !card && endSel && scope.querySelector(endSel);
+    let h = 0;
+    if (card && card.classList.contains("hgn-sblist")) h = card.getBoundingClientRect().top - hb.top + 36;
+    else if (card) h = card.getBoundingClientRect().top - hb.top - 8;
+    else if (end) h = end.getBoundingClientRect().bottom - hb.top + 24;
+    const v = h > 0 ? Math.round(h + (host.scrollTop || 0)) + "px" : "";
+    if (host.style.getPropertyValue("--hgn-stage-h") !== v) { if (v) host.style.setProperty("--hgn-stage-h", v); else host.style.removeProperty("--hgn-stage-h"); }
+  }
   function renderPage() {
     const q = pageQuery();
     let pg = document.getElementById("hgn-page");
@@ -2508,8 +2526,9 @@
     const body = (q === "favs" && !list.length) ? '<p class="hgn-page-empty">' + esc(t.nofavs) + "</p>"
       : storeListHtml(pageSt, list, L, t, favIds, hd, null, q === "stores");
     pg.innerHTML = '<div class="hgn-page-top"><div class="hgn-page-bar"><button type="button" class="hgn-page-back" data-act="back" aria-label="' + esc(t.back) + '">' + LICON.back + "</button>" +
-      '<h1 class="hgn-page-title">' + esc(q === "favs" ? t.favs : q === "new" ? ATXT[L].mibA + " " + ATXT[L].mibB : t.near) + "</h1></div></div>" + body;
+      '<h1 class="hgn-page-title">' + stageTitle(q === "favs" ? t.favsA : q === "new" ? ATXT[L].mibA : t.nearA, q === "favs" ? t.favsB : q === "new" ? ATXT[L].mibB : t.nearB) + "</h1></div></div>" + body;
     watchProdRows(pg);
+    stageFit(pg, pg, ".hgn-sblist,.hgn-page-empty");
   }
   function onPageClick(e) {
     const act = e.target.closest("[data-act]");
@@ -2683,8 +2702,8 @@
      the new design, are the fallback). Hidden while there is text in the search box or search results are showing. */
   let slandSig = "", slandAll = false, slandCat = "", stabsSig = "";
   const STXT2 = {
-    en: { back: "Back", recent: "Recent searches", popular: "Popular searches" },
-    ar: { back: "رجوع", recent: "عمليات البحث الأخيرة", popular: "عمليات بحث شائعة" }
+    en: { back: "Back", recent: "Recent searches", popular: "Popular searches", titleA: "What are you", titleB: "looking for?" },
+    ar: { back: "رجوع", recent: "عمليات البحث الأخيرة", popular: "عمليات بحث شائعة", titleA: "عمّ تبحث", titleB: "اليوم؟" }
   };
   const SL_ICON = {
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2732,6 +2751,9 @@
       de.classList.toggle("hgn-sland-on", false); de.classList.toggle("hgn-scat-on", false);
       if (box) box.remove();
       if (tabs) tabs.remove();
+      const st = document.getElementById("hgn-stitle");
+      if (st) st.remove();
+      if (onSearch) stageFit(root, root, null, ".scheme-global-search-mobile-header");
       slandSig = ""; stabsSig = "";
       if (!onSearch) slandCat = ""; /* a chosen tab is kept while typing or with results, forgotten when Search is left */
     };
@@ -2779,6 +2801,11 @@
       const fav = document.getElementById("hgn-sfav");
       const first = fav && fav.nextElementSibling === box ? fav : box;
       if (tabs.nextElementSibling !== first) first.insertAdjacentElement("beforebegin", tabs);
+      /* (2026-12-06) the page title on the purple stage, above the tabs */
+      let st = document.getElementById("hgn-stitle");
+      if (!st) { st = document.createElement("h1"); st.id = "hgn-stitle"; }
+      if (st.nextElementSibling !== tabs) tabs.insertAdjacentElement("beforebegin", st);
+      if (st.getAttribute("data-l") !== L) { st.setAttribute("data-l", L); st.setAttribute("dir", ar ? "rtl" : "ltr"); st.innerHTML = stageTitle(s2.titleA, s2.titleB); }
       const tsig = [L, slandCat, cats.map((c) => c.id || c._id).join(",")].join("#");
       if (tsig !== stabsSig) {
         stabsSig = tsig;
@@ -2786,6 +2813,8 @@
         tabs.innerHTML = tabButtons(cats, slandCat, t);
       }
     } else if (tabs) { tabs.remove(); stabsSig = ""; }
+    if (!tabs || !tabs.isConnected) { const st = document.getElementById("hgn-stitle"); if (st) st.remove(); }
+    stageFit(root, root, null, tabs && tabs.isConnected ? "#hgn-stabs" : ".scheme-global-search-mobile-header");
     de.classList.toggle("hgn-scat-on", !!slandCat);
     /* a chosen tab: that category's stores near the customer (the shared store list), instead of the searches */
     const catList = slandCat ? nearStores(hd).filter((m) => (m.merchant_category_ids || []).some((x) => String(x) === slandCat)) : null;
@@ -3958,7 +3987,7 @@
   }
 
   /* + #hgn-sland, #hgn-shead and both cart buttons (2026-10-20): changes inside our own boxes never need a re-run */
-  const NOISE = ".hgn-sfilter,.hgn-ssearch,#hgn-sq-none,.hgn-empty,#hgn-done,#hgn-vc,.hgn-co-sum,.hgn-co-oh,.hgn-co-tiph,.hgn-co-bill,.hgn-cs-also,#hgn-pz,.hgn-mc-n,.hgn-mc-chev,.hgn-mc-thumbs,.hgn-mc-total,.hgn-mc-go,#hgn-co-addr,.hgn-co-title,.hgn-co-instr,#hgn-page,#hgn-sres,#hgn-catpage,#hgn-sfav,.hgn-acct-fav,#hgn-sinfo,.hgn-open,.hgn-thumb,.hg-ph,#hgn-home,#hgn-sland,#hgn-stabs,#hgn-shead,#hg-cart-btn,#hg-search-cart";
+  const NOISE = ".hgn-sfilter,.hgn-ssearch,#hgn-sq-none,.hgn-empty,#hgn-done,#hgn-vc,.hgn-co-sum,.hgn-co-oh,.hgn-co-tiph,.hgn-co-bill,.hgn-cs-also,#hgn-pz,.hgn-mc-n,.hgn-mc-chev,.hgn-mc-thumbs,.hgn-mc-total,.hgn-mc-go,#hgn-co-addr,.hgn-co-title,.hgn-co-instr,#hgn-page,#hgn-sres,#hgn-catpage,#hgn-sfav,.hgn-acct-fav,#hgn-sinfo,.hgn-open,.hgn-thumb,.hg-ph,#hgn-home,#hgn-sland,#hgn-stabs,#hgn-stitle,#hgn-shead,#hg-cart-btn,#hg-search-cart";
   function relevant(recs) {
     for (let i = 0; i < recs.length; i++) {
       const r = recs[i], el = r.target && (r.target.nodeType === 1 ? r.target : r.target.parentNode);

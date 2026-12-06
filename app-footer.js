@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0330 */
+/* hg-version 2026-12-06-0400 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -318,9 +318,16 @@
     /* (2026-10-21) our category page (html.hgn-cat-on) has an off-white header, so the strip is off-white too (was purple:
        Home's header, still loaded under it, made the strip purple). Same for our Stores near you / Favourites pages
        (html.hgn-page-open): their bar is off-white too, and they open over Home. */
-    if (document.getElementById("MultiVendorSearch") || html.classList.contains("hg-search-page") || catOnScreen(html) || html.classList.contains("hgn-page-open")) {
+    /* (2026-12-06, purple look) Search and our Stores near you / Favourites pages sit on the purple stage: the strip is its
+       flat top colour #2D156F. Our category page keeps its off-white bar (checked first: Search can stay loaded under it). */
+    if (catOnScreen(html)) {
       setIf(strip.style, "transition", "none");
       setIf(strip.style, "background-color", "rgb(255,252,249)");
+      return;
+    }
+    if (document.getElementById("MultiVendorSearch") || html.classList.contains("hg-search-page") || html.classList.contains("hgn-page-open")) {
+      setIf(strip.style, "transition", "none");
+      setIf(strip.style, "background-color", "rgb(45,21,111)");
       return;
     }
     if (!root || html.classList.contains("native-status-bar-transparent")) {
