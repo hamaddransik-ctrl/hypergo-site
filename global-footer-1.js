@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2230 */
+/* hg-version 2026-12-06-0330 */
 (function () {
   /* The phone header and Home are drawn by app-new.js (loaded by app-footer.js in the app and web-footer.js on the website).
      This file draws the computer top bar, the Account page, the bottom nav, forms and the other shared fixes.
@@ -532,9 +532,10 @@
   }
 
   /* ================= BOTTOM NAV + CART IN THE HEADER (mobile / app) =================
-     - Bottom nav: white bar, soft top shadow, purple active item with a light purple pill,
-       one consistent icon set (masks, follow the text colour), Cart item hidden.
-       Hyperzod's dark nav colours come from --scheme-background / --scheme-text, forced here.
+     - Bottom nav (2026-12-06, purple look chosen by Hamad; was a white bar): a floating bar in the website footer's deep
+       purple (design-system 10c gradient) with an Opus edge at 30%, Opus icons and names, and the open tab as an Appetite
+       pill with Satin Deep Black icon and name (the footer's Appetite pill). One consistent icon set (masks, follow the
+       text colour), Cart item hidden. Hyperzod's dark nav colours come from --scheme-background / --scheme-text, forced here.
      - Cart: round button in the top-right of the header; taps the (hidden) native Cart
        button so Hyperzod's own cart logic runs; the red badge mirrors the native one. */
 
@@ -585,19 +586,21 @@
       st.id = "hg-nav-style";
       st.textContent =
         "@media (max-width:959.98px){" +
-        /* Talabat sizes (2026-10-20): a 1pt line on top (no shadow), 20pt icons 15 under it, 12pt labels (baseline 49 under the line), 53 tall */
-        N + "{background:#FFFCF9 !important;color:#6B7280 !important;box-shadow:none !important;border-top:1px solid #E5E5E5 !important;}" +
-        N + " .classic-nav-container{background:#FFFCF9 !important;background-image:none !important;padding-top:0 !important;padding-bottom:0 !important;transform:none !important;}" +
-        N + "{transform:none !important;bottom:0 !important;opacity:1 !important;visibility:visible !important;}" +
+        /* floating purple bar (2026-12-06): 64 tall, 14 in from the sides and above the bottom (plus Hyperzod's safe area) */
+        N + "{left:14px !important;width:calc(100% - 28px) !important;height:64px !important;bottom:calc(14px + var(--multi-vendor-footer-safe-area,0px)) !important;border-radius:28px !important;overflow:hidden !important;" +
+          "background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%) !important;" +
+          "color:#CCCBE3 !important;border:0 !important;box-shadow:inset 0 0 0 1px rgba(204,203,227,.3),0 18px 40px -12px rgba(27,12,67,.6) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}" +
+        N + " .v-bottom-navigation__content{height:64px !important;padding-bottom:0 !important;background:none !important;}" +
+        N + " .classic-nav-container{height:64px !important;background:none !important;background-image:none !important;padding:0 8px !important;transform:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}" +
+        N + "{transform:none !important;opacity:1 !important;visibility:visible !important;}" +
         N + C + "cart']{display:none !important;}" +
-        N + " .classic-footer-btn{color:#6B7280 !important;}" +
-        N + " .classic-footer-btn.classic-tab-active{color:#5A29DE !important;}" +
-        N + " .classic-footer-btn .nav-label{color:inherit !important;font-size:calc(var(--hg-fs, 1px) * 12) !important;font-weight:400 !important;line-height:1.2 !important;position:relative;z-index:1;}" +
-        /* active tab: purple icon, dark label (Talabat style, 2026-10-21) */
-        N + " .classic-footer-btn.classic-tab-active .nav-label{font-weight:500 !important;color:#262626 !important;}" +
+        N + " .classic-footer-btn{color:#CCCBE3 !important;background:none !important;}" +
+        N + " .classic-footer-btn.classic-tab-active{color:#1B2023 !important;background:#ACE4AA !important;border-radius:25px !important;height:50px !important;padding:0 22px !important;}" +
+        N + " .classic-footer-btn .nav-label{color:inherit !important;font-size:calc(var(--hg-fs, 1px) * 12) !important;font-weight:500 !important;line-height:1.2 !important;position:relative;z-index:1;}" +
+        N + " .classic-footer-btn.classic-tab-active .nav-label{font-weight:700 !important;}" +
         "html[lang^='ar'] " + N + " .classic-footer-btn .nav-label{overflow:visible !important;height:auto !important;line-height:1.6 !important;-webkit-line-clamp:unset !important;display:block !important;}" +
-        "html[lang^='ar'] " + N + " .classic-nav-container .classic-footer-btn__content--with-label{padding-top:6px !important;padding-bottom:3px !important;}" +
-        N + " .classic-nav-container .classic-footer-btn__content--with-label{position:relative;min-height:0 !important;padding:14px 12px 1px !important;gap:3px !important;}" + /* 53 tall with the line, label baseline 49 under it (Talabat, 2026-10-21; was 50) */
+        "html[lang^='ar'] " + N + " .classic-nav-container .classic-footer-btn__content--with-label{padding-top:0 !important;padding-bottom:0 !important;}" +
+        N + " .classic-nav-container .classic-footer-btn__content--with-label{position:relative;min-height:0 !important;padding:0 4px !important;gap:3px !important;}" + /* icon and name centred in the 64 bar (2026-12-06; was 14 / 1 for the 53 white bar) */
         N + " .classic-nav-item[data-hg-nav]:not([data-hg-nav='other']) .classic-footer-btn__content object{display:none !important;}" +
         N + " .classic-nav-item[data-hg-nav]:not([data-hg-nav='other']) .classic-footer-btn__content::before{content:'';display:block;position:relative;z-index:1;width:20px;height:20px;background:currentColor;" +
           "-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;}" +
@@ -606,10 +609,10 @@
         N + C + "reorder'] .classic-footer-btn__content::before{-webkit-mask-image:" + navMask(NAV_ICONS.reorder) + ";mask-image:" + navMask(NAV_ICONS.reorder) + ";}" +
         N + C + "account'] .classic-footer-btn__content::before{-webkit-mask-image:" + navMask(NAV_ICONS.account) + ";mask-image:" + navMask(NAV_ICONS.account) + ";}" +
         /* Orders opened from Account keeps the Account tab lit (not Reorder) */
-        "html.hg-orders-acct " + N + C + "reorder'] .classic-footer-btn{color:#6B7280 !important;}" +
-        "html.hg-orders-acct " + N + C + "account'] .classic-footer-btn{color:#5A29DE !important;}" +
-        "html.hg-orders-acct " + N + C + "reorder'] .classic-footer-btn .nav-label{color:inherit !important;font-weight:400 !important;}" +
-        "html.hg-orders-acct " + N + C + "account'] .classic-footer-btn .nav-label{color:#262626 !important;font-weight:500 !important;}" +
+        "html.hg-orders-acct " + N + C + "reorder'] .classic-footer-btn{color:#CCCBE3 !important;background:none !important;}" +
+        "html.hg-orders-acct " + N + C + "account'] .classic-footer-btn{color:#1B2023 !important;background:#ACE4AA !important;border-radius:25px !important;height:50px !important;padding:0 22px !important;}" +
+        "html.hg-orders-acct " + N + C + "reorder'] .classic-footer-btn .nav-label{font-weight:500 !important;}" +
+        "html.hg-orders-acct " + N + C + "account'] .classic-footer-btn .nav-label{font-weight:700 !important;}" +
         N + " .v-btn__overlay, "+N+" .v-btn__underlay{display:none !important;}" +
         N + " .v-badge--dot .v-badge__badge{bottom:calc(100% - 15px) !important;inset-inline-start:calc(50% + 9px) !important;}" +
         "}";
