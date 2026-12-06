@@ -142,7 +142,7 @@ html.hg-new-app #hgn-home{background:#F4F2FA;padding-bottom:calc(110px + env(saf
 /* (2026-12-06, wordmark option C) Home sign-off on phones: "Made in Bahrain" (Jakarta 800 12px #5A29DE, 2.4px tracking) over the
    full-colour wordmark, nearly the screen wide, fading downwards; its lower part runs into Home's bottom padding, under the
    floating menu. Not on computers (the website footer signs off there). */
-html.hg-new-app #hgn-home .hgn-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin:48px 0 -64px;padding:0 9px;overflow:hidden;pointer-events:none;user-select:none;}
+html.hg-new-app #hgn-home .hgn-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin:48px 0 -40px;padding:0 9px;overflow:hidden;pointer-events:none;user-select:none;}
 html.hg-new-app #hgn-home .hgn-sign-t{margin:0;font:800 12px/16px "Plus Jakarta Sans",var(--hg-font),sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#5A29DE;}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-sign-t{font-family:var(--hg-font);letter-spacing:0;font-size:13px;}
 html.hg-new-app #hgn-home .hgn-sign-wm{display:block;width:100%;max-width:420px;height:auto;opacity:.9;
