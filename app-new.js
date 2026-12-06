@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0400 */
+/* hg-version 2026-12-06-0730 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -913,7 +913,8 @@
      each put on the same cream-peach background with a soft glow and shadow, stored in the repo's cat-icons folder and
      matched by Hyperzod category id. A category not listed keeps Hyperzod's own image.
      (Older sets: cat-photos = product cut-outs, cat-photos-real = real-scene photos.) */
-  const CAT_PHOTO_BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/cat-icons/";
+  /* (2026-12-06) pictures come from HyperZod's image storage (window.__hgImg, global-footer-1.js), GitHub Pages if missing */
+  const HG_IMG = (p) => (window.__hgImg && window.__hgImg[p]) || "https://hamaddransik-ctrl.github.io/hypergo-site/" + p;
   const CAT_PHOTOS = {
     "6a9beeebdda6795f8c065933": "food", "6a9bf071dda6795f8c065936": "retail-trade", "6a9bee55dda6795f8c065932": "flowers",
     "6a9bef69288fb9d9e903a7e4": "beauty", "6a9bee60288fb9d9e903a7e2": "electronics", "6a9bf0ae288fb9d9e903a7e8": "perfumes",
@@ -926,7 +927,6 @@
      (2026-10-28) Pictures: the HyperGo character with a store's product (Alia Flowers, a BE sneaker, a Hot Wheels set,
      a perfume), 900x600, in the repo's occasion-photos folder (Nouf). The category pictures are only used on the
      category tiles. */
-  const OCC_IMG_BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/occasion-photos/";
   const OCCASIONS = [
     { en: "Get well soon", ar: "سلامتك", cat: "6a9bee55dda6795f8c065932", img: "occ-flowers" },
     { en: "Treat yourself", ar: "دلّل نفسك", cat: "6a9bef4fdda6795f8c065935", img: "occ-fashion" },
@@ -935,7 +935,7 @@
   ];
   function catPhoto(c) {
     const slug = CAT_PHOTOS[c && (c.id || c._id)];
-    return slug ? CAT_PHOTO_BASE + slug + ".webp" : "";
+    return slug ? HG_IMG("cat-icons/" + slug + ".webp") : "";
   }
   function catLabel(c) {
     const n = (c && c.name) || "";
@@ -975,7 +975,7 @@
     return OCCASIONS.map((o) => ({ o, c: catMap[o.cat] })).filter((x) => x.c && x.c.status !== false && x.c.status !== 0).map(({ o, c }) => {
       const href = catHref(c, L);
       return '<a class="hgn-tk" href="' + esc(href) + '" data-href="' + esc(href) + '" aria-label="' + esc(o[L] + ", " + catLabel(c)) + '">' +
-        '<span class="hgn-tk-pic"><img src="' + esc(OCC_IMG_BASE + o.img + ".webp") + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="hgn-tk-pic"><img src="' + esc(HG_IMG("occasion-photos/" + o.img + ".webp")) + '" alt="" loading="lazy" decoding="async"></span>' +
         '<span class="hgn-tk-stub"><span class="hgn-tk-t hgn-jak">' + esc(o[L]) + "</span>" +
         '<span class="hgn-tk-s">' + esc(catLabel(c)) + "</span>" +
         '<span class="hgn-tk-go">' + GO_ARROW + "</span></span></a>";
@@ -1070,7 +1070,6 @@
      Each one opens its store and shows only while that store is in the customer's nearby list and taking orders.
      Photos: the stores' own photos (Nouf's Merchants folder), cropped to each frame, in the repo's campaigns folder.
      The "This weekend only, free delivery" banner is NOT here on purpose (not true yet). */
-  const CAMP_BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/campaigns/";
   const CAMPAIGNS = [
     { id: "6a92c1dce473eb7393060782", kind: "k1", img: "make-their-day",
       en: { a: "Make their", b: "day.", cta: "Shop flowers" }, ar: { a: "اصنع", b: "يومهم.", cta: "تسوّق الورد" } },
@@ -1089,7 +1088,7 @@
   function campSlide(c, m, L) {
     const T = c[L], href = storeHref(m, L);
     seenStores[m._id || m.id] = m;
-    const img = '<img src="' + esc(CAMP_BASE + c.img + ".webp") + '" alt="" decoding="async">';
+    const img = '<img src="' + esc(HG_IMG("campaigns/" + c.img + ".webp")) + '" alt="" decoding="async">';
     const eye = T.eye ? '<span class="hgn-k-eye">' + esc(T.eye) + "</span>" : "";
     const cta = T.cta ? '<span class="hgn-k-cta">' + esc(T.cta) + "</span>" : "";
     let h = "", pic = "", extra = "";
@@ -1294,7 +1293,6 @@
      Computers show 5 cards and "See all N" (more than 5), which opens all of them: /home?hgn=new. */
   const SERR_SVG = '<svg viewBox="0 0 84 300" preserveAspectRatio="none"><path fill="currentColor" d="M84 0H30L0 30L30 60L0 90L30 120L0 150L30 180L0 210L30 240L0 270L30 300H84Z"/></svg>';
   const SERR = '<span class="hgn-mib-serr" aria-hidden="true">' + SERR_SVG + "</span>";
-  const HERO_CUT = "https://hamaddransik-ctrl.github.io/hypergo-site/occasion-cutouts/"; /* Home stage pictures (2026-12-06) */
   const MIB_CHEV = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   function initials(n) {
     return String(n || "").trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join("").toUpperCase();
@@ -1544,9 +1542,9 @@
       '<section class="hgn-hero"><h1 class="hgn-hero-h"><span class="hgn-jak">' + esc(t.heroA) + '</span> <span class="hgn-serif">' + esc(t.heroB) + "</span></h1>" +
       '<p class="hgn-hero-p">' + esc(t.heroP) + "</p>" +
       '<span class="hgn-hero-art" aria-hidden="true">' +
-      '<img class="hgn-hero-img h3" src="' + HERO_CUT + 'party-stores.webp" alt="" decoding="async">' +
-      '<img class="hgn-hero-img h2" src="' + HERO_CUT + 'flowers.webp" alt="" decoding="async">' +
-      '<img class="hgn-hero-img h1" src="' + HERO_CUT + 'gifts.webp" alt="" decoding="async">' +
+      '<img class="hgn-hero-img h3" src="' + HG_IMG("occasion-cutouts/party-stores.webp") + '" alt="" decoding="async">' +
+      '<img class="hgn-hero-img h2" src="' + HG_IMG("occasion-cutouts/flowers.webp") + '" alt="" decoding="async">' +
+      '<img class="hgn-hero-img h1" src="' + HG_IMG("occasion-cutouts/gifts.webp") + '" alt="" decoding="async">' +
       '<span class="hgn-pearl g1"></span><span class="hgn-pearl o1"></span><span class="hgn-pearl g2"></span></span></section>';
     html += '<section class="hgn-cats" aria-label="' + esc(t.cats) + '"><div class="hgn-cat-grid">';
     html += catTilesHtml(cats, L, newCats) + "</div></section></div>";
@@ -3863,7 +3861,6 @@
        Hyperzod has found no orders; with orders, ours goes and Hyperzod's list shows.
        Cart page: once Hyperzod shows its empty cart.
      - Computers (cart panel), and My Orders opened from Account: the same as a card inside Hyperzod's empty block. */
-  const PZ_CUT = "https://hamaddransik-ctrl.github.io/hypergo-site/occasion-cutouts/";
   const PZ_TXT = {
     en: { reoT: "Reorder", reoA: "Nothing to reorder", reoB: "yet.", reoP: "When you order, your shops show up here so you can order again in one tap.",
       cartT: "Your cart", cartA: "Your cart is", cartB: "empty.", cartP: "Add something from a shop near you and it will show up here.",
@@ -3885,7 +3882,7 @@
     }
     return '<section class="hgn-pz-top"><span class="hgn-pz-serr" aria-hidden="true">' + SERR_SVG + "</span>" +
       (page ? '<h1 class="hgn-pz-t hgn-jak">' + esc(reo ? T.reoT : T.cartT) + "</h1>" : "") +
-      '<div class="hgn-pz-art n' + pics.length + '" aria-hidden="true">' + pics.map((p, i) => '<img class="hgn-pz-img p' + (i + 1) + '" src="' + PZ_CUT + p + '.webp" alt="" decoding="async">').join("") + "</div>" +
+      '<div class="hgn-pz-art n' + pics.length + '" aria-hidden="true">' + pics.map((p, i) => '<img class="hgn-pz-img p' + (i + 1) + '" src="' + HG_IMG("occasion-cutouts/" + p + ".webp") + '" alt="" decoding="async">').join("") + "</div>" +
       '<div class="hgn-pz-txt"><h2 class="hgn-pz-h"><span class="hgn-jak">' + esc(reo ? T.reoA : T.cartA) + '</span><span class="hgn-serif">' + esc(reo ? T.reoB : T.cartB) + "</span></h2>" +
       '<p class="hgn-pz-p">' + esc(reo ? T.reoP : T.cartP) + "</p>" +
       '<div class="hgn-pz-acts"><button type="button" class="hgn-pz-go" data-go="search">' + esc(T.go) + '<span class="hgn-pz-arrow">' + GO_ARROW + "</span></button>" +

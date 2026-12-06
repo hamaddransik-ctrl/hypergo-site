@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0700 */
+/* hg-version 2026-12-06-0730 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -736,6 +736,8 @@
   if (window.__hgWebFoot) return;
   window.__hgWebFoot = 1;
   var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/";
+  /* (2026-12-06) pictures come from HyperZod's image storage (window.__hgImg, global-footer-1.js), GitHub Pages if missing */
+  var IMG = function (p) { return (window.__hgImg && window.__hgImg[p]) || BASE + p; };
   var CATS = [
     ["food", "6a9beeebdda6795f8c065933", "Food", "مطاعم"],
     ["flowers", "6a9bee55dda6795f8c065932", "Flowers", "ورد"],
@@ -797,7 +799,7 @@
     var ig = nat(mf, ".social-links a", "https://www.instagram.com/hypergobh");
     var cats = CATS.map(function (c) {
       var href = "/" + L + "/m-category/" + c[0] + "/" + c[1] + "?categoryCollection=true";
-      return '<a class="hgf-cat" href="' + href + '" data-hgf-int><img src="' + BASE + "cat-icons/" + c[0] + '.webp" alt="" loading="lazy"><span>' +
+      return '<a class="hgf-cat" href="' + href + '" data-hgf-int><img src="' + IMG("cat-icons/" + c[0] + ".webp") + '" alt="" loading="lazy"><span>' +
         (L === "ar" ? c[3] : c[2]) + "</span></a>";
     }).join("");
     return '<span class="hgf-serr">' + SERR + '</span><div class="hgf-wrap">' +
@@ -805,9 +807,9 @@
         (logo ? '<img class="hgf-logo" src="' + esc(logo.getAttribute("src")) + '" alt="HyperGo" data-hgf-home>' : "") +
         '<h2 class="hgf-h"><span class="hgn-jak">' + T.a + '</span><span class="hgn-serif">' + T.b + "</span></h2>" +
         '<p class="hgf-sub">' + T.sub + '</p><div class="hgf-badges">' + badge(gp) + badge(as) + "</div></div>" +
-        '<div class="hgf-art" aria-hidden="true"><img class="hgf-a2" src="' + BASE + 'occasion-cutouts/flowers.webp" alt="" loading="lazy">' +
-          '<img class="hgf-a1" src="' + BASE + 'occasion-cutouts/gifts.webp" alt="" loading="lazy">' +
-          '<img class="hgf-a3" src="' + BASE + 'occasion-cutouts/party-stores.webp" alt="" loading="lazy">' +
+        '<div class="hgf-art" aria-hidden="true"><img class="hgf-a2" src="' + IMG("occasion-cutouts/flowers.webp") + '" alt="" loading="lazy">' +
+          '<img class="hgf-a1" src="' + IMG("occasion-cutouts/gifts.webp") + '" alt="" loading="lazy">' +
+          '<img class="hgf-a3" src="' + IMG("occasion-cutouts/party-stores.webp") + '" alt="" loading="lazy">' +
           '<i class="hgf-pearl" style="width:22px;height:22px;top:20px;inset-inline-start:12%"></i>' +
           '<i class="hgf-pearl is-o" style="width:16px;height:16px;bottom:30px;inset-inline-end:20%"></i></div></div>' +
       '<p class="hgf-label">' + T.cats + '</p><div class="hgf-cats">' + cats + "</div>" +

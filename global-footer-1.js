@@ -1,4 +1,39 @@
-/* hg-version 2026-12-06-0515 */
+/* hg-version 2026-12-06-0730 */
+/* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
+   cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
+   by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
+   Builder (Add Assets) and put its link here. */
+window.__hgImg = {
+    "campaigns/gym-day.webp": "https://cdn-upload.hyperzod.app/public/6790/images/e34af122-08bb-4041-ad1b-73c8567d9185.webp",
+    "campaigns/made-in-bahrain.webp": "https://cdn-upload.hyperzod.app/public/6790/images/9f43b3aa-c9f1-4a54-8e05-2f770419b688.webp",
+    "campaigns/make-their-day.webp": "https://cdn-upload.hyperzod.app/public/6790/images/ebcdf448-1f7b-40a2-bb64-aebe18790797.webp",
+    "campaigns/party.webp": "https://cdn-upload.hyperzod.app/public/6790/images/f73177da-eb88-420f-b4b4-019cea7624a4.webp",
+    "cat-icons/baby-care.webp": "https://cdn-upload.hyperzod.app/public/6790/images/9490c72b-4073-4fa6-bc7d-a2260e695fd8.webp",
+    "cat-icons/beauty.webp": "https://cdn-upload.hyperzod.app/public/6790/images/e5dc0e4b-8fb2-4508-882c-4a4e8bef677b.webp",
+    "cat-icons/electronics.webp": "https://cdn-upload.hyperzod.app/public/6790/images/18d5ccff-37dd-449a-a756-128f739e30c3.webp",
+    "cat-icons/fashion.webp": "https://cdn-upload.hyperzod.app/public/6790/images/0f70b1e6-bc37-4231-bdb8-0b4d71737d0a.webp",
+    "cat-icons/flowers.webp": "https://cdn-upload.hyperzod.app/public/6790/images/b843a5bb-48ba-4697-936b-8b2211527c1a.webp",
+    "cat-icons/food.webp": "https://cdn-upload.hyperzod.app/public/6790/images/1ea54283-d5f0-42aa-9dfd-b0b4bce05c4c.webp",
+    "cat-icons/gifts.webp": "https://cdn-upload.hyperzod.app/public/6790/images/930f98ac-1b0f-4ea5-8eba-f240c689cffc.webp",
+    "cat-icons/groceries.webp": "https://cdn-upload.hyperzod.app/public/6790/images/b8df3d4e-781d-42d6-bbea-f702ed0448cc.webp",
+    "cat-icons/home-goods.webp": "https://cdn-upload.hyperzod.app/public/6790/images/41c3e210-d2dd-4c59-b9f7-d3466a5716f4.webp",
+    "cat-icons/nutrition.webp": "https://cdn-upload.hyperzod.app/public/6790/images/eacc720c-1580-4fd8-8f85-bfff9a844353.webp",
+    "cat-icons/party-stores.webp": "https://cdn-upload.hyperzod.app/public/6790/images/b6503368-24b6-47c8-af94-3e1ac074ee31.webp",
+    "cat-icons/perfumes.webp": "https://cdn-upload.hyperzod.app/public/6790/images/d1c20564-e3f2-4c14-8cef-d0baf486eb23.webp",
+    "cat-icons/pets.webp": "https://cdn-upload.hyperzod.app/public/6790/images/90170a1a-0e24-46fd-8a74-32f0e8da44d7.webp",
+    "cat-icons/pharmacies.webp": "https://cdn-upload.hyperzod.app/public/6790/images/ed3c304a-e42b-43d6-a83d-f0051bbd5966.webp",
+    "cat-icons/retail-trade.webp": "https://cdn-upload.hyperzod.app/public/6790/images/a65ce29a-fe1f-4701-8c04-417b8a30a33a.webp",
+    "cat-icons/sports.webp": "https://cdn-upload.hyperzod.app/public/6790/images/b2207207-263e-4163-bd66-1d07b6731145.webp",
+    "cat-icons/toys.webp": "https://cdn-upload.hyperzod.app/public/6790/images/2fbef51c-e022-483d-9cce-5eb30acf8a08.webp",
+    "occasion-cutouts/flowers.webp": "https://cdn-upload.hyperzod.app/public/6790/images/86305c2e-8f66-4982-b130-aa8457bfc458.webp",
+    "occasion-cutouts/gifts.webp": "https://cdn-upload.hyperzod.app/public/6790/images/de594fde-a159-4efc-81b8-f5fcb5c54f0e.webp",
+    "occasion-cutouts/nutrition.webp": "https://cdn-upload.hyperzod.app/public/6790/images/aef9d285-4835-4dab-a525-f408c6e01e03.webp",
+    "occasion-cutouts/party-stores.webp": "https://cdn-upload.hyperzod.app/public/6790/images/708f10f0-3feb-449d-840b-3509a96bab41.webp",
+    "occasion-photos/occ-fashion.webp": "https://cdn-upload.hyperzod.app/public/6790/images/c9665aa0-d41c-4137-b3b4-2c0356d5f2f7.webp",
+    "occasion-photos/occ-flowers.webp": "https://cdn-upload.hyperzod.app/public/6790/images/fd71bfc6-2f6c-4cd8-a42c-fdfaa62981b3.webp",
+    "occasion-photos/occ-perfume.webp": "https://cdn-upload.hyperzod.app/public/6790/images/4579e773-fc7e-4e9f-aa67-66b7ce423378.webp",
+    "occasion-photos/occ-toys.webp": "https://cdn-upload.hyperzod.app/public/6790/images/5be410a3-31c1-4cc1-aa03-3c95e49e37fd.webp"
+};
 (function () {
   /* The phone header and Home are drawn by app-new.js (loaded by app-footer.js in the app and web-footer.js on the website).
      This file draws the computer top bar, the Account page, the bottom nav, forms and the other shared fixes.
