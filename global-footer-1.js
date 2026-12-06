@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0730 */
+/* hg-version 2026-12-06-0800 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -902,7 +902,7 @@ window.__hgImg = {
       "html.hg-acct-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:#2D156F !important;}" +
       /* page + header */
       "#app .scheme-profile-page.scheme-profile-page{padding-top:calc(60px + var(--native-status-bar-height,0px)) !important;background:#F4F2FA;}" +
-      "#app .scheme-profile-page.hg-acct-root{background:#F4F2FA;}" +
+      "#app .scheme-profile-page.hg-acct-root{background:#F4F2FA !important;}" + /* !important: beats Hyperzod's colour-scheme rule (background:var(--scheme-background) !important) */
       "#app .scheme-profile-page.hg-acct-root .hpz-page-surface{background:transparent !important;}" +
       "#app .scheme-profile-page .scheme-mobile-page-header{background:#2D156F !important;box-shadow:none !important;}" +
       "#app .scheme-profile-page:not(.hg-acct-root) .scheme-mobile-page-header{border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(90,41,222,.18) !important;}" +
@@ -913,7 +913,7 @@ window.__hgImg = {
       /* hero: left-aligned greeting (no avatar), smaller type */
       /* (2026-10-21) account sub-page titles (Orders, addresses, language...) 16 semibold like Talabat's headers (were 17 bold) */
       /* (Talabat account, 2026-10-21) name 18 bold, rows 52 tall, 20pt icons, labels 14 semibold, values 14 grey */
-      "#hg-acct-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);border-radius:0 0 32px 32px;" +
+      "#hg-acct-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);border-radius:0 0 32px 32px;}" + /* (2026-12-06) this closing } was missing, so the rules after it (padding, white text, the button) were dropped */
       "html[lang^='ar'] #hg-acct-hero{background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}" +
       "#hg-acct-hero{padding:12px 20px 22px;margin-top:-1px;color:#fff;font-family:inherit;}" +
       "#hg-acct-hero .hg-wm{position:absolute;inset-inline-end:-22px;bottom:-40px;width:150px;height:150px;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.3;pointer-events:none;}" +
