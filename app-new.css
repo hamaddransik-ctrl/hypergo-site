@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1430 */
+/* hg-version 2026-12-06-1500 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1733,6 +1733,8 @@ html.hgn-done-on body{overflow:hidden;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-tab{flex:none !important;height:38px !important;padding:0 16px !important;border-radius:19px !important;background:#FFFFFF !important;
     box-shadow:inset 0 0 0 1px #E6E1F3 !important;cursor:pointer;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-tab>div{gap:6px !important;overflow:visible !important;}
+  /* (2026-12-06) Hyperzod keeps an empty 6px dot before each tab name (it only gets a colour once something in that tab is picked); empty, it pushed the name off centre */
+  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-tab span.tw-rounded-full:not([class*="tw-bg-"]){display:none !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-tab span:last-child{font-size:14px !important;line-height:18px !important;font-weight:600 !important;color:#1B2023 !important;white-space:nowrap;-webkit-line-clamp:1 !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-tab--active{background:#5A29DE !important;box-shadow:none !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-tab--active span:last-child{color:#FFFFFF !important;}
