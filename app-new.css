@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0430 */
+/* hg-version 2026-12-06-0515 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -344,10 +344,10 @@ html.hg-new-app .hgn-cp-title h1{margin:0;font-size:calc(var(--hg-fs) * 16);line
 html.hg-new-app .hgn-cp-title p{margin:0;font-size:calc(var(--hg-fs) * 12);line-height:16px;font-weight:400;letter-spacing:var(--hg-ls);color:var(--hg-muted);}
 html.hg-new-app .hgn-cp-pills{display:flex;gap:var(--hg-chip-gap);margin-top:16px;padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
 html.hg-new-app .hgn-cp-pills::-webkit-scrollbar{display:none;}
-html.hg-new-app .hgn-cp-pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;margin:0;border:0;border-radius:17px;background:#FFFFFF;
-  box-shadow:inset 0 0 0 1px var(--hg-line);color:var(--hg-ink);font:inherit;font-size:var(--hg-chip-size);letter-spacing:var(--hg-chip-ls);font-weight:500;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+html.hg-new-app .hgn-cp-pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;margin:0;border:0;border-radius:19px;background:#FFFFFF;
+  box-shadow:inset 0 0 0 1px #E6E1F3;color:var(--hg-ink);font:inherit;font-size:var(--hg-chip-size);letter-spacing:var(--hg-chip-ls);font-weight:500;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 html.hg-new-app .hgn-cp-pill svg{width:16px;height:16px;flex:none;}
-html.hg-new-app .hgn-cp-pill.is-dark,html.hg-new-app .hgn-cp-pill.is-on{background:var(--hg-ink);color:#FFFFFF;box-shadow:none;}
+html.hg-new-app .hgn-cp-pill.is-dark,html.hg-new-app .hgn-cp-pill.is-on{background:#5A29DE;color:#FFFFFF;box-shadow:none;} /* chosen pill purple (2026-12-06, was #262626) */
 html.hg-new-app #hgn-catpage .hgn-sortmenu{margin:10px 16px 0;}
 html.hg-new-app .hgn-cp-list{display:flex;flex-direction:column;gap:16px;padding:16px 16px 0;}
 html.hg-new-app .hgn-cc{display:block;min-width:0;}
@@ -666,7 +666,7 @@ html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-p
   html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) #ProductCategoriesNav{display:flex!important;align-items:center!important;gap:16px;}
   html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) #ProductCategoriesNav>.product-categories-nav__scroller{flex:1 1 auto;min-width:0;padding-inline:0!important;}
   /* (2026-10-26) Filter rides with the tabs on computers too (option B, app-new.js sfRide); it was sitting still before the row */
-  html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) .hgn-ssearch{flex:none;width:260px;height:40px;margin-inline-end:16px;padding:0 14px;border:0;border-radius:20px;background:#F4F2FA;box-shadow:inset 0 0 0 1px var(--hg-line);
+  html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) .hgn-ssearch{flex:none;width:260px;height:40px;margin-inline-end:16px;padding:0 14px;border:0;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--hg-line);
     display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:var(--hg-muted);cursor:text;text-align:start;}
   html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) .hgn-ssearch svg{flex:none;width:16px;height:16px;}
   /* (2026-10-25, later) a real field: typing filters the page in place (app-new.js, STORE SEARCH IN PLACE). While typing, the
@@ -803,6 +803,12 @@ html.hg-new-app .hgn-shead-back{flex:none;width:var(--hg-bar-btn);height:var(--h
 html.hg-new-app .hgn-shead-back svg{width:18px;height:18px;}
 html.hg-new-app[lang^="ar"] .hgn-shead-back svg,html.hg-new-app[dir="rtl"] .hgn-shead-back svg{transform:scaleX(-1);}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header > .v-input{grid-column:1 / -1!important;grid-row:2!important;width:auto!important;max-width:none!important;margin:0!important;margin-inline-start:0!important;min-height:var(--hg-bar-field)!important;}
+/* (2026-12-06) Hyperzod now wraps its own back arrow and the field in .scheme-global-search-header-row, so the rule above
+   (field as a direct child) no longer matched: the field sat in row 1 between two back arrows. The row takes row 2, full
+   width, and Hyperzod's arrow is hidden (ours is first). */
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header > .scheme-global-search-header-row{grid-column:1 / -1!important;grid-row:2!important;width:auto!important;max-width:none!important;margin:0!important;gap:0!important;}
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .scheme-global-search-back-btn{display:none!important;}
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .animated-search-field{flex:1 1 auto!important;min-width:0!important;}
 /* GF CSS gives the field 42px start padding for its old icon; the icon is hidden here, so remove it or the field is pushed off-centre */
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .v-input__control{padding-inline-start:0!important;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header .v-field{height:var(--hg-bar-field)!important;min-height:var(--hg-bar-field)!important;box-sizing:border-box!important;padding-inline:0!important;border:1px solid var(--hg-line)!important;border-radius:calc(var(--hg-bar-field) / 2)!important;background:var(--hg-field)!important;box-shadow:none!important;}
@@ -1715,7 +1721,7 @@ html.hgn-done-on body{overflow:hidden;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar .navLight{width:44px !important;height:44px !important;min-width:44px !important;border-radius:22px !important;background:#FFFFFF !important;
     box-shadow:inset 0 0 0 1px #E6E1F3 !important;display:flex !important;align-items:center !important;justify-content:center !important;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar .navLight .v-icon{color:#1B2023 !important;}
-  html.hg-new-app body #app #MerchantSearchPage .merchant-search .v-field{height:44px !important;min-height:44px !important;border-radius:22px !important;background:#F4F2FA !important;box-shadow:inset 0 0 0 1px #E6E1F3 !important;}
+  html.hg-new-app body #app #MerchantSearchPage .merchant-search .v-field{height:44px !important;min-height:44px !important;border-radius:22px !important;background:#FFFFFF !important;box-shadow:inset 0 0 0 1px #E6E1F3 !important;}
   html.hg-new-app body #app #MerchantSearchPage .merchant-search .v-field__overlay,html.hg-new-app body #app #MerchantSearchPage .merchant-search .v-field__outline{display:none !important;}
   html.hg-new-app body #app #MerchantSearchPage .merchant-search input{min-height:44px !important;padding:0 16px !important;font-size:15px !important;color:#1B2023 !important;}
   html.hg-new-app body #app #MerchantSearchPage .merchant-search input::placeholder{color:#6E6880 !important;opacity:1 !important;}
@@ -1756,7 +1762,7 @@ html.hgn-done-on body{overflow:hidden;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-header{padding-top:24px !important;padding-bottom:8px !important;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-header>.tw-overflow-x-auto{margin-inline:0 !important;padding-inline:0 !important;}
   html.hg-new-app body #app #MerchantSearchPage .merchant-search .v-field,html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar .v-field{
-    height:48px !important;min-height:48px !important;border-radius:24px !important;background:#F4F2FA !important;box-shadow:inset 0 0 0 1px #E6E1F3 !important;padding-inline:16px 8px !important;}
+    height:48px !important;min-height:48px !important;border-radius:24px !important;background:#FFFFFF !important;box-shadow:inset 0 0 0 1px #E6E1F3 !important;padding-inline:16px 8px !important;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar .v-field:focus-within{box-shadow:inset 0 0 0 1px #5A29DE,0 0 0 4px rgba(90,41,222,.12) !important;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar .v-field__overlay,html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar .v-field__outline{display:none !important;}
   html.hg-new-app body #app #MerchantSearchPage .scheme-merchant-search-control-bar input{min-height:48px !important;padding:0 8px !important;font-size:15px !important;color:#1B2023 !important;outline:none !important;}

@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0430 */
+/* hg-version 2026-12-06-0515 */
 (function () {
   /* The phone header and Home are drawn by app-new.js (loaded by app-footer.js in the app and web-footer.js on the website).
      This file draws the computer top bar, the Account page, the bottom nav, forms and the other shared fixes.
@@ -864,12 +864,12 @@
     st.textContent =
       "@media (max-width:959.98px){" +
       /* v75: plain CSS status-bar colour (the old JS status-bar code was removed) */
-      "html.hg-acct-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:#8640FC !important;}" +
+      "html.hg-acct-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:#2D156F !important;}" +
       /* page + header */
       "#app .scheme-profile-page.scheme-profile-page{padding-top:calc(60px + var(--native-status-bar-height,0px)) !important;background:#F4F2FA;}" +
       "#app .scheme-profile-page.hg-acct-root{background:#F4F2FA;}" +
       "#app .scheme-profile-page.hg-acct-root .hpz-page-surface{background:transparent !important;}" +
-      "#app .scheme-profile-page .scheme-mobile-page-header{background:#8640FC !important;box-shadow:none !important;}" +
+      "#app .scheme-profile-page .scheme-mobile-page-header{background:#2D156F !important;box-shadow:none !important;}" +
       "#app .scheme-profile-page:not(.hg-acct-root) .scheme-mobile-page-header{border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(90,41,222,.18) !important;}" +
       "#app .scheme-profile-page .scheme-mobile-page-header__surface{background:transparent !important;box-shadow:none !important;}" +
       "#app .scheme-profile-page .scheme-mobile-page-header__title{color:#fff !important;mix-blend-mode:normal !important;transform:none !important;font-size:16px !important;font-weight:600 !important;padding-inline:56px !important;}" +
@@ -878,7 +878,9 @@
       /* hero: left-aligned greeting (no avatar), smaller type */
       /* (2026-10-21) account sub-page titles (Orders, addresses, language...) 16 semibold like Talabat's headers (were 17 bold) */
       /* (Talabat account, 2026-10-21) name 18 bold, rows 52 tall, 20pt icons, labels 14 semibold, values 14 grey */
-      "#hg-acct-hero{position:relative;overflow:hidden;background:#8640FC;border-radius:0 0 26px 26px;padding:12px 20px 22px;margin-top:-1px;color:#fff;font-family:inherit;}" +
+      "#hg-acct-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);border-radius:0 0 32px 32px;" +
+      "html[lang^='ar'] #hg-acct-hero{background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}" +
+      "#hg-acct-hero{padding:12px 20px 22px;margin-top:-1px;color:#fff;font-family:inherit;}" +
       "#hg-acct-hero .hg-wm{position:absolute;inset-inline-end:-22px;bottom:-40px;width:150px;height:150px;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.3;pointer-events:none;}" +
       "#hg-acct-hero .hg-row{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}" +
       "#hg-acct-hero .hg-txt{min-width:0;flex:1;}" +
@@ -1183,7 +1185,7 @@
     st.textContent =
       "@media (max-width:959.98px){" +
       /* v75: restored, matching v57 exactly (no scrim exclusion here - that's how v57 had it) */
-      "html.hg-addr-editor .native-status-bar-bg{background-color:#8640FC !important;}" +
+      "html.hg-addr-editor .native-status-bar-bg{background-color:#2D156F !important;}" +
       /* ---- EDIT PROFILE (bottom sheet) ---- */
       EP + ".v-overlay__content{border-radius:26px 26px 0 0 !important;overflow:hidden;}" +
       EP + ".scheme-edit-profile-surface{border-radius:26px 26px 0 0 !important;background:#FFFCF9 !important;position:relative;}" +
@@ -1210,7 +1212,7 @@
       EP + ".scheme-edit-profile-actions .v-btn:not(.scheme-edit-profile-primary):not(.scheme-edit-profile-secondary){order:3;background:#FFECEF !important;color:#E5384F !important;}" +
 
       /* ---- ADD / EDIT ADDRESS (full screen) ---- */
-      AE + ".scheme-address-editor__header{background:#8640FC !important;margin-top:calc(-1 * var(--native-status-bar-height,0px));padding-top:var(--native-status-bar-height,0px);border-radius:0 0 24px 24px;box-shadow:0 8px 22px rgba(90,41,222,.2);}" +
+      AE + ".scheme-address-editor__header{background:#2D156F !important;margin-top:calc(-1 * var(--native-status-bar-height,0px));padding-top:var(--native-status-bar-height,0px);border-radius:0 0 24px 24px;box-shadow:0 8px 22px rgba(90,41,222,.2);}" +
       AE + ".scheme-address-editor__header>div:first-child{background:transparent !important;box-shadow:none !important;}" +
       AE + ".scheme-address-editor__header>div:first-child span{color:#fff !important;font-size:17px !important;font-weight:700 !important;}" +
       AE + ".scheme-address-editor__header>div:first-child img{filter:brightness(0) invert(1);}" +
