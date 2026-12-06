@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2245 */
+/* hg-version 2026-12-06-0945 */
 /* ============================================================
    HYPERGO ARABIC TYPOGRAPHY
    English remains completely untouched
@@ -160,7 +160,7 @@ html:not(.hg-web-done) body::before {
   position: fixed;
   inset: 0;
   z-index: 2147482000;
-  background: #FFFCF9;
+  background: #F4F2FA;
   animation: hgBootOut .25s ease 10s forwards;
 }
 
