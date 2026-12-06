@@ -1,8 +1,8 @@
-/* hg-version 2026-12-06-0900 */
+/* hg-version 2026-12-06-0945 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
-   (#FFFCF9 off-white page, #341A76 banner, #F4F3F8 image backing, #F2ECFF pill, #EEECEF line, #6B7280 / #5C5C5C greys). */
+   (#F4F2FA lavender page, #FFFFFF cards, #341A76 banner, #F4F3F8 image backing, #F2ECFF pill, #EEECEF line, #6B7280 / #5C5C5C greys). */
 
 /* ---------- fonts (2026-10-20): the phone's own font (iPhone: SF Pro / SF Arabic), see --hg-font below; Inter and IBM Plex are no longer loaded ---------- */
 
@@ -96,7 +96,7 @@ html.hg-new-app .hgn-slide{position:relative;flex:0 0 100%;height:100%;scroll-sn
 html.hg-new-app .hgn-slide-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 html.hg-new-app .hgn-shop{
   display:inline-flex;align-items:center;gap:8px;height:38px;padding-inline-start:16px;padding-inline-end:5px;
-  border-radius:19px;background:#FFFCF9;color:#2A1468;font-size:13px;font-weight:600;white-space:nowrap;
+  border-radius:19px;background:#FFFFFF;color:#2A1468;font-size:13px;font-weight:600;white-space:nowrap;
 }
 html.hg-new-app .hgn-shop-go{
   width:28px;height:28px;border-radius:14px;background:#5A29DE;color:#FFFFFF; /* purple, no orange (2026-10-19) */
@@ -243,7 +243,7 @@ html.hg-new-app .hgn-tag{background:#F4F2FA;box-shadow:none;color:#4A4E54;}
 /* ---------- CHOSEN 2026-10-18 (round 2 previews): banner A2, Stores page B3 + chips, Search favourites D2 ---------- */
 /* banner C1 (2026-10-18): the store's own banner, no shade or text on it; Shop pill bottom end, dots bottom start */
 html.hg-new-app .hgn-shop-c1{position:absolute;bottom:10px;inset-inline-end:10px;height:34px;padding-inline-start:13px;padding-inline-end:4px;gap:7px;font-size:calc(var(--hg-fs) * 14);
-  background:#FFFCF9;color:#2A1468;box-shadow:0 2px 8px rgba(27,32,35,.18);}
+  background:#FFFFFF;color:#2A1468;box-shadow:0 2px 8px rgba(27,32,35,.18);}
 html.hg-new-app .hgn-shop-c1 .hgn-shop-go{width:26px;height:26px;border-radius:13px;}
 /* Stores page: back bar + category chips stay on top */
 html.hg-new-app .hgn-page-top{position:sticky;top:0;z-index:2;background:#F4F2FA;box-shadow:0 1px 0 #EEECEF;}
@@ -885,7 +885,7 @@ html.hg-new-app #hgn-sres .hgn-filters{box-shadow:none;background:none;}
 /* Search: lavender page, the purple stage behind the top bar, the title and the category tabs. (2026-12-06, later) also on
    computers, which have no phone header (no .hgn-shead-on): there the stage shows while the title is on screen. */
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle){position:relative;background:#F4F2FA!important;}
-/* the page behind Search (2026-12-06): global-footer.css paints body and .v-application #FFFCF9, which showed under a short Search page on computers */
+/* the page behind Search (2026-12-06): global-footer.css paints body and .v-application #FFFFFF, which showed under a short Search page on computers */
 html.hg-new-app body:has(#MultiVendorSearch),html.hg-new-app body:has(#MultiVendorSearch) .v-application{background-color:#F4F2FA!important;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch > *,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle) > *{position:relative;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
@@ -1324,7 +1324,7 @@ html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-p
    "Your carts" in Plus Jakarta Sans. app-new.js, CART WITH SEVERAL SHOPS. Brand colours only (no white). */
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel .hgn-cs-t.hgn-jak{font-size:22px;line-height:28px;}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-text>div:has(>.multi-cart-card.hgn-mc){padding:8px 0 24px !important;}
-html.hg-new-app .scheme-cart-panel .multi-cart-card.hgn-mc{padding:0 !important;border:0 !important;border-radius:18px !important;background:#FFFCF9 !important;margin:0 0 12px !important;overflow:hidden;
+html.hg-new-app .scheme-cart-panel .multi-cart-card.hgn-mc{padding:0 !important;border:0 !important;border-radius:18px !important;background:#FFFFFF !important;margin:0 0 12px !important;overflow:hidden;
   display:flex !important;flex-direction:column !important;gap:0 !important;box-shadow:0 0 0 1px #E6E5F1,0 6px 16px -10px rgba(27,32,35,.18) !important;}
 html.hg-new-app .scheme-cart-panel .multi-cart-card.hgn-mc>div:first-child{align-items:center !important;gap:4px;padding:12px 10px 12px 14px;}
 html.hg-new-app[lang^='ar'] .scheme-cart-panel .multi-cart-card.hgn-mc>div:first-child{padding:12px 14px 12px 10px;}
@@ -1365,7 +1365,7 @@ html.hg-new-app .scheme-cart-panel .multi-cart-card.hgn-mc .hgn-mc-go{font-size:
 html.hg-new-app .v-dialog--fullscreen:has(.scheme-cart-panel){background:rgba(27,32,35,.45);}
 html.hg-new-app .v-dialog--fullscreen:has(.scheme-cart-panel)>.v-overlay__content{top:auto !important;bottom:0 !important;
   height:calc(100% - 96px - var(--native-status-bar-height,0px)) !important;max-height:none !important;border-radius:24px 24px 0 0 !important;overflow:hidden !important;}
-html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel{height:100% !important;background:#FFFCF9 !important;border-radius:24px 24px 0 0 !important;
+html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel{height:100% !important;background:#F4F2FA !important;border-radius:24px 24px 0 0 !important;
   padding-top:0 !important;}   /* (2026-10-24) the app's status-bar padding left a 54px gap above the handle: the sheet starts below the status bar */
 /* (2026-10-26) the gap was still there in the app: Hyperzod's later stylesheet puts the status-bar padding on the first child of every
    full-screen sheet with a stronger selector (.v-dialog--fullscreen:not(.native-skip-safe-top) > .v-overlay__content > :first-child),
@@ -1378,12 +1378,13 @@ html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel .hgn-cs-head{display:fl
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel .hgn-cs-t{font-size:20px;line-height:26px;font-weight:800;color:#1B2023;}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel .hgn-cs-s{font-size:13px;line-height:16px;font-weight:400;color:#6E6880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-title .v-btn{position:relative !important;left:auto !important;right:auto !important;top:auto !important;transform:none !important;flex:none;width:40px !important;height:40px !important;
-  min-width:40px !important;border-radius:20px !important;background:#F1ECFF !important;margin:0 !important;margin-inline-start:auto !important;}
+  min-width:40px !important;border-radius:20px !important;background:#FFFFFF !important;box-shadow:inset 0 0 0 1px #E6E1F3 !important;margin:0 !important;margin-inline-start:auto !important;}
 /* (2026-10-24) Hyperzod's own "Cart" title text is an invisible item after the close button: the close button goes to the end */
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>hr.v-divider{display:none !important;}
 /* items */
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-text{padding:0 16px 24px !important;}
-html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel #cartItems2>.v-card-text{padding:0 !important;}
+html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel #cartItems2{border-radius:20px !important;background:#FFFFFF !important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35) !important;overflow:hidden;}
+html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel #cartItems2>.v-card-text{padding:0 16px !important;}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel #cartItems2 .v-list-item{padding:12px 0 !important;}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel #cartItems2 .v-avatar{width:56px !important;height:56px !important;border-radius:12px !important;}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel #cartItems2 .product-name{font-size:15px !important;line-height:20px !important;font-weight:600 !important;color:#1B2023 !important;}
@@ -1414,7 +1415,7 @@ html.hg-new-app .hgn-cs-plus{position:absolute;inset-inline-end:6px;bottom:6px;w
 html.hg-new-app .hgn-cs-pn{font-size:13px;line-height:17px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 html.hg-new-app .hgn-cs-pp{font-size:13px;line-height:17px;font-weight:700;}
 /* Checkout button: "Checkout" on the start side, the total on the end side */
-html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions{padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px)) !important;background:#FFFCF9 !important;
+html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions{padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px)) !important;background:#FFFFFF !important;
   box-shadow:0 -6px 20px rgba(27,32,35,.06);}
 html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions .v-card.bg-button_normal{height:54px !important;border-radius:27px !important;background:#5A29DE !important;
   display:flex !important;flex-direction:row-reverse !important;align-items:center !important;justify-content:space-between !important;padding:0 22px !important;box-shadow:none !important;}
@@ -1478,7 +1479,7 @@ html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions .scheme
 }
 
 /* ================= CHECKOUT CARDS (phones and the app, 2026-10-24, "HyperGo Quick Checkout" board 3) =================
-   On every phone checkout (html.hgn-co; before, only when the address had map coordinates). Cream page, white cards
+   On every phone checkout (html.hgn-co; before, only when the address had map coordinates). Lavender page (#F4F2FA since 2026-12-06), white cards
    with 20px corners and no outline: the address card with its map; "Your order · N items" + Edit with a short list
    (2× name, price) instead of Hyperzod's item rows (Edit opens the cart sheet), the note field under it; "Pay with Tap"
    with its icon in a soft square and a purple check when chosen; one card with "Tip your rider (optional)", Delivery
@@ -1486,7 +1487,7 @@ html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions .scheme
    in the cart sheet now. Header: round back button, "Checkout" and the store's name on the start side.
    (2026-10-24, later) Computers too ("@media all"); see CHECKOUT ON COMPUTERS below. */
 @media all{
-  html.hg-new-app.hgn-co #checkout{background:#FFFCF9;}
+  html.hg-new-app.hgn-co #checkout{background:#F4F2FA;}
   /* header */
   html.hg-new-app.hgn-co .scheme-mobile-page-header__surface .back-btn{width:40px !important;height:40px !important;border-radius:20px !important;
     box-shadow:inset 0 0 0 1px #E6E1F3 !important;background:#FFFFFF !important;display:flex !important;align-items:center !important;justify-content:center !important;margin-inline-start:16px !important;}
@@ -1591,7 +1592,7 @@ html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions .scheme
    Nouf: "u just forgot to apply the checkout to the websites". The phone look above, in Hyperzod's two columns: the start
    column has the address card with its map (Hyperzod's Delivery Location card is hidden; Change opens its address list)
    and "Pay with Tap"; the end column (sticky) has the store, "Your order" + Edit, the tip / instructions / coupon card,
-   the bill and the round Place order. Hyperzod's grey boxes around the columns are gone, the cards sit on the cream page.
+   the bill and the round Place order. Hyperzod's grey boxes around the columns are gone, the cards sit on the lavender page.
    Order type / delivery type hidden when there is nothing to choose, "You May Also Like" hidden, as on phones. */
 @media (min-width:960px){
   html.hg-new-app.hgn-co #checkout :has(> #hgn-co-addr){border:0 !important;background:none !important;padding:0 !important;gap:16px !important;}
@@ -1630,10 +1631,10 @@ html.hg-new-app .v-dialog--fullscreen .scheme-cart-panel>.v-card-actions .scheme
 }
 
 /* ================= ORDER PLACED (phones and the app, 2026-10-24, "HyperGo Quick Checkout" board 4) =================
-   With app-new.js (ORDER PLACED): over the order's page right after it is placed. Cream screen, green check circle,
+   With app-new.js (ORDER PLACED): over the order's page right after it is placed. Lavender screen, green check circle,
    "Order placed" 26px/800, which store has it, a white card (order number, scheduled time, address, total), and
    "Track order" (purple, 54px round) and "Back to Home" at the bottom. */
-#hgn-done{position:fixed;inset:0;z-index:2300;background:#FFFCF9;color:#1B2023;display:flex;flex-direction:column;overflow-y:auto;
+#hgn-done{position:fixed;inset:0;z-index:2300;background:#F4F2FA;color:#1B2023;display:flex;flex-direction:column;overflow-y:auto;
   padding:calc(72px + var(--native-status-bar-height,0px) + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));}
 #hgn-done .hgn-done-in{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;}
 #hgn-done .hgn-done-ok{width:96px;height:96px;border-radius:48px;background:#ACE4AA;color:#1B2023;display:flex;align-items:center;justify-content:center;
@@ -1664,8 +1665,8 @@ html.hgn-done-on body{overflow:hidden;}
    for categories and labels; Clear all soft purple, Apply purple, both round. The class is repeated three times to win
    over Hyperzod's grey text rule ([data-color-scheme] .scheme-filter-panel :is(...)). */
 @media (max-width:959.98px){
-  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame{background:#FFFCF9 !important;border-radius:24px 24px 0 0 !important;overflow:hidden !important;}
-  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-panel{background:#FFFCF9 !important;border-radius:24px 24px 0 0 !important;}
+  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame{background:#FFFFFF !important;border-radius:24px 24px 0 0 !important;overflow:hidden !important;}
+  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-panel{background:#FFFFFF !important;border-radius:24px 24px 0 0 !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-panel::before{content:"";flex:none;display:block;width:40px;height:5px;border-radius:3px;background:#D9D4E5;margin:8px auto 0;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .filter-sheet__header{padding:10px 16px 8px !important;min-height:0 !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .filter-sheet__title{margin:0 !important;font-size:20px !important;line-height:26px !important;font-weight:800 !important;color:#1B2023 !important;}
@@ -1701,7 +1702,7 @@ html.hgn-done-on body{overflow:hidden;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-checkbox svg{color:#FFFFFF !important;fill:currentColor;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-checkbox svg [stroke]:not([stroke="none"]){stroke:#FFFFFF !important;}
   /* the two buttons */
-  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-footer{background:#FFFCF9 !important;padding-top:12px !important;padding-left:calc(env(safe-area-inset-left,0px) + 16px) !important;
+  html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-footer{background:#FFFFFF !important;padding-top:12px !important;padding-left:calc(env(safe-area-inset-left,0px) + 16px) !important;
     padding-right:calc(env(safe-area-inset-right,0px) + 16px) !important;gap:10px !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-footer .v-btn{border-radius:26px !important;box-shadow:none !important;max-width:none !important;}
   html.hg-new-app body .filter-bottom-sheet-frame.filter-bottom-sheet-frame.filter-bottom-sheet-frame .scheme-filter-clear{background:#F1ECFF !important;border:0 !important;color:#5A29DE !important;}

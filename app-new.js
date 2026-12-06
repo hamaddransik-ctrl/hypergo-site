@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0900 */
+/* hg-version 2026-12-06-0945 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -767,7 +767,7 @@
         '<span class="hg-ph-s">' + (ar ? "\u0627\u0628\u062D\u062B \u0639\u0646" : "Search for") + "</span>" +
         '<span class="hg-ph-slot" style="position:relative;display:inline-block;margin-' + side + ':.3em">' +
         '<span class="hg-ph-word" style="display:inline-block"></span>' +
-        '<span class="hg-ph-logo" style="position:absolute;' + side + ':0;opacity:0;pointer-events:none;background:#FFFCF9"><img alt="" src="' + LOGO_FILLED + '" style="display:block;width:100%;height:100%"></span>' +
+        '<span class="hg-ph-logo" style="position:absolute;' + side + ':0;opacity:0;pointer-events:none;background:#FFFFFF"><img alt="" src="' + LOGO_FILLED + '" style="display:block;width:100%;height:100%"></span>' +
         "</span>";
       /* set once, when created (2026-10-20): rewriting cssText on every run restyled the overlay each time */
       ov.style.cssText =
