@@ -9,7 +9,7 @@ commit, push), then publish them into the boxes with the steps below. A push alo
 |---|---|
 | Global Custom HTML Head (custom_html_head) | empty |
 | Global Custom HTML Footer (custom_html_footer) | `<style data-hg="global-footer.css">` + hidden copies of global-footer-1.js, global-footer-2.js + runner |
-| Web Custom HTML Head (custom_html_head_web) | IBM Plex Sans Arabic font links + `<style>` web-head.css + `<style>` web-custom.css |
+| Web Custom HTML Head (custom_html_head_web) | IBM Plex Sans Arabic font links (the stylesheet line loads without blocking the page: `media="print" onload="this.media='all'"`, since 6 Dec 2026) + `<style>` web-head.css + `<style>` web-custom.css |
 | Web Custom HTML Footer (custom_html_footer_web) | hidden copy of web-footer.js + #hg-src-app-new-css + #hg-src-app-new-js + runner |
 | App Custom HTML Footer (custom_html_footer_app) | hidden copy of app-footer.js + #hg-src-app-new-css + #hg-src-app-new-js + runner |
 | Global/Web/App Custom CSS, App Head | empty |
@@ -21,7 +21,13 @@ commit, push), then publish them into the boxes with the steps below. A push alo
   script right after the other files), the same order as when they loaded from GitHub. If the copies are missing,
   both files still load from GitHub Pages.
 - Code inside a box must never contain `</script` or `<!--` (the publish step checks this).
-- Box code is built into every page's HTML (no separate caching): about 840 KB per page on the website.
+- Box code is built into every page's HTML (no separate caching). Since 6 Dec 2026 (Hamad asked for a lighter site) the
+  boxes hold the MINIFIED copies from the min/ folder (comments and spaces removed, nothing else changed; marker kept
+  on line 1): about 620 KB instead of 890 KB per page on the website, ~135 KB instead of ~222 KB compressed.
+- min/ is generated, never edited by hand. After changing a file, regenerate its copy before publishing:
+  `npm i terser csso` in a scratch folder, then for CSS `csso.minify(text,{restructure:false,comments:false}).css` and
+  for JS `terser.minify(text,{compress:false,mangle:false,format:{comments:false}})`, put the hg-version line back on
+  line 1, refuse output containing `</script` or `<!--`, and commit it with the source change.
 - Images (cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/): uploaded to HyperZod's image storage
   (cdn-upload.hyperzod.app) on 6 Dec 2026; the links are in window.__hgImg at the top of global-footer-1.js. app-new.js
   (HG_IMG) and web-footer.js (IMG) look pictures up there and fall back to GitHub Pages. A new picture: upload it
@@ -32,8 +38,8 @@ commit, push), then publish them into the boxes with the steps below. A push alo
 2. In the Claude browser pane, open https://dhb.hyperzod.app/page-builder?sidebar=themeSettings&themeSetting=customCode
    (Hamad is signed in), then open the page builder frame itself as the top page
    (`location.href=document.querySelector('iframe[src*="cdn-pagebuilder"]').src`).
-3. Run the publish script there (it is kept in project memory, "hyperzod-admin-map"), with the sha. It fetches the
-   files from raw.githubusercontent.com at that sha, builds the five boxes and saves them through
+3. Run the publish script there (it is kept in project memory, "hyperzod-publish"), with the sha. It fetches the
+   files from min/ on raw.githubusercontent.com at that sha, builds the five boxes and saves them through
    POST https://api.hyperzod.app/admin/v1/settings/tenant/theme (the same call as the builder's Save button).
 4. Check the live site (marker comments are inside the page source).
 
