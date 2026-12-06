@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0845 */
+/* hg-version 2026-12-06-0900 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2698,7 +2698,7 @@
      stores), then Recent and Popular searches as outlined chips and all categories in one sideways row (8 + See all on
      desktop). The searches come from global-footer-2.js (window.hgSearch; the buttons in #hg-search-discovery, hidden in
      the new design, are the fallback). Hidden while there is text in the search box or search results are showing. */
-  let slandSig = "", slandAll = false, slandCat = "", stabsSig = "";
+  let slandSig = "", slandCat = "", stabsSig = "";
   const STXT2 = {
     en: { back: "Back", recent: "Recent searches", popular: "Popular searches", titleA: "What are you", titleB: "looking for?" },
     ar: { back: "رجوع", recent: "عمليات البحث الأخيرة", popular: "عمليات بحث شائعة", titleA: "عمّ تبحث", titleB: "اليوم؟" }
@@ -2816,7 +2816,7 @@
     de.classList.toggle("hgn-scat-on", !!slandCat);
     /* a chosen tab: that category's stores near the customer (the shared store list), instead of the searches */
     const catList = slandCat ? nearStores(hd).filter((m) => (m.merchant_category_ids || []).some((x) => String(x) === slandCat)) : null;
-    const sig = [L, slandAll, WIDE.matches, recent.join("|"), popular.join("|"), cats.map((c) => c.id || c._id).join(","),
+    const sig = [L, WIDE.matches, recent.join("|"), popular.join("|"), cats.map((c) => c.id || c._id).join(","),
       slandCat, catList ? catList.map((m) => m._id || m.id).join(",") : ""].join("#");
     if (sig === slandSig) return;
     slandSig = sig;
@@ -2836,12 +2836,10 @@
     if (recent.length) html += '<section class="hgn-sl-sec"><h2 class="hgn-sl-h">' + esc(s2.recent) + "</h2>" + chips(recent, SL_ICON.history, "is-recent") + "</section>";
     if (popular.length) html += '<section class="hgn-sl-sec"><h2 class="hgn-sl-h">' + esc(s2.popular) + "</h2>" + chips(popular, SL_ICON.trend, "is-popular") + "</section>";
     if (cats.length) {
-      /* phones: all of them in one sideways row (Talabat, 2026-10-20); desktop: one row of 8 with See all */
-      const few = WIDE.matches ? 8 : cats.length;
-      const shown = slandAll ? cats : cats.slice(0, few);
-      html += '<section class="hgn-sl-sec"><div class="hgn-sl-head"><h2 class="hgn-sl-h">' + esc(t.cats) + "</h2>" +
-        (cats.length > few ? '<button type="button" class="hgn-sl-all" data-act="sall">' + esc(slandAll ? t.less : t.seeAll) + "</button>" : "") + "</div>" +
-        '<div class="hgn-cat-grid">' + shown.map((c) => {
+      /* phones: all of them in one sideways row (Talabat, 2026-10-20); computers: all of them in a grid (2026-12-06,
+         Home's "See all" opens this page, so it must show every category, not 8 + another See all) */
+      html += '<section class="hgn-sl-sec"><div class="hgn-sl-head"><h2 class="hgn-sl-h">' + esc(t.cats) + "</h2></div>" +
+        '<div class="hgn-cat-grid">' + cats.map((c) => {
           const href = catHref(c, L), photo = catPhoto(c), img = photo || c.image;
           return '<a class="hgn-cat' + (photo ? " hgn-cat-photo" : "") + '" href="' + esc(href) + '" data-href="' + esc(href) + '">' +
             '<span class="hgn-cat-ring">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : "") + "</span>" +
@@ -2861,7 +2859,6 @@
   }
   function onSlandClick(e) {
     const act = e.target.closest("[data-act]");
-    if (act && act.getAttribute("data-act") === "sall") { slandAll = !slandAll; slandSig = ""; renderSearchLanding(); return; }
     if (act && act.getAttribute("data-act") === "sq") {
       const q = act.getAttribute("data-q");
       /* (2026-10-20) global-footer-2.js runs it (remembers it, types it into Hyperzod's box); the old button is the fallback */
