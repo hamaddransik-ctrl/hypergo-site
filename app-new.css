@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1400 */
+/* hg-version 2026-12-06-1410 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1943,7 +1943,7 @@ html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-p
     background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);
     box-shadow:inset 0 0 0 1px rgba(204,203,227,.3),0 18px 40px -12px rgba(27,12,67,.6);}
   html.hgn-bnav-on #hgn-bnav button{flex:1 1 0;min-width:0;height:50px;margin:0;padding:0 4px;border:0;border-radius:25px;background:none;color:inherit;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 12px/1.2 inherit;font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;}
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;font-size:calc(var(--hg-fs, 1px) * 12);font-weight:500;line-height:1.2;-webkit-tap-highlight-color:transparent;cursor:pointer;}
   html.hgn-bnav-on #hgn-bnav button:active{background:rgba(204,203,227,.14);}
   html.hgn-bnav-on #hgn-bnav i{display:block;width:20px;height:20px;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;}
   html.hgn-bnav-on #hgn-bnav button[data-k="home"] i{width:16px;height:18px;margin:1px 0;}
