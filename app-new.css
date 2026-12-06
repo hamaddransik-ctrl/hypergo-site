@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0630 */
+/* hg-version 2026-12-06-0745 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -737,10 +737,12 @@ html.hg-new-app body :is(#app,.v-overlay-container) .scheme-merchant-page.mercha
    moves with the row as it scrolls, so a tab never goes half under it any more (her screenshot: "door Plants"). The
    row is clipped at the screen edges, so Filter slides out of sight with the tabs. */
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page #ProductCategoriesNav:has(> .hgn-sfilter){position:relative !important;overflow:hidden !important;overflow:clip !important;}
-html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page .hgn-sfilter{flex:none;position:absolute;top:50%;inset-inline-start:16px;z-index:1;height:38px;margin:0;margin-top:-19px;
+html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page .hgn-sfilter{flex:none;position:absolute;top:50%;inset-inline-start:16px;z-index:2;height:38px;margin:0;margin-top:-19px;
   transition-property:transform;transition-duration:0ms;will-change:transform;padding:0 14px 0 12px;border:0;border-radius:19px;gap:6px;
   background:#F1ECFF;color:#5A29DE;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
   font:inherit;font-size:calc(var(--hg-fs) * 14);font-weight:600;white-space:nowrap;} /* (2026-10-24, later) bigger, with its word: the 34px circle was too small */
+/* (2026-12-06) Filter z-index 2 (was 1): Hyperzod's tab Swiper (.swiper, z-index 1) comes after Filter in #ProductCategoriesNav,
+   so with equal z-index it covered Filter and took its taps (found in the pane: elementFromPoint on Filter = the swiper) */
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page .hgn-sfilter:focus-visible{outline:2px solid #5A29DE;outline-offset:2px;}
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page .hgn-sfilter-n{position:static;min-width:18px;height:18px;box-sizing:border-box;padding:0 5px;border-radius:9px;
   background:#5A29DE;color:#FFFFFF;font-size:11px;font-weight:700;line-height:18px;text-align:center;}
