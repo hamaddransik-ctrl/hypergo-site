@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1030 */
+/* hg-version 2026-12-06-1200 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -1765,6 +1765,26 @@ html body #mobileLocationSearch [class~="tw-border-[#00000014]"]{border:0!import
    colour-scheme background, now the page lavender, so the card vanished into the band) */
 html body [data-color-scheme] .product-popup #ProductPopupForm,html body [data-color-scheme] .product-popup #ProductPopupForm .scheme-product-options-surface{background:#F4F2FA!important;}
 html body .scheme-product-options-card{--scheme-background:#FFFFFF!important;background:#FFFFFF!important;border-radius:16px!important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
+
+/* SIGNED-IN TEST FLIGHT (2026-12-06, Hamad signed in for the test):
+   - Account pages: Hyperzod's profile scheme paints every white box (address cards, wallet, gift card, Refer & Earn code
+     box, FAQ panels) with 5% text mixed into the page colour, which on our lavender came out grey #E9E7EF. They are white
+     again (html body + its own selector, so it wins over its !important rule).
+   - Refer & Earn: Hyperzod's black card with a dark title (unreadable) becomes the footer stage (radial #5A29DE glow over
+     #2D156F to #1B0C43), white title, Opus text, Appetite Share button (like the stage's chosen pill).
+   - Coupon tickets (checkout "Add a coupon"): white ticket with #E6E1F3 edge instead of grey, code tag and % badge
+     #5A29DE instead of Hyperzod's blue. */
+html body [data-color-scheme] .scheme-profile-page #profile :is([class*="tw-bg-white"],[class*="tw-bg-[#fff]"],.membership-card,.v-expansion-panel){background-color:#FFFFFF!important;}
+html body #profile .tw-rounded-2xl.tw-bg-black{background:radial-gradient(120% 90% at 85% 0%,rgba(90,41,222,.85) 0%,rgba(90,41,222,0) 60%),linear-gradient(160deg,#2D156F 0%,#1B0C43 100%)!important;color:#CCCBE3!important;border-radius:24px;}
+html body #profile .tw-rounded-2xl.tw-bg-black :is(h1,h2,h3){color:#FFFFFF!important;font-family:"Plus Jakarta Sans",var(--hg-font,inherit);font-weight:800;}
+html[lang^="ar"] body #profile .tw-rounded-2xl.tw-bg-black :is(h1,h2,h3){font-family:inherit;}
+html body #profile .tw-rounded-2xl.tw-bg-black p{color:#CCCBE3!important;}
+html body [data-color-scheme] .scheme-profile-page #profile .tw-rounded-2xl.tw-bg-black [class*="tw-bg-white"]:not(button){background-color:#FFFFFF!important;color:#1B2023!important;border-radius:16px!important;}
+html body [data-color-scheme] .scheme-profile-page #profile .tw-rounded-2xl.tw-bg-black button[class*="tw-bg-white"]{background-color:#ACE4AA!important;color:#1B2023!important;border-radius:21px!important;font-weight:800;}
+html body .scheme-coupon-ticket{--coupon-ticket-fill:#FFFFFF;--coupon-ticket-stroke:#E6E1F3;}
+html body .scheme-coupon-ticket .coupon-ticket__panel{background-color:#FFFFFF!important;}
+html body .scheme-coupon-ticket .tw-border-blue-400{border-color:#5A29DE!important;color:#5A29DE!important;}
+html body .scheme-coupon-ticket .coupon-ticket__top > div:first-child > svg path:first-child{fill:#5A29DE;}
 
 /* LOGIN SHEET (2026-12-06, Hamad: "look like a pro team"): Hyperzod's log in / sign up sheet (#continueBtn) in our look:
    white sheet, title Plus Jakarta Sans 800 #1B2023, second line #6E6880, field ring #E6E1F3 r13 (#5A29DE when typing),
