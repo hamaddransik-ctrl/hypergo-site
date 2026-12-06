@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2245 */
+/* hg-version 2026-12-06-0330 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -146,6 +146,43 @@ html.hg-new-app .hgn-cat-ring img{width:64px;height:64px;margin:0;padding:5px;bo
 html.hg-new-app .hgn-cat-photo .hgn-cat-ring{width:72px;height:72px;padding:0;border-radius:20px;background:#F4F0FE;overflow:hidden;}
 html.hg-new-app .hgn-cat-photo .hgn-cat-ring img{width:100%;height:100%;margin:0;padding:0;border-radius:0;object-fit:cover;background:none;}
 html.hg-new-app .hgn-cat-all .hgn-cat-ring{background:#5A29DE;color:#FFFFFF;padding:0;box-shadow:none;border-radius:20px;}
+
+/* HOME PURPLE STAGE (2026-12-06, chosen by Hamad: "a whole theme lift", on brand): the top of Home is the website footer's
+   deep purple (design-system 10c: #5A29DE glow over #2D156F -> #1B0C43), bottom corners 32, the flag's serrated edge in Opus
+   at 12%. On it: the headline (Plus Jakarta Sans 800 Opus + Instrument Serif italic Appetite; Arabic: phone font 800, no
+   italics), a line in #A3A2B6, the 3D pictures with the footer's drop shadow, Appetite and Ultimate Orange pearls, and the
+   category tiles with white names and an Appetite "See all" tile.
+   Phones: the stage runs up behind the header (app-new.js makes the header see-through and gives #hgn-home the header's
+   height in --hgn-hdr-h); its top 90px fade from flat #2D156F, the app's status bar strip colour (app-footer.js). */
+html.hg-new-app .hgn-stage{position:relative;overflow:hidden;isolation:isolate;border-radius:0 0 32px 32px;color:#CCCBE3;
+  margin-top:calc(-1 * var(--hgn-hdr-h,0px));padding-top:var(--hgn-hdr-h,0px);
+  background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);}
+html.hg-new-app #hgn-home[dir="rtl"] .hgn-stage{
+  background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}
+html.hg-new-app .hgn-stage-serr{position:absolute;z-index:-1;top:0;bottom:0;inset-inline-end:0;width:64px;opacity:.12;color:#CCCBE3;pointer-events:none;}
+html.hg-new-app .hgn-stage-serr svg{display:block;width:100%;height:100%;}
+html.hg-new-app #hgn-home[dir="rtl"] .hgn-stage-serr svg{transform:scaleX(-1);}
+html.hg-new-app .hgn-hero{position:relative;min-height:150px;padding:14px 20px 6px;}
+html.hg-new-app .hgn-hero-h{position:relative;z-index:1;margin:0;max-width:62%;color:#CCCBE3;}
+html.hg-new-app .hgn-hero-h .hgn-jak{display:block;font-size:30px;line-height:32px;color:#CCCBE3;}
+html.hg-new-app .hgn-hero-h .hgn-serif{display:block;margin-top:2px;font-size:40px;line-height:40px;color:#ACE4AA;white-space:nowrap;}
+html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-h .hgn-jak{font-size:28px;line-height:35px;}
+html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-h .hgn-serif{font-size:32px;line-height:38px;}
+html.hg-new-app .hgn-hero-p{position:relative;z-index:1;margin:10px 0 0;max-width:56%;font-family:"Plus Jakarta Sans",var(--hg-font);font-size:13px;line-height:18px;font-weight:500;color:#A3A2B6;}
+html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-p{max-width:50%;font-family:var(--hg-font);}
+html.hg-new-app .hgn-hero-art{position:absolute;inset:0;pointer-events:none;}
+html.hg-new-app .hgn-hero-img{position:absolute;height:auto;filter:drop-shadow(0 24px 30px rgba(27,12,67,.6));user-select:none;}
+html.hg-new-app .hgn-hero-img.h1{width:132px;inset-inline-end:6px;top:-6px;transform:rotate(8deg);}
+html.hg-new-app .hgn-hero-img.h2{width:96px;inset-inline-end:104px;top:74px;transform:rotate(-10deg);}
+html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-img.h2{width:88px;inset-inline-end:96px;top:96px;}
+html.hg-new-app .hgn-hero-img.h3{display:none;}
+html.hg-new-app .hgn-pearl{position:absolute;border-radius:50%;}
+html.hg-new-app .hgn-pearl.g1{width:16px;height:16px;inset-inline-end:28px;top:132px;background:radial-gradient(circle at 35% 30%,#F2FFF0 0%,#ACE4AA 45%,#72C26E 100%);}
+html.hg-new-app .hgn-pearl.o1{width:11px;height:11px;inset-inline-end:150px;top:16px;background:radial-gradient(circle at 35% 30%,#FFD9CC 0%,#FF8C66 45%,#E63A00 100%);}
+html.hg-new-app .hgn-pearl.g2{display:none;}
+html.hg-new-app .hgn-stage .hgn-cats{padding-bottom:26px;}
+html.hg-new-app .hgn-stage .hgn-cat-name{color:#FFFFFF;font-weight:600;}
+html.hg-new-app .hgn-stage .hgn-cat-all .hgn-cat-ring{background:#ACE4AA;color:#1B2023;}
 
 /* (2026-10-20) banner, dots, section head and pill values merged into their first rules above */
 /* Stores near you */
@@ -820,6 +857,25 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
   html.hg-new-app :is(#hgn-home,#hgn-sres,#hgn-catpage){max-width:none;margin:0;padding-inline:max(var(--hg-gut),calc((100% - var(--hg-page)) / 2));box-sizing:border-box;}
   html.hg-new-app #hgn-home{padding-block:28px 72px;}
   html.hg-new-app #hgn-home .hgn-cats{margin:0;}
+  /* Home purple stage on computers (2026-12-06): full width under the white top bar (it reaches past the page column's sides;
+     #hgn-home clips the overshoot), a bigger headline with three 3D pictures */
+  html.hg-new-app #hgn-home{overflow-x:clip;}
+  html.hg-new-app #hgn-home .hgn-stage{margin:-28px calc(-1 * max(var(--hg-gut),calc((100vw - var(--hg-page)) / 2))) 0;padding:0 max(var(--hg-gut),calc((100vw - var(--hg-page)) / 2)) 30px;border-radius:0 0 40px 40px;}
+  html.hg-new-app #hgn-home .hgn-stage-serr{width:110px;}
+  html.hg-new-app #hgn-home .hgn-hero{min-height:300px;padding:54px 0 18px;}
+  html.hg-new-app #hgn-home .hgn-hero-h{max-width:560px;}
+  html.hg-new-app #hgn-home .hgn-hero-h .hgn-jak{font-size:56px;line-height:58px;letter-spacing:-.03em;}
+  html.hg-new-app #hgn-home .hgn-hero-h .hgn-serif{font-size:72px;line-height:72px;}
+  html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-h .hgn-jak{font-size:50px;line-height:62px;letter-spacing:0;}
+  html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-h .hgn-serif{font-size:56px;line-height:70px;}
+  html.hg-new-app #hgn-home .hgn-hero-p{max-width:460px;margin-top:14px;font-size:17px;line-height:26px;}
+  html.hg-new-app #hgn-home .hgn-hero-img.h1{width:230px;inset-inline-end:40px;top:10px;}
+  html.hg-new-app #hgn-home .hgn-hero-img.h2,html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-img.h2{width:180px;inset-inline-end:300px;top:110px;transform:rotate(-8deg);}
+  html.hg-new-app #hgn-home .hgn-hero-img.h3{display:block;width:170px;inset-inline-end:520px;top:0;transform:rotate(6deg);}
+  html.hg-new-app #hgn-home .hgn-pearl.g1{width:22px;height:22px;inset-inline-end:250px;top:30px;}
+  html.hg-new-app #hgn-home .hgn-pearl.o1{width:16px;height:16px;inset-inline-end:470px;top:250px;}
+  html.hg-new-app #hgn-home .hgn-pearl.g2{display:block;width:12px;height:12px;inset-inline-end:60px;top:270px;background:radial-gradient(circle at 35% 30%,#F2FFF0 0%,#ACE4AA 45%,#72C26E 100%);}
+  html.hg-new-app #hgn-home .hgn-stage .hgn-cats{padding:0;}
   html.hg-new-app #hgn-home .hgn-cat-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;padding:0;margin:0;}
   html.hg-new-app #hgn-home .hgn-cat-ring{width:100%;height:auto;aspect-ratio:1/1;max-width:112px;border-radius:28px;margin:0 auto;}
   html.hg-new-app #hgn-home .hgn-cat-ring img{width:calc(100% - 8px);height:calc(100% - 8px);border-radius:24px;}

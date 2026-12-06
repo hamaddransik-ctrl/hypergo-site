@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2230 */
+/* hg-version 2026-12-06-0330 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -207,7 +207,7 @@
 
 })();
 
-/* STATUS BAR STRIP: purple at the top of Home, fades to white as the header scrolls away.
+/* STATUS BAR STRIP: deep purple (#2D156F) at the top of Home, fades to white as the header scrolls away.
    While the header is still passing underneath, the strip is see-through (so the header shows through as it turns white);
    the moment the header has scrolled past, it snaps to solid white so the clock stays readable over the page content.
    Reuses the app's own strip element (.native-status-bar-bg) - only its background colour is driven here. */
@@ -215,7 +215,7 @@
   /* run-once guard (2026-10-20) */
   if (window.__hgAFStrip) return;
   window.__hgAFStrip = 1;
-  const PURPLE = [134, 64, 252];   /* #8640FC */
+  const PURPLE = [45, 21, 111];    /* #2D156F, the flat top of Home's purple stage (2026-12-06; was #8640FC, the old header) */
   const WHITE = [255, 255, 255];
   const FADE = 56;                 /* px of scrolling over which the colour fades (starts on the first pixel, Talabat-style) */
   const A_HEADER = 0.55;           /* strip opacity (white) while the header is still underneath */

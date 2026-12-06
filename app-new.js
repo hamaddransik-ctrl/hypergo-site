@@ -1,4 +1,4 @@
-/* hg-version 2026-12-05-2245 */
+/* hg-version 2026-12-06-0330 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -101,14 +101,14 @@
     root.style.setProperty("--scheme-header-search-placeholder", "#1F2430");
 
 
-    /* TOP HEADER — ONE LAYER ON THE ROOT, FLAT PURPLE, STRAIGHT BOTTOM EDGE, ROUNDED BOTTOM CORNERS
-       (tested in Console: root carries color + edge once,
-       inner layers transparent, so there is no seam) */
+    /* TOP HEADER — SEE-THROUGH ON HOME'S PURPLE STAGE (2026-12-06; was one flat purple layer with rounded bottom corners)
+       (the root and its inner layers are all transparent, so there is no seam) */
 
-    root.style.setProperty("background-color", "#8640FC", "important");
-    /* (2026-10-22, appetite accents) a soft gloss: the top stays #8640FC (the status bar strip colour), deeper at the bottom */
-    root.style.setProperty("background-image", "linear-gradient(180deg,#8640FC 0%,#8640FC 40%,#7432EE 100%)", "important");
-    root.style.setProperty("border-radius", "0 0 26px 26px", "important");
+    /* (2026-12-06, purple look) see-through: Home's purple stage (.hgn-stage in #hgn-home) runs up behind it, so the
+       header and the top of Home are one purple surface (was the #8640FC gloss with rounded bottom corners) */
+    root.style.setProperty("background-color", "transparent", "important");
+    root.style.setProperty("background-image", "none", "important");
+    root.style.setProperty("border-radius", "0", "important");
     root.style.setProperty("box-shadow", "none", "important");
 
     ensureWatermark(root);
@@ -899,9 +899,9 @@
   }
 
   const TXT = {
-    en: { back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
+    en: { heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
     },
-    ar: { back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
+    ar: { heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
     }
   };
 
@@ -1294,6 +1294,7 @@
      Computers show 5 cards and "See all N" (more than 5), which opens all of them: /home?hgn=new. */
   const SERR_SVG = '<svg viewBox="0 0 84 300" preserveAspectRatio="none"><path fill="currentColor" d="M84 0H30L0 30L30 60L0 90L30 120L0 150L30 180L0 210L30 240L0 270L30 300H84Z"/></svg>';
   const SERR = '<span class="hgn-mib-serr" aria-hidden="true">' + SERR_SVG + "</span>";
+  const HERO_CUT = "https://hamaddransik-ctrl.github.io/hypergo-site/occasion-cutouts/"; /* Home stage pictures (2026-12-06) */
   const MIB_CHEV = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   function initials(n) {
     return String(n || "").trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join("").toUpperCase();
@@ -1508,6 +1509,9 @@
     }
     if (inHome) { if (box.previousElementSibling !== hdr) hdr.insertAdjacentElement("afterend", box); }
     else if (box.nextElementSibling !== main) main.insertAdjacentElement("beforebegin", box);
+    /* (2026-12-06) phones: the purple stage runs up behind the (see-through) header, so it needs the header's height */
+    const hh = inHome ? hdr.offsetHeight + "px" : "";
+    if (box.style.getPropertyValue("--hgn-hdr-h") !== hh) { if (hh) box.style.setProperty("--hgn-hdr-h", hh); else box.style.removeProperty("--hgn-hdr-h"); }
 
     const ar = hgIsAr(), L = ar ? "ar" : "en", t = TXT[L];
     const cats = homeCats(hd);
@@ -1533,8 +1537,19 @@
 
     let html = "";
 
+    /* (2026-12-06, purple look chosen by Hamad) the top of Home is a deep purple stage like the website footer: the flag's
+       serrated edge, the headline in Plus Jakarta Sans (Opus) with an Instrument Serif word (Appetite), our 3D pictures,
+       and the category tiles on it. On phones it runs up behind the header (app-new.css .hgn-stage). */
+    html += '<div class="hgn-stage"><span class="hgn-stage-serr" aria-hidden="true">' + SERR_SVG + "</span>" +
+      '<section class="hgn-hero"><h1 class="hgn-hero-h"><span class="hgn-jak">' + esc(t.heroA) + '</span> <span class="hgn-serif">' + esc(t.heroB) + "</span></h1>" +
+      '<p class="hgn-hero-p">' + esc(t.heroP) + "</p>" +
+      '<span class="hgn-hero-art" aria-hidden="true">' +
+      '<img class="hgn-hero-img h3" src="' + HERO_CUT + 'party-stores.webp" alt="" decoding="async">' +
+      '<img class="hgn-hero-img h2" src="' + HERO_CUT + 'flowers.webp" alt="" decoding="async">' +
+      '<img class="hgn-hero-img h1" src="' + HERO_CUT + 'gifts.webp" alt="" decoding="async">' +
+      '<span class="hgn-pearl g1"></span><span class="hgn-pearl o1"></span><span class="hgn-pearl g2"></span></span></section>';
     html += '<section class="hgn-cats" aria-label="' + esc(t.cats) + '"><div class="hgn-cat-grid">';
-    html += catTilesHtml(cats, L, newCats) + "</div></section>";
+    html += catTilesHtml(cats, L, newCats) + "</div></section></div>";
 
     /* banner (C1, chosen 2026-10-18): the store's own banner photo as it is (it already shows the store's name and logo,
        so we add no text on it), with only a small "Shop now" pill in the corner. Slides = the stores in the Featured collection (Hyperzod page builder), then
