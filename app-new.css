@@ -857,9 +857,9 @@ html.hg-new-app #hgn-sland .hgn-sl-chip{display:inline-flex;align-items:center;g
    Store cards on phones: white, 20 corners, the shadow of the Home cards. Search results keep their tabs and filters on
    lavender: white pills with an #E6E1F3 edge, the chosen one Blue Magenta. */
 html.hg-new-app #hgn-page{background:#F4F2FA;}
-html.hg-new-app #hgn-page::before,html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch::before{content:"";position:absolute;inset-inline:0;top:0;height:var(--hgn-stage-h,0px);border-radius:0 0 32px 32px;pointer-events:none;
+html.hg-new-app #hgn-page::before,html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch::before,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle)::before{content:"";position:absolute;inset-inline:0;top:0;height:var(--hgn-stage-h,0px);border-radius:0 0 32px 32px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 300' preserveAspectRatio='none'%3E%3Cpath fill='%23CCCBE3' fill-opacity='.12' d='M84 0H30L0 30L30 60L0 90L30 120L0 150L30 180L0 210L30 240L0 270L30 300H84Z'/%3E%3C/svg%3E") right top/64px 100% no-repeat,radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);}
-html.hg-new-app #hgn-page[dir="rtl"]::before,html.hg-new-app:is([lang^="ar"],[dir="rtl"]).hgn-shead-on body #app #MultiVendorSearch::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 300' preserveAspectRatio='none'%3E%3Cpath fill='%23CCCBE3' fill-opacity='.12' d='M0 0H54L84 30L54 60L84 90L54 120L84 150L54 180L84 210L54 240L84 270L54 300H0Z'/%3E%3C/svg%3E") left top/64px 100% no-repeat,radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}
+html.hg-new-app #hgn-page[dir="rtl"]::before,html.hg-new-app:is([lang^="ar"],[dir="rtl"]).hgn-shead-on body #app #MultiVendorSearch::before,html.hg-new-app:is([lang^="ar"],[dir="rtl"]) body #app #MultiVendorSearch:has(#hgn-stitle)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 300' preserveAspectRatio='none'%3E%3Cpath fill='%23CCCBE3' fill-opacity='.12' d='M0 0H54L84 30L54 60L84 90L54 120L84 150L54 180L84 210L54 240L84 270L54 300H0Z'/%3E%3C/svg%3E") left top/64px 100% no-repeat,radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}
 html.hg-new-app #hgn-page > *{position:relative;}
 html.hg-new-app #hgn-page > .hgn-page-top{position:sticky;background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);background-size:100% var(--hgn-stage-h,100%);background-repeat:no-repeat;box-shadow:none;}
 html.hg-new-app #hgn-page[dir="rtl"] > .hgn-page-top{background:radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);background-size:100% var(--hgn-stage-h,100%);background-repeat:no-repeat;}
@@ -883,9 +883,10 @@ html.hg-new-app #hgn-sres .hgn-filters{box-shadow:none;background:none;}
   html.hg-new-app .hgn-sblist{padding:4px 16px 24px;}
   html.hg-new-app .hgn-sblist .hgn-sb{margin:0 0 12px;padding-block:14px 16px;padding-inline:16px 0;border:0;border-radius:20px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);}
 }
-/* Search: lavender page, the purple stage behind the top bar, the title and the category tabs */
-html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch{position:relative;background:#F4F2FA!important;}
-html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch > *{position:relative;}
+/* Search: lavender page, the purple stage behind the top bar, the title and the category tabs. (2026-12-06, later) also on
+   computers, which have no phone header (no .hgn-shead-on): there the stage shows while the title is on screen. */
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle){position:relative;background:#F4F2FA!important;}
+html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch > *,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle) > *{position:relative;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
 html.hg-new-app:is([lang^="ar"],[dir="rtl"]).hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
 html.hg-new-app .hgn-shead-back,html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header #hg-search-cart{border:0!important;background:#FFFFFF!important;}
@@ -909,7 +910,7 @@ html.hg-new-app #hgn-sland .hgn-sl-chip{border:0;background:#FFFFFF;box-shadow:i
   html.hg-new-app #hgn-page[dir="rtl"] .hgn-page-bar .hgn-page-title .hgn-serif{font-size:40px;}
   html.hg-new-app #hgn-page .hgn-page-bar.hgn-page-bar{padding-top:28px;padding-bottom:14px;}
   html.hg-new-app #hgn-page .hgn-tabs.hgn-tabs{padding-inline:0;}
-  html.hg-new-app #hgn-stitle{padding:0;margin-top:28px;}
+  html.hg-new-app #hgn-stitle{margin-top:28px;}
   html.hg-new-app #hgn-stitle .hgn-jak{font-size:40px;line-height:48px;}
   html.hg-new-app #hgn-stitle .hgn-serif{font-size:50px;line-height:48px;}
 }
@@ -978,7 +979,7 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
   html.hg-new-app #hgn-home .hgn-sp-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;}
   /* Search start screen: the page column too (2026-10-24; it was an 840px column, so a category tab's stores were three
      245px cards); the category tiles fill the row, about 120px each */
-  html.hg-new-app :is(#hgn-sland,#hgn-stabs){max-width:none;margin:0;padding-inline:max(var(--hg-gut),calc((100% - var(--hg-page)) / 2));box-sizing:border-box;}
+  html.hg-new-app :is(#hgn-sland,#hgn-stabs,#hgn-stitle){max-width:none;margin:0;padding-inline:max(var(--hg-gut),calc((100% - var(--hg-page)) / 2));box-sizing:border-box;}
   html.hg-new-app #hgn-sland{padding-block:36px 64px;}
   /* Hyperzod's own 1200px box around the search screens (start screen and results) */
   html.hg-new-app #MultiVendorSearch>.v-container{max-width:none;padding-left:0;padding-right:0;}
