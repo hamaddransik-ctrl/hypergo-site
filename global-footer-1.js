@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0330 */
+/* hg-version 2026-12-06-0430 */
 (function () {
   /* The phone header and Home are drawn by app-new.js (loaded by app-footer.js in the app and web-footer.js on the website).
      This file draws the computer top bar, the Account page, the bottom nav, forms and the other shared fixes.
@@ -866,8 +866,8 @@
       /* v75: plain CSS status-bar colour (the old JS status-bar code was removed) */
       "html.hg-acct-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:#8640FC !important;}" +
       /* page + header */
-      "#app .scheme-profile-page.scheme-profile-page{padding-top:calc(60px + var(--native-status-bar-height,0px)) !important;background:#FFFCF9;}" +
-      "#app .scheme-profile-page.hg-acct-root{background:#FFFCF9;}" +
+      "#app .scheme-profile-page.scheme-profile-page{padding-top:calc(60px + var(--native-status-bar-height,0px)) !important;background:#F4F2FA;}" +
+      "#app .scheme-profile-page.hg-acct-root{background:#F4F2FA;}" +
       "#app .scheme-profile-page.hg-acct-root .hpz-page-surface{background:transparent !important;}" +
       "#app .scheme-profile-page .scheme-mobile-page-header{background:#8640FC !important;box-shadow:none !important;}" +
       "#app .scheme-profile-page:not(.hg-acct-root) .scheme-mobile-page-header{border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(90,41,222,.18) !important;}" +
