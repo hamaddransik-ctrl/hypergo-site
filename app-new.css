@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0515 */
+/* hg-version 2026-12-06-0545 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -218,7 +218,7 @@ html.hg-new-app #hgn-page,html.hg-new-app #hgn-sfav{font-family:var(--hg-font);c
 html.hg-new-app #hgn-page *,html.hg-new-app #hgn-sfav *{box-sizing:border-box;}
 html.hg-new-app #hgn-page a,html.hg-new-app #hgn-sfav a{color:inherit;text-decoration:none;}
 html.hg-new-app #hgn-page img,html.hg-new-app #hgn-sfav img{display:block;}
-html.hg-new-app.hgn-page-open body{overflow:hidden!important;}
+html.hg-new-app.hgn-page-open,html.hg-new-app.hgn-page-open body{overflow:hidden!important;} /* (2026-12-06) html too: Vuetify sets html{overflow-y:scroll}, so on computers Home kept its own scrollbar beside the page's (two scrollbars) */
 html.hg-new-app #hgn-page{position:fixed;inset:0;z-index:10050;background:#F4F2FA;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));}
 /* page bar (Talabat header, 2026-10-21; the two copies of these rules merged): 56 tall, 40 round back button with a 1pt
