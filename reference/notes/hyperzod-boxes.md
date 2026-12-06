@@ -22,7 +22,10 @@ commit, push), then publish them into the boxes with the steps below. A push alo
   both files still load from GitHub Pages.
 - Code inside a box must never contain `</script` or `<!--` (the publish step checks this).
 - Box code is built into every page's HTML (no separate caching): about 840 KB per page on the website.
-- Images (cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/) still load from GitHub Pages.
+- Images (cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/): uploaded to HyperZod's image storage
+  (cdn-upload.hyperzod.app) on 6 Dec 2026; the links are in window.__hgImg at the top of global-footer-1.js. app-new.js
+  (HG_IMG) and web-footer.js (IMG) look pictures up there and fall back to GitHub Pages. A new picture: upload it
+  (Theme Builder > Add Assets, or the upload call https://upload.hyperzod.app/upload) and add its link to the map.
 
 ## Publish steps
 1. Push the change to main as usual and note the commit id (sha).
