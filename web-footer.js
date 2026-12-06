@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0235 */
+/* hg-version 2026-12-06-0700 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -9,6 +9,23 @@
     if (window.__hgWebNewDesign) return;
     window.__hgWebNewDesign = 1;
     document.documentElement.classList.add("hg-new-app");
+    /* (2026-12-06) the code now lives inside HyperZod's Custom Code boxes: app-new.css / app-new.js sit in the Web footer
+       box as hidden copies (#hg-src-app-new-css / -js). The style goes in now; the script runs right after the other box
+       files (setTimeout), the same order as when it came from GitHub. Without the copies it still loads from GitHub. */
+    var hc = document.getElementById("hg-src-app-new-css"), hj = document.getElementById("hg-src-app-new-js");
+    if (hc && hj) {
+      var st = document.createElement("style");
+      st.setAttribute("data-hg", "app-new.css");
+      st.textContent = hc.textContent;
+      document.head.appendChild(st);
+      setTimeout(function () {
+        var sj = document.createElement("script");
+        sj.setAttribute("data-hg", "app-new.js");
+        sj.textContent = hj.textContent;
+        document.head.appendChild(sj);
+      }, 0);
+      return;
+    }
     var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/";
     var V = "?v=" + Math.floor(Date.now() / 60000);
     var l = document.createElement("link");
