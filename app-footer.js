@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0515 */
+/* hg-version 2026-12-06-0700 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -110,6 +110,25 @@
   if (window.__hgAFLoader) return;
   window.__hgAFLoader = 1;
   try {
+    /* (2026-12-06) the code now lives inside HyperZod's Custom Code boxes: app-new.css / app-new.js sit in the App footer
+       box as hidden copies (#hg-src-app-new-css / -js). The style goes in now; the script runs right after the other box
+       files (setTimeout), the same order as when it came from GitHub. Without the copies it still loads from GitHub. */
+    var hc = document.getElementById("hg-src-app-new-css"), hj = document.getElementById("hg-src-app-new-js");
+    if (hc && hj) {
+      if (!document.querySelector('style[data-hg="app-new.css"]')) {
+        var st = document.createElement("style");
+        st.setAttribute("data-hg", "app-new.css");
+        st.textContent = hc.textContent;
+        document.head.appendChild(st);
+      }
+      setTimeout(function () {
+        var sj = document.createElement("script");
+        sj.setAttribute("data-hg", "app-new.js");
+        sj.textContent = hj.textContent;
+        document.head.appendChild(sj);
+      }, 0);
+      return;
+    }
     var BASE = "https://hamaddransik-ctrl.github.io/hypergo-site/";
     /* GitHub Pages tells phones to keep these files for 10 minutes, so the app could keep showing an older copy after a
        push. A fresh "v" each minute makes the app ask for the newest app-new.css / app-new.js. */
