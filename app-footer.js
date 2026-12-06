@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0330 */
+/* hg-version 2026-12-06-0515 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -216,7 +216,7 @@
   if (window.__hgAFStrip) return;
   window.__hgAFStrip = 1;
   const PURPLE = [45, 21, 111];    /* #2D156F, the flat top of Home's purple stage (2026-12-06; was #8640FC, the old header) */
-  const WHITE = [255, 255, 255];
+  const WHITE = [244, 242, 250];   /* the lavender page #F4F2FA (2026-12-06; was white), so the strip blends into the page */
   const FADE = 56;                 /* px of scrolling over which the colour fades (starts on the first pixel, Talabat-style) */
   const A_HEADER = 0.55;           /* strip opacity (white) while the header is still underneath */
   const A_PAGE = 1;                /* strip opacity (white) once only page content is underneath */
@@ -318,9 +318,16 @@
     /* (2026-10-21) our category page (html.hgn-cat-on) has an off-white header, so the strip is off-white too (was purple:
        Home's header, still loaded under it, made the strip purple). Same for our Stores near you / Favourites pages
        (html.hgn-page-open): their bar is off-white too, and they open over Home. */
-    if (document.getElementById("MultiVendorSearch") || html.classList.contains("hg-search-page") || catOnScreen(html) || html.classList.contains("hgn-page-open")) {
+    /* (2026-12-06, purple look) Search and our Stores near you / Favourites pages sit on the purple stage: the strip is its
+       flat top colour #2D156F. Our category page keeps its off-white bar (checked first: Search can stay loaded under it). */
+    if (catOnScreen(html)) {
       setIf(strip.style, "transition", "none");
-      setIf(strip.style, "background-color", "rgb(255,252,249)");
+      setIf(strip.style, "background-color", "rgb(244,242,250)"); /* lavender page (2026-12-06) */
+      return;
+    }
+    if (document.getElementById("MultiVendorSearch") || html.classList.contains("hg-search-page") || html.classList.contains("hgn-page-open")) {
+      setIf(strip.style, "transition", "none");
+      setIf(strip.style, "background-color", "rgb(45,21,111)");
       return;
     }
     if (!root || html.classList.contains("native-status-bar-transparent")) {
