@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2100 */
+/* hg-version 2026-12-06-2130 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -3559,7 +3559,7 @@
   const CO_TXT = {
     en: { title: "Checkout", to: "Deliver to", change: "Change", instr: "Delivery instructions",
       need: "Choose your delivery address", needSub: "Needed for the delivery fee and to place your order", choose: "Choose",
-      types: { home: "Home", office: "Work", work: "Work", others: "Other", other: "Other" } },
+      types: { home: "Home", office: "Office", work: "Work", others: "Other", other: "Other" } }, /* office = "Office", as Hyperzod's own address list says (2026-12-06, test flight 3) */
     ar: { title: "إتمام الطلب", to: "التوصيل إلى",
       change: "تغيير", instr: "تعليمات التوصيل",
       need: "اختر عنوان التوصيل", needSub: "مطلوب لحساب رسوم التوصيل وإتمام الطلب", choose: "اختيار",
