@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1315 */
+/* hg-version 2026-12-06-1345 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -140,12 +140,12 @@ html.hg-new-app .hgn-tag{height:24px;padding:0 9px;border-radius:8px;font-size:1
 html.hg-new-app #hgn-home{background:#F4F2FA;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));}
 
 /* (2026-12-06, wordmark option C) Home sign-off on phones: "Made in Bahrain" (Jakarta 800 12px #5A29DE, 2.4px tracking) over the
-   full-colour wordmark, nearly the screen wide, fading downwards; its lower part runs into Home's bottom padding, under the
-   floating menu. Not on computers (the website footer signs off there). */
-html.hg-new-app #hgn-home .hgn-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin:48px 0 -40px;padding:0 9px;overflow:hidden;pointer-events:none;user-select:none;}
+   full-colour wordmark (24px from each side, at most 360px), fading downwards; only its faded bottom edge runs into Home's
+   bottom padding, under the floating menu (Hamad, iPhone app: with -40px most of it hid behind the menu there). Not on computers (the website footer signs off there). */
+html.hg-new-app #hgn-home .hgn-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin:48px 0 -16px;padding:0 24px;overflow:hidden;pointer-events:none;user-select:none;}
 html.hg-new-app #hgn-home .hgn-sign-t{margin:0;font:800 12px/16px "Plus Jakarta Sans",var(--hg-font),sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#5A29DE;}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-sign-t{font-family:var(--hg-font);letter-spacing:0;font-size:13px;}
-html.hg-new-app #hgn-home .hgn-sign-wm{display:block;width:100%;max-width:420px;height:auto;opacity:.9;
+html.hg-new-app #hgn-home .hgn-sign-wm{display:block;width:100%;max-width:360px;height:auto;opacity:.9;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);}
 @media (min-width:960px){html.hg-new-app #hgn-home .hgn-sign{display:none;}}
 
@@ -249,6 +249,15 @@ html.hg-new-app #hgn-sfav .hgn-circ-img{width:63px;height:63px;border-radius:50%
 html.hg-new-app #hgn-sfav .hgn-circ-name{font-size:var(--hg-label-size);letter-spacing:var(--hg-label-ls);font-weight:400;color:var(--hg-muted);}
 html.hg-new-app #hgn-sfav + #hgn-sland > .hgn-sl-sec:first-child{margin-top:var(--hg-sec-gap);}
 html.hg-new-app .hgn-tag{background:#F4F2FA;box-shadow:none;color:#4A4E54;}
+/* (2026-12-06, Hamad's iPhone app screenshot) store rows (Free delivery, Top rated, favourites): the card sat straight on the
+   lavender page, so the lavender tags looked like loose indented text and the cover had no frame. Each store is now a white
+   card (r20, card shadow) with the cover inset r14, and the name and tags lined up with the cover's edge. */
+html.hg-new-app .hgn-store{box-sizing:border-box;padding:8px 8px 12px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);}
+html.hg-new-app .hgn-store .hgn-store-img{width:100%;height:124px;border-radius:14px;background:#F4F2FA;}
+html.hg-new-app .hgn-store .hgn-store-name{margin-top:10px;padding-inline:4px;}
+html.hg-new-app .hgn-store .hgn-tags{padding-inline:4px;}
+html.hg-new-app .hgn-store .hgn-tag-fee{background:#E7F6E5;color:#1B2023;}
+html.hg-new-app .hgn-store-row{padding-bottom:16px;}
 
 /* ---------- CHOSEN 2026-10-18 (round 2 previews): banner A2, Stores page B3 + chips, Search favourites D2 ---------- */
 /* banner C1 (2026-10-18): the store's own banner, no shade or text on it; Shop pill bottom end, dots bottom start */
