@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0945 */
+/* hg-version 2026-12-06-1000 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -3573,6 +3573,12 @@
         const ac = WIDE.matches && document.querySelector("#checkout #AddressCard");
         if (ac) { ac.click(); return; }
         const st = csStore();
+        /* (2026-12-06, test flight) signed out: Hyperzod has no saved-addresses list to show (the panel never draws, the
+           button did nothing), so do what its own Proceed button does: open the log in sheet */
+        if (st && st.getters && !st.getters.getLoggedInUser) {
+          const go = document.querySelector(".checkout-footer .place-order button.bg-button_normal, #checkout #LoginButton");
+          if (go) { go.click(); return; }
+        }
         if (st) st.commit("sidePanel", ["addressList", true]);
       });
     }
