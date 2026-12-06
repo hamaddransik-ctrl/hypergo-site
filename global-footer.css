@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1945 */
+/* hg-version 2026-12-06-2030 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -929,6 +929,9 @@ html body #app #AppBar .web-main-search:focus-within{
   box-shadow:0 0 0 2px rgba(90,41,222,.38)!important;border-radius:999px!important;
 }
 html body :is(.scheme-cart-panel,.scheme-auth-panel,.scheme-coupon-content,.scheme-edit-profile-surface){color:#1B2023;background:#FFFFFF;--scheme-background:#FFFFFF!important;} /* (2026-12-06) white sheets: the colour-scheme background is the page lavender */
+/* (2026-12-06, test flight 3) on phones the log in sheet's class sits on its full-screen overlay, so the white above covered
+   the whole page behind the sheet (grey under the dark scrim). The overlay itself stays see-through; the sheet card is white. */
+html body .v-overlay.scheme-auth-panel{background:none;}
 html body .scheme-coupon-content{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
 html body .scheme-coupon-content .hg-coupon-title{font-size:20px;font-weight:700;line-height:1.4;margin:0;}
 html body .scheme-coupon-content .hg-coupon-close{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border:0;border-radius:50%;background:#F2EEFF;color:#1B2023;cursor:pointer;}

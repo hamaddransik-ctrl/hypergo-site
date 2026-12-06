@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1645 */
+/* hg-version 2026-12-06-2030 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1297,6 +1297,9 @@ html.hg-new-app[lang^='ar'] body :is(#app,.v-overlay-container) .scheme-merchant
 html.hg-new-app[lang^='ar'] :is(.hgn-cs-pn,.hgn-co-it-n,.hgn-sb-pn),
 html.hg-new-app[lang^='ar'] body :is(.scheme-cart-panel,#checkout,#MultiVendorSearch,.product-popup) .product-name,
 html.hg-new-app[lang^='ar'] body .product-popup .v-card-text :is(h1,h2,h3){unicode-bidi:plaintext;text-align:right;}
+/* (2026-12-06, test flight 3) and an English product description in the Arabic product sheet: its full stop showed at the
+   start (".approximate size 20cm height") */
+html.hg-new-app[lang^='ar'] body .product-popup #ProductDescription :is(p,li,div,h1,h2,h3,h4){unicode-bidi:plaintext;text-align:right;}
 html.hg-new-app .hgn-mib-age{align-self:flex-start;margin-top:2px;height:22px;padding:0 9px;border-radius:11px;display:inline-flex;align-items:center;white-space:nowrap;
   background:#323639;color:#CCCBE3;font-size:12px;font-weight:700;}
 html.hg-new-app .hgn-mib-age.is-new{background:#FF8C66;color:#1B2023;}

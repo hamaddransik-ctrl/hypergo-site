@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2015 */
+/* hg-version 2026-12-06-2030 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -996,9 +996,15 @@
     const im = m && m.images, x = im && im[kind];
     return (x && (x.image_url || x.image_thumb_url)) || "";
   }
+  /* (2026-12-06, test flight 3) Hyperzod's nearby list gives some stores user_to_merchant_distance_meters = 0 while their
+     distance text is right ("3.29 km", "13.43 km"), so "Nearest" put them first (Flowers: 3.29, 6.1, 11.3, 13.4 km, then
+     3.83 km). The distance text (the one the cards show) now wins; the metres only when there is no text. */
   function storeDist(m) {
+    const t = String((m && m.user_to_merchant_distance) || "").trim().toLowerCase();
+    const n = parseFloat(t);
+    if (!isNaN(n) && n >= 0) return /km/.test(t) ? n * 1000 : n;
     const v = parseFloat(m && (m.user_to_merchant_distance_meters != null ? m.user_to_merchant_distance_meters : m.distance));
-    return isNaN(v) ? 1e12 : v;
+    return isNaN(v) || v <= 0 ? 1e12 : v;
   }
   /* Featured collection (2026-10-17): the "Featured" Merchant Collection section on the Hyperzod home page (page builder).
      Its store ids come from Hyperzod's own boot settings; the stores are loaded once by id, with the same call Hyperzod's
@@ -1199,7 +1205,7 @@
   }
   function activeOrders() {
     const st = orderStore();
-    const u = st && st.getters && st.getters.getLoggedInUser;
+    const u = st && st.getters && st.getters.isLoggedIn && st.getters.getLoggedInUser; /* isLoggedIn: the old user object stays after a sign-out */
     if (!u || !u.id) return [];
     loadOrders(st, String(u.id));
     const now = Date.now(), seen = {};
@@ -2653,8 +2659,14 @@
   }
 
   /* Favourites row in Account (Activity group, under My Orders): opens the Favourites page */
+  /* the account list: on phones only on /profile itself; on computers Hyperzod shows the same list as a sidebar next to every
+     /profile/... page and has no /profile page for guests (2026-12-06, test flight 3: the rows never showed on computers) */
+  function acctListPage() {
+    const p = currentPath();
+    return /^\/(en|ar)\/profile\/?$/.test(p) || (WIDE.matches && /^\/(en|ar)\/profile\//.test(p));
+  }
   function renderAccountFav() {
-    if (!/^\/(en|ar)\/profile\/?$/.test(currentPath())) return;
+    if (!acctListPage()) return;
     const list = document.querySelector("#ProfileSideBar .navigation-list");
     const orders = list && list.querySelector('a.scheme-profile-nav-item[href$="/profile/orders"]');
     if (!orders) return;
@@ -2688,7 +2700,7 @@
       icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v7h13v-7"/><path d="M10 19v-4h4v4"/></g></svg>' }
   ];
   function renderAccountHelp() {
-    if (!/^\/(en|ar)\/profile\/?$/.test(currentPath())) return;
+    if (!acctListPage()) return;
     const list = document.querySelector("#ProfileSideBar .navigation-list");
     const tpl = list && list.querySelector('a.scheme-profile-nav-item[href$="/profile/language"]');
     if (!tpl) return;
@@ -3650,7 +3662,9 @@
         const st = csStore();
         /* (2026-12-06, test flight) signed out: Hyperzod has no saved-addresses list to show (the panel never draws, the
            button did nothing), so do what its own Proceed button does: open the log in sheet */
-        if (st && st.getters && !st.getters.getLoggedInUser) {
+        /* (2026-12-06, test flight 3) isLoggedIn, not getLoggedInUser: after a sign-out Hyperzod keeps the old user object,
+           so the guest check never matched and Choose did nothing (phone and computer) */
+        if (st && st.getters && !st.getters.isLoggedIn) {
           const go = document.querySelector(".checkout-footer .place-order button.bg-button_normal, #checkout #LoginButton");
           if (go) { go.click(); return; }
         }
