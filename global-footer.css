@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2030 */
+/* hg-version 2026-12-06-2130 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -961,6 +961,7 @@ html body #app .scheme-address-editor__footer{padding-bottom:calc(12px + env(saf
 html body #app #custom-scroll-orders .rate-order-btn,
 html body #app #addresses .add-address-btn,
 html body #app #checkout .add-address-btn,
+html body #app .place-order .add-address-btn, /* (2026-12-06, test flight 3) signed in, no address yet: the phone's bottom bar shows "Select Address" here (outside #checkout), it stayed Hyperzod's grey */
 html body #app #Languages .submit-btn,
 html body #app #checkout #OrderPlaceButton{
   min-height:48px!important;padding-inline:20px!important;border:0!important;border-radius:13px!important;
@@ -972,6 +973,7 @@ html body #app #checkout #OrderPlaceButton{
 html body #app #custom-scroll-orders .rate-order-btn :is(.v-btn__content,.v-btn__content *),
 html body #app #addresses .add-address-btn :is(.v-btn__content,.v-btn__content *),
 html body #app #checkout .add-address-btn :is(.v-btn__content,.v-btn__content *),
+html body #app .place-order .add-address-btn :is(.v-btn__content,.v-btn__content *),
 html body #app #Languages .submit-btn :is(.v-btn__content,.v-btn__content *),
 html body #app #checkout #OrderPlaceButton :is(.v-btn__content,.v-btn__content *){color:#fff!important;}
 /* (2026-10-21) the phone's Place order bar (.place-order) sits outside #checkout, so with "#checkout" in front these never
@@ -1775,6 +1777,8 @@ html body #profile .tw-rounded-2xl.tw-bg-black{background:radial-gradient(120% 9
 html body #profile .tw-rounded-2xl.tw-bg-black :is(h1,h2,h3){color:#FFFFFF!important;font-family:"Plus Jakarta Sans",var(--hg-font,inherit);font-weight:800;}
 html[lang^="ar"] body #profile .tw-rounded-2xl.tw-bg-black :is(h1,h2,h3){font-family:inherit;}
 html body #profile .tw-rounded-2xl.tw-bg-black p{color:#CCCBE3!important;}
+/* (2026-12-06, test flight 3) the questions under the Refer & Earn card touched both screen edges on phones: same 16px sides as the page */
+html body #profile .tw-rounded-2xl.tw-bg-black + div{padding-inline:16px;}
 html body [data-color-scheme] .scheme-profile-page #profile .tw-rounded-2xl.tw-bg-black [class*="tw-bg-white"]:not(button){background-color:#FFFFFF!important;color:#1B2023!important;border-radius:16px!important;}
 html body [data-color-scheme] .scheme-profile-page #profile .tw-rounded-2xl.tw-bg-black button[class*="tw-bg-white"]{background-color:#ACE4AA!important;color:#1B2023!important;border-radius:21px!important;font-weight:800;}
 html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-balance svg :is(path,rect){fill:#ACE4AA!important;}

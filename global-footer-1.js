@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2000 */
+/* hg-version 2026-12-06-2130 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -1959,6 +1959,9 @@ window.__hgImg = {
     document.querySelectorAll('.scheme-coupon-panel .scheme-coupon-content #coupon').forEach(header=>{
       const panel=header.closest('.scheme-coupon-panel');
       if(!panel.querySelector('.v-overlay__scrim'))return;
+      /* (2026-12-06, test flight 3) Hyperzod's sheet now has its own title bar ("< Available Coupons", its back arrow closes
+         it): ours made a second title, and our X did nothing (the scrim does not close this sheet). Ours only without theirs. */
+      if(panel.querySelector('.v-card-title')?.textContent.trim()){header.querySelectorAll('.hg-coupon-title,.hg-coupon-close').forEach(n=>n.remove());attr(panel.querySelector('#couponInput'),'aria-label',ar?'رمز القسيمة':'Coupon code');return;}
       let title=header.querySelector('.hg-coupon-title');
       if(!title){title=document.createElement('h3');title.className='hg-coupon-title';header.appendChild(title);}
       const text=ar?'القسائم':'Coupons';if(title.textContent!==text)title.textContent=text;
