@@ -402,8 +402,8 @@ html.hg-new-app.hgn-store:is([lang^="ar"],[dir="rtl"]) body :is(#app,.v-overlay-
 /* on the stage: name white, the store's text line #A3A2B6, its tags glass pills (like the stage pills on Home) */
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-mobile-view #merchant-header-v2 .storefront-gutter h1{color:#FFFFFF!important;}
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-mobile-view #merchant-header-v2 .storefront-gutter>.tw-mt-4 *{color:#A3A2B6!important;}
-html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-mobile-view #merchant-header-v2 .v-card-text>div>div>div:last-child span{background:rgba(204,203,227,.14)!important;box-shadow:inset 0 0 0 1px rgba(204,203,227,.3)!important;color:#CCCBE3!important;}
-html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-mobile-view #merchant-header-v2 .v-card-text>div>div>div:last-child span span{background:none!important;box-shadow:none!important;}
+html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page.merchant-mobile-view #merchant-header-v2 .v-card-text>div>div>div:last-child span{background:rgba(204,203,227,.14)!important;box-shadow:inset 0 0 0 1px rgba(204,203,227,.3)!important;color:#CCCBE3!important;}
+html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page.merchant-mobile-view #merchant-header-v2 .v-card-text>div>div>div:last-child span span{background:none!important;box-shadow:none!important;}
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-mobile-view #merchant-header-v2 .storefront-gutter>.tw-relative{position:static!important;}
 
 /* logo: rounded square sitting on the sheet edge (Talabat store logo size, 2026-10-21: 64, corners 8) */
