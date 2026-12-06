@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0815 */
+/* hg-version 2026-12-06-0915 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -629,6 +629,9 @@ window.__hgImg = {
         N + " .classic-nav-container{height:64px !important;background:none !important;background-image:none !important;padding:0 8px !important;transform:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}" +
         N + "{transform:none !important;opacity:1 !important;visibility:visible !important;}" +
         N + C + "cart']{display:none !important;}" +
+        /* checkout (2026-12-06): Hyperzod keeps its menu open there; the old flush bar hid behind the Place order bar, the
+           floating one (64 + 14 + safe area) is taller and peeked out above it, so no menu on checkout */
+        "body:has(#checkout) " + N + "{display:none !important;}" +
         N + " .classic-footer-btn{color:#CCCBE3 !important;background:none !important;}" +
         N + " .classic-footer-btn.classic-tab-active{color:#1B2023 !important;background:#ACE4AA !important;border-radius:25px !important;height:50px !important;padding:0 22px !important;}" +
         N + " .classic-footer-btn .nav-label{color:inherit !important;font-size:calc(var(--hg-fs, 1px) * 12) !important;font-weight:500 !important;line-height:1.2 !important;position:relative;z-index:1;}" +
