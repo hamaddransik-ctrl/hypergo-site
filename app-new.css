@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1500 */
+/* hg-version 2026-12-06-1515 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1288,6 +1288,8 @@ html.hg-new-app #hgn-home[dir="rtl"] :is(.hgn-mib-n,.hgn-mib-c,.hgn-tk-t){unicod
 /* (2026-10-26) the same for the store names in Home's store rows, the Stores page, Search results, category pages, the cart
    sheet and the checkout header: a long English name in Arabic lost its start ("…tals Flowers") */
 html.hg-new-app[lang^='ar'] :is(.hgn-store-name,.hgn-sp-name,.hgn-sb-name,.hgn-cc-name,.hgn-cs-s,.hgn-co-t2){unicode-bidi:plaintext;text-align:right;}
+/* (2026-12-06) shop names under the logos on the Search page: an English name in Arabic was cut on the wrong side ("...Moon") */
+html.hg-new-app[lang^='ar'] #hgn-sland .hgn-dir-sn{unicode-bidi:plaintext;}
 /* and the product names on store pages: an English name in Arabic was cut at both ends ("BRUFEN PAEDIATRIC ...00MG/5ML") */
 html.hg-new-app[lang^='ar'] body :is(#app,.v-overlay-container) .scheme-merchant-page .product-name{unicode-bidi:plaintext;text-align:right;}
 /* (2026-12-06, test flight) and everywhere else a product name shows in Arabic: an English name like "Sauvage intense ( 30ml )"
