@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0730 */
+/* hg-version 2026-12-06-1300 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -750,11 +750,11 @@
   ];
   var TXT = {
     en: { a: "Everything Bahrain loves,", b: "all in one place.", sub: "Discover shops from all over Bahrain.", cats: "Shop by category",
-      hg: "HyperGo", about: "About Us", contact: "Contact Us", legal: "Legal", priv: "Privacy Policy", terms: "Terms And Conditions",
+      hg: "HyperGo", about: "About Us", contact: "Contact Us", faq: "FAQ", deliv: "Delivery &amp; Returns", legal: "Legal", priv: "Privacy Policy", terms: "Terms And Conditions",
       follow: "Follow us", sellT: "Grow your business with HyperGo.", sellP: "Open your shop online and reach more customers.",
       join: "Join as a Vendor", copy: "© 2026 HyperGo. All rights reserved." },
     ar: { a: "كل اللي تحبه في البحرين،", b: "في مكان واحد.", sub: "اكتشف محلات من كل أنحاء البحرين.", cats: "تسوّق حسب الفئة",
-      hg: "HyperGo", about: "من نحن", contact: "تواصل معنا", legal: "قانوني", priv: "سياسة الخصوصية", terms: "الشروط والأحكام",
+      hg: "HyperGo", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", deliv: "التوصيل والإرجاع", legal: "قانوني", priv: "سياسة الخصوصية", terms: "الشروط والأحكام",
       follow: "تابعنا", sellT: "طوّر نشاطك التجاري مع HyperGo.", sellP: "افتح محلك أونلاين ووصل لعملاء أكثر.",
       join: "انضم كبائع", copy: "© 2026 HyperGo. جميع الحقوق محفوظة." }
   };
@@ -815,7 +815,8 @@
       '<p class="hgf-label">' + T.cats + '</p><div class="hgf-cats">' + cats + "</div>" +
       '<div class="hgf-cols">' +
         '<div><p class="hgf-label">' + T.hg + "</p><ul><li>" + link(nat(mf, 'a[href*="about-us"]', "/" + L + "/page/about-us"), T.about) + "</li><li>" +
-          link(nat(mf, 'a[href*="contact-us"]', "/" + L + "/page/contact-us"), T.contact) + "</li></ul></div>" +
+          link(nat(mf, 'a[href*="contact-us"]', "/" + L + "/page/contact-us"), T.contact) + "</li><li>" +
+          link({ href: "/" + L + "/page/faq" }, T.faq) + "</li><li>" + link({ href: "/" + L + "/page/delivery" }, T.deliv) + "</li></ul></div>" +
         '<div><p class="hgf-label">' + T.legal + "</p><ul><li>" + link(nat(mf, 'a[href*="privacy-policy"]', "/" + L + "/page/privacy-policy"), T.priv) +
           "</li><li>" + link(nat(mf, 'a[href*="terms-and-conditions"]', "/" + L + "/page/terms-and-conditions"), T.terms) + "</li></ul></div>" +
         '<div><p class="hgf-label">' + T.follow + "</p>" + link(ig, "<i>" + IG + '</i><span dir="ltr">@hypergobh</span>', "hgf-ig") + "</div>" +
