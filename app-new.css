@@ -920,9 +920,9 @@ html.hg-new-app #hgn-sland .hgn-sl-ic svg{width:100%;height:100%;display:block;}
 html.hg-new-app #hgn-sland .hgn-sl-q{min-width:0;overflow:hidden;text-overflow:ellipsis;}
 /* CATEGORY DIRECTORY (2026-12-06, Hamad: "shops under these categories"): each category is a white card with its shops.
    Header row = category picture (Home's tile look) + name (Jakarta 800) + shop count (grey); then its shops 4 per row on
-   phones (logo 56 in a lavender r16 box, name 2 lines); categories with no shops yet are a short card, "Shops coming soon" */
-html.hg-new-app #hgn-sland .hgn-dir{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
-html.hg-new-app #hgn-sland .hgn-dir-card{background:#FFFFFF;border-radius:20px;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);padding:12px;min-width:0;}
+   phones (logo 56 in a lavender r16 box, name 2 lines); categories with no shops yet are short cards 2 per row, "Shops coming soon" */
+html.hg-new-app #hgn-sland .hgn-dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+html.hg-new-app #hgn-sland .hgn-dir-card{grid-column:span 2;background:#FFFFFF;border-radius:20px;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);padding:12px;min-width:0;}
 html.hg-new-app #hgn-sland .hgn-dir-head{display:flex;align-items:center;gap:12px;min-width:0;}
 html.hg-new-app #hgn-sland .hgn-dir-ic{flex:none;width:56px;height:56px;border-radius:16px;background:#F4F0FE;overflow:hidden;display:flex;align-items:center;justify-content:center;}
 html.hg-new-app #hgn-sland .hgn-dir-ic img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -939,9 +939,12 @@ html.hg-new-app #hgn-sland .hgn-dir-logo img{width:100%;height:100%;object-fit:c
 html.hg-new-app #hgn-sland .hgn-dir-sn{max-width:100%;font-size:12px;line-height:16px;font-weight:500;color:#1B2023;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
 html.hg-new-app #hgn-sland a.hgn-dir-all{display:flex;align-items:center;justify-content:center;gap:4px;height:38px;margin-top:12px;border-radius:19px;background:#F4F2FA;color:#5A29DE;font-size:14px;font-weight:700;}
 html.hg-new-app #hgn-sland[dir="rtl"] .hgn-dir-all svg{transform:scaleX(-1);}
+html.hg-new-app #hgn-sland .hgn-dir-card.is-soon{grid-column:span 1;}
+html.hg-new-app #hgn-sland .hgn-dir-card.is-soon .hgn-dir-head{gap:8px;}
 html.hg-new-app #hgn-sland .hgn-dir-card.is-soon .hgn-dir-ic{width:44px;height:44px;border-radius:14px;}
 html.hg-new-app #hgn-sland .hgn-dir-card.is-soon .hgn-dir-n{font-size:15px;line-height:20px;}
-html.hg-new-app #hgn-sland .hgn-dir-card.is-soon .hgn-dir-go{width:32px;height:32px;}
+html.hg-new-app #hgn-sland .hgn-dir-card.is-soon .hgn-dir-c{font-size:12px;line-height:16px;}
+html.hg-new-app #hgn-sland .hgn-dir-card.is-soon .hgn-dir-go{display:none;}
 /* a category tab's stores: the shared store list, out to the screen edges like on the results */
 html.hg-new-app #hgn-sland > .hgn-sl-stores{margin:0 calc(var(--hg-gutter) * -1);}
 html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
@@ -1002,8 +1005,7 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
   html.hg-new-app #MultiVendorSearch>.v-container{max-width:none;padding-left:0;padding-right:0;}
   /* CATEGORY DIRECTORY on computers: 2 cards per row, 16px apart, 5 shops per row inside, short "coming soon" cards 4 per row */
   html.hg-new-app #hgn-sland .hgn-dir{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
-  html.hg-new-app #hgn-sland .hgn-dir-card{grid-column:span 2;padding:16px;}
-  html.hg-new-app #hgn-sland .hgn-dir-card.is-soon{grid-column:span 1;}
+  html.hg-new-app #hgn-sland .hgn-dir-card{padding:16px;}
   html.hg-new-app #hgn-sland .hgn-dir-shops{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px;}
   html.hg-new-app #hgn-sland .hgn-dir-logo{width:64px;height:64px;}
   html.hg-new-app #hgn-sland > .hgn-sl-stores{margin:0;}

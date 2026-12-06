@@ -2861,7 +2861,7 @@
             (shops.length ? '<div class="hgn-dir-shops">' + shops.slice(0, 8).map((m) => {
               const sh = storeHref(m, L), lg = storeImg(m, "logo"), nm = nameOf(m);
               return '<a class="hgn-dir-shop" href="' + esc(sh) + '" data-href="' + esc(sh) + '"><span class="hgn-dir-logo">' +
-                (lg ? '<img src="' + esc(lg) + '" alt="" loading="lazy" decoding="async">' : esc(initials(nm))) + '</span><span class="hgn-dir-sn">' + esc(nm) + "</span></a>";
+                (lg ? '<img src="' + esc(lg) + '" alt="" loading="lazy" decoding="async">' : esc(initials(nm.replace(/[^\p{L}\p{N}\s]/gu, "")))) + '</span><span class="hgn-dir-sn">' + esc(nm) + "</span></a>";
             }).join("") + "</div>" : "") +
             (shops.length > 8 ? '<a class="hgn-dir-all" href="' + esc(href) + '" data-href="' + esc(href) + '">' + esc(DIR_TXT[L].all(shops.length)) + MIB_CHEV + "</a>" : "") +
             "</div>";
