@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2000 */
+/* hg-version 2026-12-06-2015 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2666,7 +2666,7 @@
       row.removeAttribute("data-test-id");
       row.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); go("/" + lang() + "/home?hgn=favs"); });
       const ic = row.querySelector(".scheme-profile-icon");
-      if (ic) ic.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
+      if (ic) ic.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></g></svg>';
     }
     /* href under /profile/ so the Account page groups it with My Orders (Activity) */
     const href = "/" + L + "/profile/favourites";
@@ -2683,9 +2683,9 @@
   const VENDOR_FORM = "https://tally.so/r/0Q0pz9";
   const ACCT_HELP = [
     { cls: "hgn-acct-sup", key: "helpRow", href: (L) => "/" + L + "/page/contact-us",
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.6h.01"/></svg>' },
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.6h.01"/></g></svg>' },
     { cls: "hgn-acct-ven", key: "vendorRow", href: () => VENDOR_FORM, ext: true,
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v7h13v-7"/><path d="M10 19v-4h4v4"/></svg>' }
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v7h13v-7"/><path d="M10 19v-4h4v4"/></g></svg>' }
   ];
   function renderAccountHelp() {
     if (!/^\/(en|ar)\/profile\/?$/.test(currentPath())) return;
