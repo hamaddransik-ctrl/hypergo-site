@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1315 */
+/* hg-version 2026-12-06-1400 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -600,6 +600,9 @@ window.__hgImg = {
   const NAV_ORDER = ["home", "reorder", "cart", "account"];
   /* Arabic tab names (Hyperzod's own translation calls Home "\u0645\u0633\u0643\u0646" = "dwelling") */
   const NAV_AR = { home: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", reorder: "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0637\u0644\u0628", account: "\u0627\u0644\u062D\u0633\u0627\u0628" };
+
+  /* (2026-12-06) shared with app-new.js: our own copy of the menu on pages where Hyperzod draws none (Search, category, help pages) */
+  window.__hgNav = { masks: { home: homeMask, reorder: navMask(NAV_ICONS.reorder), account: navMask(NAV_ICONS.account) }, ar: NAV_AR };
 
   function navKey(item, idx, total) {
     const obj = item.querySelector("object");

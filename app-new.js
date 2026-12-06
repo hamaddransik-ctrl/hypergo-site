@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1315 */
+/* hg-version 2026-12-06-1400 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -3991,7 +3991,7 @@
   const PARTS = [
     /* renderSearchFav after renderSearchLanding (2026-10-20): it sits above the start screen it draws */
     hookRouter, hookMedia, unparkMedia, ensureAccentFonts, renderPage, renderAccountFav, renderSearchResults, renderSearchLanding, renderSearchFav, renderCategoryPage,
-    applyHyperGoHeader, applyLocLang,
+    applyHyperGoHeader, applyLocLang, bottomNav,
     () => { if (isHomePath(currentPath())) renderHome(); else if (document.documentElement.classList.contains("hgn-order-on")) document.documentElement.classList.remove("hgn-order-on"); },
     renderStore, renderStoreTags, renderStoreFilter, () => sqApply(false), renderViewCart, renderCartSheet, renderMultiCart, renderEmptyStates, renderCheckoutTop, renderCheckoutCards, renderOrderPlaced, fixArabicWords, sharpenPhotos, warmStores
   ];
@@ -4071,6 +4071,48 @@
       if (x) x.click();
       go("/" + lang() + "/search");
     });
+  }
+
+  /* BOTTOM MENU ON MORE PAGES (2026-12-06, Hamad: "Yes, but not inside a shop"): Hyperzod draws its menu
+     (#MultiVendorBottomNav) only on Home, Stores near you and Account. On phones, on the Search page (See all too), category
+     pages and help pages (/page/...), we show our own copy with the same look (global-footer-1.js FLOATING MENU) and icons
+     (window.__hgNav). Not on shop pages, cart or checkout; hidden while a sheet or pop-up is open or a field has the keyboard
+     (app-new.css). Home and Account open their pages; Reorder opens Home and taps Hyperzod's own Reorder tab, so it behaves
+     exactly as before (log in for guests, the orders page when signed in). No tab is lit: these pages are not one of the 3 tabs. */
+  const BNAV_PATH = /^\/(en|ar)\/(search\/?$|m-category\/|page\/)/;
+  function bottomNav() {
+    const path = currentPath();
+    const on = !WIDE.matches && !!window.__hgNav && BNAV_PATH.test(path) && !document.getElementById("MultiVendorBottomNav") && !document.getElementById("checkout");
+    document.documentElement.classList.toggle("hgn-bnav-on", on);
+    let nav = document.getElementById("hgn-bnav");
+    if (!on) { if (nav) nav.remove(); return; }
+    const L = lang();
+    if (nav && nav.getAttribute("data-l") === L) return;
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.id = "hgn-bnav";
+      nav.addEventListener("click", (ev) => {
+        const b = ev.target && ev.target.closest && ev.target.closest("button[data-k]");
+        if (!b) return;
+        const k = b.getAttribute("data-k"), l = lang();
+        if (k === "account") { go("/" + l + "/profile"); return; }
+        go("/" + l + "/home");
+        if (k !== "reorder") return;
+        const t0 = Date.now();
+        (function tap() {
+          const r = document.querySelector("#MultiVendorBottomNav .classic-nav-item[data-hg-nav='reorder'] button");
+          if (r) { r.click(); return; }
+          if (Date.now() - t0 < 4000) setTimeout(tap, 60);
+        })();
+      });
+      document.body.appendChild(nav);
+    }
+    const lab = { home: "Home", reorder: "Reorder", account: "Account" };
+    nav.setAttribute("data-l", L);
+    nav.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
+    nav.innerHTML = ["home", "reorder", "account"].map((k) =>
+      '<button type="button" data-k="' + k + '"><i style="-webkit-mask-image:' + esc(window.__hgNav.masks[k]) + ";mask-image:" + esc(window.__hgNav.masks[k]) + '"></i>' +
+      "<span>" + esc(L === "ar" ? window.__hgNav.ar[k] : lab[k]) + "</span></button>").join("");
   }
 
   let syncFrame = false;
