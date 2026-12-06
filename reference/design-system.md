@@ -1,4 +1,4 @@
-<!-- hg-version 2026-12-06-1600 -->
+<!-- hg-version 2026-12-06-1700 -->
 # HyperGo Design System (as built)
 
 Generated from the repo code (hamaddransik-ctrl/hypergo-site) on 2026-10-05. It describes what exists in the code today, not a target, except section 9 (decided target looks), section 10a (approved standards) and section 10b (open decisions).
@@ -610,4 +610,4 @@ Parts (app-new.js / app-new.css, Home unless noted):
 - DELIVERY TIME TEXT (2026-12-06): only the number or range from Hyperzod is kept and our own word added: "45-65 mins" / "45-65 دقيقة" (Hyperzod sends things like "45-65 mins mins" and "60mins").
 - ARABIC SHOP NAMES (2026-12-06): English names in Arabic pages keep their own direction (unicode-bidi: plaintext) so a cut name ends with "..." on the right side of the word.
 - ARABIC WORDING (2026-12-06): Hyperzod's Arabic labels (Settings > Language > Language Client) were machine translated ("No" said "number", "Save" said "he saves"); 187 were rewritten in plain Gulf-friendly Modern Standard Arabic ("السلة", "إتمام الطلب", "تأكيد الطلب", "متجر" for merchant). The new list is backups/2026-12-06_1530_language-labels-new.json.
-
+- CHOSEN ADDRESS (2026-12-06, address picker sheet): cards white r14 with a #E6E1F3 ring and the card shadow; the chosen address 2px #5A29DE ring on #F8F5FF (as the chosen language card), a 20px #5A29DE tick circle (white check) in the top inline-end corner, and Hyperzod's "Active" tag in #5A29DE with white text. Payment: Cash is the only method and already shows a purple tick.
