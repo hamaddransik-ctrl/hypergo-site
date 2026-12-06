@@ -919,7 +919,9 @@ html.hg-new-app #hgn-sland .hgn-sl-ic{flex:none;display:flex;width:14px;height:1
 html.hg-new-app #hgn-sland .hgn-sl-ic svg{width:100%;height:100%;display:block;}
 html.hg-new-app #hgn-sland .hgn-sl-q{min-width:0;overflow:hidden;text-overflow:ellipsis;}
 /* categories: one sideways row of all of them on phones (64pt tiles every 80pt, small grey names) */
-html.hg-new-app #hgn-sland .hgn-cat-grid{display:flex;gap:16px;margin:0 calc(var(--hg-gutter) * -1);padding:0 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+/* (2026-12-06, Hamad: Home's "See all" still didn't show all on his phone) phones: every category in a grid of 4 per row, was
+   one sideways row that showed 5 of 17 */
+html.hg-new-app #hgn-sland .hgn-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px;margin:0;padding:0;justify-items:center;}
 html.hg-new-app #hgn-sland .hgn-cat-grid::-webkit-scrollbar{display:none;}
 html.hg-new-app #hgn-sland .hgn-cat{flex:0 0 64px;width:64px;gap:0;}
 html.hg-new-app #hgn-sland .hgn-cat-ring,html.hg-new-app #hgn-sland .hgn-cat-photo .hgn-cat-ring{width:64px;height:64px;border-radius:20px;}

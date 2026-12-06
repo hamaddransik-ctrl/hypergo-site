@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1000 */
+/* hg-version 2026-12-06-1030 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2836,7 +2836,7 @@
     if (recent.length) html += '<section class="hgn-sl-sec"><h2 class="hgn-sl-h">' + esc(s2.recent) + "</h2>" + chips(recent, SL_ICON.history, "is-recent") + "</section>";
     if (popular.length) html += '<section class="hgn-sl-sec"><h2 class="hgn-sl-h">' + esc(s2.popular) + "</h2>" + chips(popular, SL_ICON.trend, "is-popular") + "</section>";
     if (cats.length) {
-      /* phones: all of them in one sideways row (Talabat, 2026-10-20); computers: all of them in a grid (2026-12-06,
+      /* all of them in a grid: 4 per row on phones (2026-12-06, was one sideways row), wider on computers (2026-12-06,
          Home's "See all" opens this page, so it must show every category, not 8 + another See all) */
       html += '<section class="hgn-sl-sec"><div class="hgn-sl-head"><h2 class="hgn-sl-h">' + esc(t.cats) + "</h2></div>" +
         '<div class="hgn-cat-grid">' + cats.map((c) => {
