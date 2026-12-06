@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1715 */
+/* hg-version 2026-12-06-1830 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2564,8 +2564,8 @@
   }
 
   /* ---------- SEARCH RESULTS (2026-10-18) ----------
-     With a search on the Search page, our list replaces Hyperzod's results: the stores whose products matched (with
-     those products), then the stores whose name matched. Same two searches Hyperzod's own page makes. If they fail,
+     With a search on the Search page, our list replaces Hyperzod's results: the stores whose name matched, then the
+     stores whose products matched (each with those products; changed 2026-12-06, was products first). Same two searches Hyperzod's own page makes. If they fail,
      Hyperzod's own results stay. */
   let sres = { key: "", busy: false, list: null, prods: {}, failed: false }, sresSig = "", sresSt = newListState(), sresQ = "";
   function searchQuery() {
@@ -2588,14 +2588,14 @@
     const get = (type) => fetch(base + type, H).then((r) => r.json()).then((j) => (j && Array.isArray(j.data) ? j.data : []));
     Promise.all([get("product"), get("merchant")]).then((res) => {
       if (sres.key !== key) return;
+      /* (2026-12-06, Hamad: shop names first, then products) stores whose name matched come first, then the stores that
+         only matched by a product. A name-matched store that also has matching products still shows them. */
       const out = [], seen = {}, prods = {};
       res[0].forEach((m) => {
         const id = m && (m._id || m.id);
-        if (!id || seen[id]) return;
-        seen[id] = true; out.push(m);
-        prods[id] = (m.products || []).filter((p) => prodImg(p)).slice(0, 10);
+        if (id && !prods[id]) prods[id] = (m.products || []).filter((p) => prodImg(p)).slice(0, 10);
       });
-      res[1].forEach((m) => { const id = m && (m._id || m.id); if (id && !seen[id]) { seen[id] = true; out.push(m); } });
+      res[1].concat(res[0]).forEach((m) => { const id = m && (m._id || m.id); if (id && !seen[id]) { seen[id] = true; out.push(m); } });
       sres.list = out; sres.prods = prods;
     }, () => { if (sres.key === key) sres.failed = true; }).then(() => { if (sres.key === key) { sres.busy = false; sresSig = ""; schedule(); } });
   }
