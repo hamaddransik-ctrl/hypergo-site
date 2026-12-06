@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1010 */
+/* hg-version 2026-12-06-1030 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -1757,6 +1757,8 @@ html body #mobileLocationSearch .scheme-location-search__header>span{font-family
 html[lang^='ar'] body #mobileLocationSearch .scheme-location-search__header>span{font-family:var(--hg-font,inherit)!important;}
 html body #mobileLocationSearch .location-search-input .v-field{background:#FFFFFF!important;border:0!important;border-radius:13px!important;box-shadow:inset 0 0 0 1px #E6E1F3!important;}
 html body #mobileLocationSearch .location-search-input .v-field--focused{box-shadow:inset 0 0 0 1px #5A29DE,0 0 0 4px rgba(90,41,222,.12)!important;}
+html body #mobileLocationSearch [class~="tw-border-[#00000014]"] .v-btn{height:auto!important;min-height:56px!important;padding-block:10px!important;}
+html body #mobileLocationSearch [class~="tw-border-[#00000014]"] .v-btn :is(.v-btn__content,.v-btn__content *){white-space:normal!important;text-align:start;} /* the long Arabic GPS line was cut off */
 html body #mobileLocationSearch [class~="tw-border-[#00000014]"]{border:0!important;border-radius:20px!important;background:#FFFFFF!important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
 
 /* PRODUCT SHEET choices (test flight 2026-12-06): the choices sit on lavender in white cards (Hyperzod paints both with the

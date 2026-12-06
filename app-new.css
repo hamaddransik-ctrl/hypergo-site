@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0945 */
+/* hg-version 2026-12-06-1030 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -919,7 +919,9 @@ html.hg-new-app #hgn-sland .hgn-sl-ic{flex:none;display:flex;width:14px;height:1
 html.hg-new-app #hgn-sland .hgn-sl-ic svg{width:100%;height:100%;display:block;}
 html.hg-new-app #hgn-sland .hgn-sl-q{min-width:0;overflow:hidden;text-overflow:ellipsis;}
 /* categories: one sideways row of all of them on phones (64pt tiles every 80pt, small grey names) */
-html.hg-new-app #hgn-sland .hgn-cat-grid{display:flex;gap:16px;margin:0 calc(var(--hg-gutter) * -1);padding:0 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+/* (2026-12-06, Hamad: Home's "See all" still didn't show all on his phone) phones: every category in a grid of 4 per row, was
+   one sideways row that showed 5 of 17 */
+html.hg-new-app #hgn-sland .hgn-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px;margin:0;padding:0;justify-items:center;}
 html.hg-new-app #hgn-sland .hgn-cat-grid::-webkit-scrollbar{display:none;}
 html.hg-new-app #hgn-sland .hgn-cat{flex:0 0 64px;width:64px;gap:0;}
 html.hg-new-app #hgn-sland .hgn-cat-ring,html.hg-new-app #hgn-sland .hgn-cat-photo .hgn-cat-ring{width:64px;height:64px;border-radius:20px;}
@@ -1242,6 +1244,11 @@ html.hg-new-app #hgn-home[dir="rtl"] :is(.hgn-mib-n,.hgn-mib-c,.hgn-tk-t){unicod
 html.hg-new-app[lang^='ar'] :is(.hgn-store-name,.hgn-sp-name,.hgn-sb-name,.hgn-cc-name,.hgn-cs-s,.hgn-co-t2){unicode-bidi:plaintext;text-align:right;}
 /* and the product names on store pages: an English name in Arabic was cut at both ends ("BRUFEN PAEDIATRIC ...00MG/5ML") */
 html.hg-new-app[lang^='ar'] body :is(#app,.v-overlay-container) .scheme-merchant-page .product-name{unicode-bidi:plaintext;text-align:right;}
+/* (2026-12-06, test flight) and everywhere else a product name shows in Arabic: an English name like "Sauvage intense ( 30ml )"
+   showed its brackets flipped (cart, You may also like, checkout list, search results, product sheet title) */
+html.hg-new-app[lang^='ar'] :is(.hgn-cs-pn,.hgn-co-it-n,.hgn-sb-pn),
+html.hg-new-app[lang^='ar'] body :is(.scheme-cart-panel,#checkout,#MultiVendorSearch,.product-popup) .product-name,
+html.hg-new-app[lang^='ar'] body .product-popup .v-card-text :is(h1,h2,h3){unicode-bidi:plaintext;text-align:right;}
 html.hg-new-app .hgn-mib-age{align-self:flex-start;margin-top:2px;height:22px;padding:0 9px;border-radius:11px;display:inline-flex;align-items:center;white-space:nowrap;
   background:#323639;color:#CCCBE3;font-size:12px;font-weight:700;}
 html.hg-new-app .hgn-mib-age.is-new{background:#FF8C66;color:#1B2023;}
