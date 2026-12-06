@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1430 */
+/* hg-version 2026-12-06-1500 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -1923,8 +1923,8 @@
     if (gutter) {
       const items = [];
       const tm = entry.delivery_data && entry.delivery_data.time;
-      const mm = tm && String(tm).match(/(\d+)/);
-      if (mm && +mm[1] > 0 && entry.show_delivery_time !== false) items.push(["clock", mm[1] + T.mins, T.time]); /* 0: not shown (2026-10-24) */
+      const mm = tm && String(tm).match(/(\d+)(?:\s*[-\u2013]\s*(\d+))?/); /* (2026-12-06) keeps a range: "45-65 mins" */
+      if (mm && +mm[1] > 0 && entry.show_delivery_time !== false) items.push(["clock", mm[1] + (mm[2] ? "-" + mm[2] : "") + T.mins, T.time]); /* 0: not shown (2026-10-24) */
       /* (2026-10-26) the first part of Hyperzod's line that is a distance (not just the first part), and only when it is
          believable: without a real address Hyperzod writes thousands of km, which the store lists already hide (storeKm) */
       let dm = null;
@@ -2167,14 +2167,14 @@
     if (document.getElementById("hgn-joys-slot")) schedule(); /* (2026-10-22) Little joys waits for its menus */
   }
   /* (2026-10-24) a delivery time of 0 is not shown (Ateaya Plus Shoe Store: Hyperzod gives "0", it showed "0 mins" and
-     "0 · Free delivery"); a bare number gets "mins" (Zee Shop: "35" showed as "35") */
+     "0 · Free delivery"). (2026-12-06) Hyperzod's own time text is not clean ("45-65 mins mins", "60mins", "35"), so only
+     the number or range is kept and our own word is added: "45-65 mins", "60 mins", "35 mins". */
   function storeTime(m) {
     const d = m && m.delivery_data;
     if (!d || !d.time || m.show_delivery_time === false) return "";
-    const n = parseInt(d.time, 10);
-    if (isNaN(n) || n <= 0) return "";
-    if (lang() === "ar") return n + " " + LTXT.ar.mins;
-    return /^\s*\d+\s*$/.test(String(d.time)) ? n + " " + LTXT.en.mins : String(d.time);
+    const r = String(d.time).match(/^\s*(\d+)(?:\s*[-\u2013]\s*(\d+))?/);
+    if (!r || +r[1] <= 0) return "";
+    return r[1] + (r[2] ? "-" + r[2] : "") + " " + LTXT[lang() === "ar" ? "ar" : "en"].mins;
   }
   function storeBlock(m, L, t, favIds, prods) {
     const id = m._id || m.id;
