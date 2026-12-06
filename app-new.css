@@ -910,7 +910,6 @@ html.hg-new-app #hgn-sland .hgn-sl-chip{border:0;background:#FFFFFF;box-shadow:i
   html.hg-new-app #hgn-page[dir="rtl"] .hgn-page-bar .hgn-page-title .hgn-serif{font-size:40px;}
   html.hg-new-app #hgn-page .hgn-page-bar.hgn-page-bar{padding-top:28px;padding-bottom:14px;}
   html.hg-new-app #hgn-page .hgn-tabs.hgn-tabs{padding-inline:0;}
-  html.hg-new-app #hgn-stitle{margin-top:28px;}
   html.hg-new-app #hgn-stitle .hgn-jak{font-size:40px;line-height:48px;}
   html.hg-new-app #hgn-stitle .hgn-serif{font-size:50px;line-height:48px;}
 }
@@ -981,6 +980,7 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
      245px cards); the category tiles fill the row, about 120px each */
   html.hg-new-app :is(#hgn-sland,#hgn-stabs,#hgn-stitle){max-width:none;margin:0;padding-inline:max(var(--hg-gut),calc((100% - var(--hg-page)) / 2));box-sizing:border-box;}
   html.hg-new-app #hgn-sland{padding-block:36px 64px;}
+  html.hg-new-app #MultiVendorSearch #hgn-stitle{margin-top:28px;} /* the rule above would zero it */
   /* Hyperzod's own 1200px box around the search screens (start screen and results) */
   html.hg-new-app #MultiVendorSearch>.v-container{max-width:none;padding-left:0;padding-right:0;}
   html.hg-new-app #hgn-sland .hgn-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin:0;padding:0;overflow:visible;}
