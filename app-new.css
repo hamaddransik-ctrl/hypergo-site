@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0330 */
+/* hg-version 2026-12-06-0345 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -175,7 +175,7 @@ html.hg-new-app .hgn-hero-img{position:absolute;height:auto;filter:drop-shadow(0
 html.hg-new-app .hgn-hero-img.h1{width:132px;inset-inline-end:6px;top:-6px;transform:rotate(8deg);}
 html.hg-new-app .hgn-hero-img.h2{width:96px;inset-inline-end:104px;top:74px;transform:rotate(-10deg);}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-img.h2{width:88px;inset-inline-end:96px;top:96px;}
-html.hg-new-app .hgn-hero-img.h3{display:none;}
+html.hg-new-app #hgn-home .hgn-hero-img.h3{display:none;} /* #hgn-home: "#hgn-home img{display:block}" above has an id */
 html.hg-new-app .hgn-pearl{position:absolute;border-radius:50%;}
 html.hg-new-app .hgn-pearl.g1{width:16px;height:16px;inset-inline-end:28px;top:132px;background:radial-gradient(circle at 35% 30%,#F2FFF0 0%,#ACE4AA 45%,#72C26E 100%);}
 html.hg-new-app .hgn-pearl.o1{width:11px;height:11px;inset-inline-end:150px;top:16px;background:radial-gradient(circle at 35% 30%,#FFD9CC 0%,#FF8C66 45%,#E63A00 100%);}
