@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1800 */
+/* hg-version 2026-12-06-1900 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -490,3 +490,111 @@
   }, { passive: true, capture: true });
   document.addEventListener("touchcancel", function () { st = null; }, { passive: true, capture: true });
 })();
+
+
+/* TEMP-DIAGNOSTIC-START (2026-12-06): order page opened from Reorder shows no top bar (back arrow) for ~12s (tester video).
+   Read-only: it changes nothing on the page. Switch on/off: type hgorder in the search box. A dark box at the bottom
+   then shows live numbers for Hyperzod's order top bar (.scheme-order-tracking-header), each of its parents, what sits
+   at the bar's spot on screen, and the last changes with the time since the page address changed. The box hangs on
+   <html>, outside <body>, so no page watcher sees it. Remove this whole block once the cause is found. */
+(function () {
+  if (window.__hgDiagOrder) return;
+  window.__hgDiagOrder = 1;
+  var FLAG = "hg-diag-order", WORD = "hgorder";
+  var on = false, box = null, log = [], last = "", tNav = performance.now(), lastPath = location.pathname, iv = 0;
+  function get() { try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; } }
+  function put(v) { try { if (v) localStorage.setItem(FLAG, "1"); else localStorage.removeItem(FLAG); } catch (e) {} }
+  function r(n) { return Math.round(n); }
+  function nm(el) {
+    if (!el || !el.tagName) return "none";
+    var c = String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className || "");
+    c = c.split(/\s+/).filter(function (x) { return x && !/^tw-|^v-locale|^v-theme/.test(x); }).slice(0, 3).join(".");
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (c ? "." + c : "");
+  }
+  function box4(el) { var b = el.getBoundingClientRect(); return "x" + r(b.left) + " y" + r(b.top) + " w" + r(b.width) + " h" + r(b.height); }
+  function read() {
+    var h = document.querySelector(".scheme-order-tracking-header");
+    var hs = document.querySelectorAll(".scheme-order-tracking-header").length;
+    var out = { path: location.pathname.replace(/\/[0-9a-f]{24}/g, "/:id"), n: hs, bar: "none", parents: [], at: "-" };
+    if (h) {
+      var cs = getComputedStyle(h);
+      out.bar = box4(h) + " pos " + cs.position + " z " + cs.zIndex + " disp " + cs.display + " vis " + cs.visibility + " op " + cs.opacity +
+        " tf " + (cs.transform === "none" ? "-" : cs.transform);
+      for (var p = h.parentElement, i = 0; p && p !== document.documentElement && i < 9; p = p.parentElement, i++) {
+        var ps = getComputedStyle(p);
+        out.parents.push(nm(p) + " " + box4(p) + " pos " + ps.position + (ps.transform !== "none" ? " TF " + ps.transform : "") +
+          (ps.overflowY !== "visible" ? " ovY " + ps.overflowY + " st " + r(p.scrollTop) : "") + (ps.opacity !== "1" ? " op " + ps.opacity : "") +
+          (ps.zIndex !== "auto" ? " z " + ps.zIndex : "") + (ps.contain !== "none" ? " contain " + ps.contain : "") + (ps.willChange !== "auto" ? " wc " + ps.willChange : ""));
+      }
+      var b = h.getBoundingClientRect();
+      var hit = document.elementFromPoint(r(innerWidth / 2), r(Math.max(0, b.top) + Math.min(b.height, 60) / 2));
+      out.at = hit ? (h.contains(hit) ? "the bar itself" : nm(hit)) : "nothing";
+    }
+    var strip = document.querySelector(".native-status-bar-bg");
+    out.strip = strip ? box4(strip) + " z " + getComputedStyle(strip).zIndex : "none";
+    out.scroll = r(window.scrollY);
+    out.cls = Array.prototype.filter.call(document.documentElement.classList, function (c) { return /native|hgn-|hg-acct|hg-orders|overlay/.test(c); }).join(" ") || "-";
+    out.overlay = !!document.querySelector(".v-overlay--active");
+    out.trans = document.querySelectorAll("[class*='router-view-slide']").length;
+    return out;
+  }
+  function tick() {
+    if (location.pathname !== lastPath) { lastPath = location.pathname; tNav = performance.now(); }
+    var d = read();
+    var key = d.path + " | bars " + d.n + " | bar " + d.bar + " | at bar spot " + d.at + " | sliding " + d.trans + " | pop-up " + d.overlay;
+    if (key !== last) {
+      last = key;
+      log.unshift("+" + r(performance.now() - tNav) + "ms " + key);
+      if (log.length > 6) log.pop();
+    }
+  }
+  function draw() {
+    if (!box) return;
+    var d = read();
+    box.textContent = "ORDER BAR DIAGNOSTIC (type hgorder again to hide)\n" +
+      "page " + d.path + "   opened " + r((performance.now() - tNav) / 100) / 10 + "s ago   scroll " + d.scroll + "\n" +
+      "bar " + d.bar + "\n" +
+      "at bar spot: " + d.at + "   bars " + d.n + "   sliding " + d.trans + "   pop-up " + d.overlay + "\n" +
+      "strip " + d.strip + "\n" +
+      "html " + d.cls + "\n" +
+      "parents:\n" + d.parents.join("\n") + "\n" +
+      "--- changes, newest first ---\n" + log.join("\n");
+  }
+  function show(v) {
+    on = v;
+    if (v && !box) {
+      box = document.createElement("div");
+      box.id = "hg-diag-order";
+      box.style.cssText = "position:fixed;left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));max-height:56vh;overflow:hidden;" +
+        "z-index:2147483646;background:rgba(0,0,0,.86);color:#fff;font:9px/1.3 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:8px;" +
+        "white-space:pre-wrap;word-break:break-all;pointer-events:none;direction:ltr;text-align:left;";
+      document.documentElement.appendChild(box);
+      iv = setInterval(function () { tick(); draw(); }, 50);
+    } else if (!v && box) {
+      clearInterval(iv); box.remove(); box = null; log = []; last = "";
+    }
+  }
+  var armOn = true, armOff = false;
+  function has(v) { return typeof v === "string" && v.toLowerCase().replace(/[^a-z]/g, "").indexOf(WORD) !== -1; }
+  function typed() { var a = document.activeElement; return !!(a && has(a.value)); }
+  function elsewhere() {
+    var q = "";
+    try { q = decodeURIComponent(location.search + " " + location.hash); } catch (e) { q = location.search; }
+    if (has(q)) return true;
+    var f = document.querySelectorAll("#MultiVendorSearch input, input[type=search]");
+    for (var i = 0; i < f.length; i++) if (has(f[i].value)) return true;
+    return false;
+  }
+  function check() {
+    var t = typed(), any = t || elsewhere();
+    if (!any) armOn = true;
+    if (!t) armOff = true;
+    if (!on && any && armOn) { armOn = false; armOff = !t; put(true); show(true); }
+    else if (on && t && armOff) { armOff = false; armOn = false; put(false); show(false); }
+  }
+  document.addEventListener("input", check, true);
+  document.addEventListener("keyup", check, true);
+  setInterval(check, 500);
+  if (get()) { armOn = false; show(true); }
+})();
+/* TEMP-DIAGNOSTIC-END */
