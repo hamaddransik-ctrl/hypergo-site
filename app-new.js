@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1500 */
+/* hg-version 2026-12-06-1715 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -815,9 +815,15 @@
     const btn = document.getElementById("hg-cart-btn");
     if (!btn) return;
     const badge = btn.querySelector(".hg-cart-badge");
-    const nb = document.querySelector("#MultiVendorBottomNav .classic-nav-item[data-hg-nav='cart'] .v-badge__badge");
-    const on = !!nb && nb.style.display !== "none";
-    const txt = nb ? nb.textContent.trim() : "";
+    /* (2026-12-06, Hamad: the cart badge should match everywhere) the count comes from Hyperzod's cart store, the same count
+       as the Search page badge (global-footer-2.js); Hyperzod's own menu badge is only a dot with no number */
+    let n = 0;
+    try {
+      const a = document.querySelector("#app").__vue_app__.config.globalProperties.$store.state.Cart.cart;
+      n = (Array.isArray(a) ? a : [a]).reduce((t, k) => t + ((k && (k.total_items || k.items_count)) || 0), 0);
+    } catch (e) {}
+    const on = n > 0;
+    const txt = on ? String(n) : "";
     if (badge.textContent !== (on ? txt : "")) badge.textContent = on ? txt : "";
     badge.classList.toggle("on", on);
     badge.classList.toggle("num", on && !!txt);

@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1215 */
+/* hg-version 2026-12-06-1715 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -17,7 +17,8 @@ html body #app #MultiVendorSearch .mobile-search-input .v-field__prepend-inner{i
 html body #app #MultiVendorSearch .mobile-search-input .v-field__prepend-inner .v-icon::before{width:18px!important;height:18px!important;background:#1B2023!important;}
 #hg-search-cart{flex:0 0 40px;width:40px;height:40px;border:1px solid #E7E5EA;border-radius:50%;background:#FFFFFF;color:#1B2023;display:flex;align-items:center;justify-content:center;padding:0;position:relative;-webkit-tap-highlight-color:transparent;}
 #hg-search-cart svg{width:18px;height:18px;}
-#hg-search-cart .hg-sc-badge{display:none;position:absolute;right:-3px;top:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#FF4000;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center;}
+/* (2026-12-06, Hamad: the cart badge should match everywhere) same green pearl with a dark count as the Home cart badge (was orange #FF4000) */
+#hg-search-cart .hg-sc-badge{display:none;position:absolute;inset-inline-end:-3px;top:-3px;box-sizing:border-box;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:radial-gradient(circle at 35% 30%,#EFFFEC 0%,#ACE4AA 55%,#7CC878 100%);border:2px solid #8640FC;color:#1B2023;font-size:10px;font-weight:800;line-height:13px;text-align:center;}
 #hg-search-cart.has-items .hg-sc-badge{display:block;}
 /* (2026-10-20): declarations that the v97 !important rules below always override were removed from these base rules */
 html body #app #MultiVendorSearch .v-tabs{min-height:48px!important;height:48px!important;margin:12px 16px 0!important;width:auto!important;border-bottom:1px solid #ECE9EF!important;}
