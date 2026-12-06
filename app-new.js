@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2130 */
+/* hg-version 2026-12-06-2200 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2587,6 +2587,38 @@
     if (typeof q !== "string") q = r && r.query && r.query.q;
     return /^\/(en|ar)\/search\/?$/.test(currentPath()) && typeof q === "string" ? q.trim() : "";
   }
+  /* (2026-12-06, Hamad: Arabic search should find shops whose names are only in English) Hyperzod's search compares
+     letters, so "مشكاة" never finds "Mishkat". Both names are turned into the same sound skeleton (consonants only,
+     look-alike sounds merged: p/b, v/f, z/s, g/j, q/k, c/k or s, sh/ch) and an Arabic search also lists nearby shops
+     whose English name has that skeleton from a word start (2 sounds: a whole word; from 4 sounds: anywhere). They
+     come after Hyperzod's own name matches and before the shops found by a product. */
+  const AR_SND = { "\u0628": "b", "\u067E": "b", "\u062A": "t", "\u0637": "t", "\u062B": "t", "\u062C": "j", "\u0686": "j", "\u063A": "j",
+    "\u062E": "k", "\u0642": "k", "\u0643": "k", "\u06AF": "k", "\u062F": "d", "\u0630": "d", "\u0636": "d", "\u0638": "d",
+    "\u0631": "r", "\u0632": "s", "\u0633": "s", "\u0635": "s", "\u0634": "S", "\u0641": "f", "\u06A4": "f", "\u0644": "l",
+    "\u0645": "m", "\u0646": "n" };
+  function arSkel(w) { let o = ""; for (const ch of String(w)) o += AR_SND[ch] || ""; return o; }
+  function enSkel(w) {
+    return String(w).toLowerCase().replace(/[^a-z]/g, "").replace(/tch|sh|ch/g, "S").replace(/ph/g, "f").replace(/th/g, "t")
+      .replace(/kh|ck|qu/g, "k").replace(/gh/g, "j").replace(/x/g, "ks").replace(/c(?=[eiy])/g, "s").replace(/[cq]/g, "k")
+      .replace(/v/g, "f").replace(/p/g, "b").replace(/z/g, "s").replace(/g/g, "j").replace(/[aeiouyhw]/g, "");
+  }
+  const collapse = (s) => s.replace(/(.)\1+/g, "$1");
+  function arNameMatches(q, hd) {
+    if (!/[\u0600-\u06FF]/.test(q) || !hd) return [];
+    const qs = collapse(q.split(/\s+/).map(arSkel).join(""));
+    if (qs.length < 2) return [];
+    return nearStores(hd).filter((m) => {
+      const nm = String(m.name || "");
+      if (/[\u0600-\u06FF]/.test(nm)) return false;
+      const ws = nm.split(/[^A-Za-z0-9]+/).map(enSkel);
+      for (let i = 0; i < ws.length; i++) {
+        if (!ws[i]) continue;
+        const rest = collapse(ws.slice(i).join(""));
+        if (qs.length < 3 ? collapse(ws[i]) === qs : (rest.indexOf(qs) === 0 || (qs.length >= 4 && rest.indexOf(qs) !== -1))) return true; /* 2 sounds: a whole word only */
+      }
+      return false;
+    });
+  }
   function loadSearch(key, q, sel, L) {
     sres = { key: key, busy: true, list: null, prods: {}, failed: false };
     const base = "https://api.hyperzod.app/store/v1/search?location%5B%5D=" + sel.latitude + "&location%5B%5D=" + sel.longitude +
@@ -2602,7 +2634,7 @@
         const id = m && (m._id || m.id);
         if (id && !prods[id]) prods[id] = (m.products || []).filter((p) => prodImg(p)).slice(0, 10);
       });
-      res[1].concat(res[0]).forEach((m) => { const id = m && (m._id || m.id); if (id && !seen[id]) { seen[id] = true; out.push(m); } });
+      res[1].concat(arNameMatches(q, homeData()), res[0]).forEach((m) => { const id = m && (m._id || m.id); if (id && !seen[id]) { seen[id] = true; out.push(m); } });
       sres.list = out; sres.prods = prods;
     }, () => { if (sres.key === key) sres.failed = true; }).then(() => { if (sres.key === key) { sres.busy = false; sresSig = ""; schedule(); } });
   }
