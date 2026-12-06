@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1030 */
+/* hg-version 2026-12-06-1215 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -695,10 +695,11 @@ html body #app #MultiVendorSearch{
 
 /* v106 (removed 2026-10-20): its width / margins were all set again by the search canvas rule below, which wins. */
 
-/* Global-only Search finish: the live iOS screenshot showed two 16px route
-   insets affecting the right edge. Keep the existing -16px left correction,
-   restore 32px to the narrowed canvas, and let it render through the route
-   wrapper. The page viewport stays clipped to prevent horizontal scrolling. */
+/* Search page canvas on phones (2026-12-06, Hamad: "when you click see all, the screen is moveable in mobile"): the canvas
+   used to be one screen + 32px wide, pulled 16px past the left edge (and in Arabic past the right edge), with Hyperzod's
+   16px container padding inside. That 16px overhang made the whole page 406px wide on a 390px phone, so the page could be
+   dragged sideways. Now the canvas is exactly one screen wide (100vw: a plain 100% let the wrapper grow to its widest row)
+   with no overhang, and Hyperzod's container padding is 0, so everything sits where it did. */
 @media (max-width:959.98px){
   html:has(#MultiVendorSearch),
   html:has(#MultiVendorSearch) body{
@@ -719,13 +720,14 @@ html body #app #MultiVendorSearch{
     overflow-x:visible!important;
   }
   html body #app #MultiVendorSearch{
-    width:calc(100vw + 32px)!important;
+    width:100vw!important;
     max-width:none!important;
-    margin-left:-16px!important;
+    margin-left:0!important;
     margin-right:0!important;
     border-left:0!important;
     border-right:0!important;
   }
+  html body #app #MultiVendorSearch > .v-container{padding-left:0!important;padding-right:0!important;}
   html body #app #MultiVendorSearch .scheme-global-search-mobile-header{
     width:100%!important;
     max-width:none!important;
@@ -1413,20 +1415,6 @@ html body #app .slider-inner-container{scroll-behavior:auto!important;}
   }
 }
 
-/* v105 — SEARCH, ARABIC: the search canvas sits where it does in English.
-   The canvas is one screen + 32px wide and pulled 16px past the left edge with margin-left:-16px, so it overhangs both
-   edges by 16px (the 16px side padding inside it then lines the header up with the screen). In right-to-left pages a
-   block whose width and both margins are set ignores margin-left, so the canvas was anchored to the right edge instead:
-   16px short on the right (white strip) and 48px past the left (bag button and rows cut off). Pulling it 16px past the
-   right edge with margin-right does the same job in right-to-left, so both edges overhang by 16px again.
-   (2026-10-20) now on the website too (it was app-only, html.hg-native-app), where Arabic search had the same cut-off.
-   Tested: the app keeps exactly the same layout; a start/end-margin version was tried and moved the whole Arabic app 16px. */
-@media (max-width:959.98px){
-  html:is([dir="rtl"],[lang^="ar"]) body #app #MultiVendorSearch{
-    margin-right:-16px!important; /* !important: beats the margin-right:0!important rule of the search canvas above */
-  }
-}
-
 /* PRODUCT IMAGE CORNERS (2026-10-05) - every product card built as a "horizontal card" (Recommended Products on store
    pages, product rows, home rails and search cards, website and app). Our rules round the image box .pro-card-h-img
    (14px on store pages), but the picture inside it (.v-img, Hyperzod's "rounded-lg") keeps Vuetify's own 8px corners and
@@ -1765,6 +1753,33 @@ html body #mobileLocationSearch [class~="tw-border-[#00000014]"]{border:0!import
    colour-scheme background, now the page lavender, so the card vanished into the band) */
 html body [data-color-scheme] .product-popup #ProductPopupForm,html body [data-color-scheme] .product-popup #ProductPopupForm .scheme-product-options-surface{background:#F4F2FA!important;}
 html body .scheme-product-options-card{--scheme-background:#FFFFFF!important;background:#FFFFFF!important;border-radius:16px!important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
+
+/* SIGNED-IN TEST FLIGHT (2026-12-06, Hamad signed in for the test):
+   - Account pages: Hyperzod's profile scheme paints every white box (address cards, wallet, gift card, Refer & Earn code
+     box, FAQ panels) with 5% text mixed into the page colour, which on our lavender came out grey #E9E7EF. They are white
+     again (html body + its own selector, so it wins over its !important rule).
+   - Refer & Earn: Hyperzod's black card with a dark title (unreadable) becomes the footer stage (radial #5A29DE glow over
+     #2D156F to #1B0C43), white title, Opus text, Appetite Share button (like the stage's chosen pill).
+   - Wallet: the balance card is the same stage (white points, Appetite icon), Credit/Debit tabs are our pill tabs.
+   - Coupon tickets (checkout "Add a coupon"): white ticket with #E6E1F3 edge instead of grey, code tag and % badge
+     #5A29DE instead of Hyperzod's blue. */
+html body [data-color-scheme] .scheme-profile-page #profile :is([class*="tw-bg-white"],[class*="tw-bg-[#fff]"],.membership-card,.v-expansion-panel){background-color:#FFFFFF!important;}
+html body #profile .tw-rounded-2xl.tw-bg-black{background:radial-gradient(120% 90% at 85% 0%,rgba(90,41,222,.85) 0%,rgba(90,41,222,0) 60%),linear-gradient(160deg,#2D156F 0%,#1B0C43 100%)!important;color:#CCCBE3!important;border-radius:24px;}
+html body #profile .tw-rounded-2xl.tw-bg-black :is(h1,h2,h3){color:#FFFFFF!important;font-family:"Plus Jakarta Sans",var(--hg-font,inherit);font-weight:800;}
+html[lang^="ar"] body #profile .tw-rounded-2xl.tw-bg-black :is(h1,h2,h3){font-family:inherit;}
+html body #profile .tw-rounded-2xl.tw-bg-black p{color:#CCCBE3!important;}
+html body [data-color-scheme] .scheme-profile-page #profile .tw-rounded-2xl.tw-bg-black [class*="tw-bg-white"]:not(button){background-color:#FFFFFF!important;color:#1B2023!important;border-radius:16px!important;}
+html body [data-color-scheme] .scheme-profile-page #profile .tw-rounded-2xl.tw-bg-black button[class*="tw-bg-white"]{background-color:#ACE4AA!important;color:#1B2023!important;border-radius:21px!important;font-weight:800;}
+html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-balance svg :is(path,rect){fill:#ACE4AA!important;}
+html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-balance .tw-text-3xl{color:#FFFFFF!important;font-family:"Plus Jakarta Sans",var(--hg-font,inherit);font-weight:800;}
+html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-balance .scheme-wallet-balance__caption{color:#CCCBE3!important;}
+html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-tabs{background-color:#FFFFFF!important;box-shadow:inset 0 0 0 1px #E6E1F3;border-radius:21px!important;padding:3px;}
+html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-tabs .scheme-wallet-tab{height:36px;border-radius:18px!important;background-color:transparent!important;box-shadow:none!important;color:#1B2023!important;font-weight:600;}
+html body [data-color-scheme] .scheme-profile-page #profile .scheme-wallet-tabs .scheme-wallet-tab[class*="tw-bg-white"]{background-color:#5A29DE!important;color:#FFFFFF!important;}
+html body .scheme-coupon-ticket{--coupon-ticket-fill:#FFFFFF;--coupon-ticket-stroke:#E6E1F3;}
+html body .scheme-coupon-ticket .coupon-ticket__panel{background-color:#FFFFFF!important;}
+html body .scheme-coupon-ticket .tw-border-blue-400{border-color:#5A29DE!important;color:#5A29DE!important;}
+html body .scheme-coupon-ticket .coupon-ticket__top > div:first-child > svg path:first-child{fill:#5A29DE;}
 
 /* LOGIN SHEET (2026-12-06, Hamad: "look like a pro team"): Hyperzod's log in / sign up sheet (#continueBtn) in our look:
    white sheet, title Plus Jakarta Sans 800 #1B2023, second line #6E6880, field ring #E6E1F3 r13 (#5A29DE when typing),
