@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0800 */
+/* hg-version 2026-12-06-0815 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -901,7 +901,7 @@ window.__hgImg = {
       /* v75: plain CSS status-bar colour (the old JS status-bar code was removed) */
       "html.hg-acct-page .native-status-bar-bg:not(.native-status-bar-scrim):not(.native-status-bar-scrim-hold){background-color:#2D156F !important;}" +
       /* page + header */
-      "#app .scheme-profile-page.scheme-profile-page{padding-top:calc(60px + var(--native-status-bar-height,0px)) !important;background:#F4F2FA;}" +
+      "#app .scheme-profile-page.scheme-profile-page{padding-top:calc(60px + var(--native-status-bar-height,0px)) !important;background:#F4F2FA !important;}" + /* (2026-12-06) !important: Hyperzod's colour-scheme rule (var(--scheme-background) !important) kept sub-pages off-white */
       "#app .scheme-profile-page.hg-acct-root{background:#F4F2FA !important;}" + /* !important: beats Hyperzod's colour-scheme rule (background:var(--scheme-background) !important) */
       "#app .scheme-profile-page.hg-acct-root .hpz-page-surface{background:transparent !important;}" +
       "#app .scheme-profile-page .scheme-mobile-page-header{background:#2D156F !important;box-shadow:none !important;}" +
