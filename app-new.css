@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0845 */
+/* hg-version 2026-12-06-0900 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -843,9 +843,6 @@ html.hg-new-app #hgn-sland > .hgn-sl-sec:first-child{margin-top:24px;}
 html.hg-new-app #hgn-sland .hgn-sl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 var(--hg-title-to-media);}
 html.hg-new-app #hgn-sland .hgn-sl-h{margin:0 0 var(--hg-title-to-chips);font-size:var(--hg-title-size);line-height:var(--hg-title-lh);font-weight:700;letter-spacing:var(--hg-title-ls);color:var(--hg-ink);}
 html.hg-new-app #hgn-sland .hgn-sl-head .hgn-sl-h{margin:0;}
-html.hg-new-app #hgn-sland .hgn-sl-all{margin:0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5A29DE;cursor:pointer;}
-html.hg-new-app #hgn-sland .hgn-sl-all::after{content:"\00a0\203A";}
-html.hg-new-app #hgn-sland[dir="rtl"] .hgn-sl-all::after{content:"\00a0\2039";}
 /* recent and popular searches: outlined chips (Talabat: 34 tall, 12pt icon, 7 to the text, 8 apart, 14 between rows) */
 html.hg-new-app #hgn-sland .hgn-sl-chips{display:flex;flex-wrap:wrap;gap:var(--hg-chip-row-gap) var(--hg-chip-gap);}
 html.hg-new-app #hgn-sland .hgn-sl-chip{display:inline-flex;align-items:center;gap:4.5px;max-width:100%;height:var(--hg-chip-h);margin:0;padding-block:1.2px 0;padding-inline:13px 11.3px;border:1px solid var(--hg-line);border-radius:calc(var(--hg-chip-h) / 2);background:var(--hg-bg);font:inherit;font-size:var(--hg-chip-size);line-height:18px;letter-spacing:var(--hg-chip-ls);font-weight:500;color:var(--hg-ink);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -888,6 +885,8 @@ html.hg-new-app #hgn-sres .hgn-filters{box-shadow:none;background:none;}
 /* Search: lavender page, the purple stage behind the top bar, the title and the category tabs. (2026-12-06, later) also on
    computers, which have no phone header (no .hgn-shead-on): there the stage shows while the title is on screen. */
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle){position:relative;background:#F4F2FA!important;}
+/* the page behind Search (2026-12-06): global-footer.css paints body and .v-application #FFFCF9, which showed under a short Search page on computers */
+html.hg-new-app body:has(#MultiVendorSearch),html.hg-new-app body:has(#MultiVendorSearch) .v-application{background-color:#F4F2FA!important;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch > *,html.hg-new-app body #app #MultiVendorSearch:has(#hgn-stitle) > *{position:relative;}
 html.hg-new-app.hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
 html.hg-new-app:is([lang^="ar"],[dir="rtl"]).hgn-shead-on body #app #MultiVendorSearch .scheme-global-search-mobile-header{background:radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%)!important;background-size:100% var(--hgn-stage-h,100%)!important;background-repeat:no-repeat!important;}
