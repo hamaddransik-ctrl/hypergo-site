@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0945 */
+/* hg-version 2026-12-06-1010 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -1725,7 +1725,7 @@ html[lang^='ar'] .tw-sr-only{margin:0 !important;}
 html body .scheme-cart-panel .scheme-cart-checkout-action{--scheme-button-label:#FFFFFF!important;}
 .scheme-side-panel__surface #continueBtn{--scheme-button-label:#FFFFFF!important;}
 .scheme-side-panel__surface #continueBtn.v-btn--disabled{--scheme-button-label:#676171!important;}
-html body #closeBtn:is(.back-btn,.v-btn--icon){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:20px!important;background:#FFFFFF!important;box-shadow:inset 0 0 0 1px #E6E1F3!important;color:#1B2023!important;}
+html body [data-color-scheme] #closeBtn:is(.back-btn,.v-btn--icon),html body #closeBtn:is(.back-btn,.v-btn--icon){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:20px!important;background:#FFFFFF!important;box-shadow:inset 0 0 0 1px #E6E1F3!important;color:#1B2023!important;}
 html body :is(#closeBtn:is(.back-btn,.v-btn--icon),.scheme-cart-close)>:is(.v-btn__overlay,.v-btn__underlay){display:none!important;}
 html body .scheme-cart-panel #cartItems2>.v-card-text>div:last-child>.cart-item:not(:has(~ .cart-item)){border-bottom:0!important;}
 html body .scheme-cart-panel .product-price [class~="tw-text-[#0671e3]"]{color:#5A29DE!important;font-weight:600!important;}
