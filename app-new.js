@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1400 */
+/* hg-version 2026-12-06-1430 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2196,7 +2196,8 @@
     const wait = prods === undefined && !cached;
     return '<div class="hgn-sb">' +
       '<a class="hgn-sb-head" href="' + esc(href) + '" data-href="' + esc(href) + '">' +
-      '<span class="hgn-sb-logo">' + (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">' : "") +
+      /* (2026-12-06 test flight) a store without a logo showed an empty box: its initials instead, as in the category directory */
+      '<span class="hgn-sb-logo' + (logo ? "" : " is-ini") + '">' + (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">' : esc(initials(String(nameOf(m) || m.name || "").replace(/[^\p{L}\p{N}\s]/gu, "")))) +
       '<button type="button" class="hgn-sb-fav' + (on ? " is-on" : "") + '" data-act="fav" data-id="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? t.unfav : t.fav) + '">' + LICON.heart + "</button></span>" +
       '<span class="hgn-sb-info"><span class="hgn-sb-name">' + esc(nameOf(m) || m.name) + "</span>" +
       (meta.length ? '<span class="hgn-sb-meta">' + meta.join('<i aria-hidden="true">•</i>') + "</span>" : "") + "</span></a>" +
