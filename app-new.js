@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2030 */
+/* hg-version 2026-12-06-2045 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2384,7 +2384,8 @@
     const v = parseFloat(t);
     if (!isNaN(v) && v > 0 && v < 100) return v.toFixed(v < 10 ? 2 : 1).replace(/\.?0+$/, "") + (lang() === "ar" ? " كم" : " km");
     const mt = storeDist(m);
-    return mt > 0 && mt < 1e8 ? (mt / 1000).toFixed(1) + (lang() === "ar" ? " كم" : " km") : "";
+    /* (2026-12-06, test flight 3) up to 100 km, as above: a store whose map pin is missing comes back 6143 km away (Daniello) */
+    return mt > 0 && mt < 1e5 ? (mt / 1000).toFixed(1) + (lang() === "ar" ? " كم" : " km") : "";
   }
   function catCard(m, L, catMap) {
     const id = m._id || m.id;
