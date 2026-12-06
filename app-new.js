@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2045 */
+/* hg-version 2026-12-06-2100 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -2666,6 +2666,14 @@
     const p = currentPath();
     return /^\/(en|ar)\/profile\/?$/.test(p) || (WIDE.matches && /^\/(en|ar)\/profile\//.test(p));
   }
+  /* a copied row must never look like the open page: on computers the row it is copied from is often the selected one
+     (Change language on /profile/language), and the copies showed as selected too (2026-12-06, test flight 3) */
+  function plainAcctRow(row) {
+    ["v-list-item--active", "bg-skin_secondary", "active-nav", "router-link-active", "router-link-exact-active"].forEach((c) => {
+      if (row.classList.contains(c)) row.classList.remove(c);
+    });
+    if (row.hasAttribute("aria-current")) row.removeAttribute("aria-current");
+  }
   function renderAccountFav() {
     if (!acctListPage()) return;
     const list = document.querySelector("#ProfileSideBar .navigation-list");
@@ -2686,6 +2694,7 @@
     if (row.getAttribute("href") !== href) row.setAttribute("href", href);
     const ttl = row.querySelector(".nav-text");
     if (ttl && ttl.textContent !== t.favRow) ttl.textContent = t.favRow;
+    plainAcctRow(row);
     if (row.previousElementSibling !== orders) orders.insertAdjacentElement("afterend", row);
   }
 
@@ -2723,6 +2732,7 @@
         if (d.ext) { row.setAttribute("target", "_blank"); row.setAttribute("rel", "noopener"); }
         list.appendChild(row);
       }
+      plainAcctRow(row);
       const href = d.href(L);
       if (row.getAttribute("href") !== href) row.setAttribute("href", href);
       const ttl = row.querySelector(".nav-text");
