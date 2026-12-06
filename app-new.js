@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1030 */
+/* hg-version 2026-12-06-1100 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -933,6 +933,11 @@
     { en: "Little ones", ar: "للصغار", cat: "6a9bf205dda6795f8c065937", img: "occ-toys" },
     { en: "Date night", ar: "ليلة مميزة", cat: "6a9bf0ae288fb9d9e903a7e8", img: "occ-perfume" }
   ];
+  /* CATEGORY DIRECTORY words (2026-12-06) */
+  const DIR_TXT = {
+    en: { shops: (n) => n + (n === 1 ? " shop" : " shops"), soon: "Coming soon", all: (n) => "See all " + n },
+    ar: { shops: (n) => (n === 1 ? "متجر واحد" : n === 2 ? "متجران" : n + (n <= 10 ? " متاجر" : " متجر")), soon: "قريبًا", all: (n) => "عرض الكل " + n }
+  };
   function catPhoto(c) {
     const slug = CAT_PHOTOS[c && (c.id || c._id)];
     return slug ? HG_IMG("cat-icons/" + slug + ".webp") : "";
@@ -2817,7 +2822,7 @@
     /* a chosen tab: that category's stores near the customer (the shared store list), instead of the searches */
     const catList = slandCat ? nearStores(hd).filter((m) => (m.merchant_category_ids || []).some((x) => String(x) === slandCat)) : null;
     const sig = [L, WIDE.matches, recent.join("|"), popular.join("|"), cats.map((c) => c.id || c._id).join(","),
-      slandCat, catList ? catList.map((m) => m._id || m.id).join(",") : ""].join("#");
+      slandCat, (catList || nearStores(hd)).map((m) => m._id || m.id).join(",")].join("#");
     if (sig === slandSig) return;
     slandSig = sig;
     box.setAttribute("dir", ar ? "rtl" : "ltr");
@@ -2836,14 +2841,30 @@
     if (recent.length) html += '<section class="hgn-sl-sec"><h2 class="hgn-sl-h">' + esc(s2.recent) + "</h2>" + chips(recent, SL_ICON.history, "is-recent") + "</section>";
     if (popular.length) html += '<section class="hgn-sl-sec"><h2 class="hgn-sl-h">' + esc(s2.popular) + "</h2>" + chips(popular, SL_ICON.trend, "is-popular") + "</section>";
     if (cats.length) {
-      /* all of them in a grid: 4 per row on phones (2026-12-06, was one sideways row), wider on computers (2026-12-06,
-         Home's "See all" opens this page, so it must show every category, not 8 + another See all) */
+      /* CATEGORY DIRECTORY (2026-12-06, Hamad: "shops under these categories"): Home's "See all" opens this page.
+         Every category is a card with its shops near the customer (logo + name, up to 8, then "See all N"). Categories
+         with shops come first; the ones with none yet follow as a short card that says shops are coming soon.
+         Phones: one card per row; computers: 2 per row (app-new.css CATEGORY DIRECTORY). */
+      const all = nearStores(hd);
       html += '<section class="hgn-sl-sec"><div class="hgn-sl-head"><h2 class="hgn-sl-h">' + esc(t.cats) + "</h2></div>" +
-        '<div class="hgn-cat-grid">' + cats.map((c) => {
+        '<div class="hgn-dir">' + cats.map((c) => {
+          const id = String(c.id || c._id);
+          return { c, shops: all.filter((m) => (m.merchant_category_ids || []).some((x) => String(x) === id)) };
+        }).sort((x, y) => (y.shops.length ? 1 : 0) - (x.shops.length ? 1 : 0)).map(({ c, shops }) => {
           const href = catHref(c, L), photo = catPhoto(c), img = photo || c.image;
-          return '<a class="hgn-cat' + (photo ? " hgn-cat-photo" : "") + '" href="' + esc(href) + '" data-href="' + esc(href) + '">' +
-            '<span class="hgn-cat-ring">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : "") + "</span>" +
-            '<span class="hgn-cat-name">' + esc(catLabel(c)) + "</span></a>";
+          return '<div class="hgn-dir-card' + (shops.length ? "" : " is-soon") + '">' +
+            '<a class="hgn-dir-head" href="' + esc(href) + '" data-href="' + esc(href) + '">' +
+            '<span class="hgn-dir-ic">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : "") + "</span>" +
+            '<span class="hgn-dir-tx"><span class="hgn-dir-n">' + esc(catLabel(c)) + '</span><span class="hgn-dir-c">' +
+            esc(shops.length ? DIR_TXT[L].shops(shops.length) : DIR_TXT[L].soon) + "</span></span>" +
+            '<span class="hgn-dir-go">' + MIB_CHEV + "</span></a>" +
+            (shops.length ? '<div class="hgn-dir-shops">' + shops.slice(0, 8).map((m) => {
+              const sh = storeHref(m, L), lg = storeImg(m, "logo"), nm = nameOf(m);
+              return '<a class="hgn-dir-shop" href="' + esc(sh) + '" data-href="' + esc(sh) + '"><span class="hgn-dir-logo">' +
+                (lg ? '<img src="' + esc(lg) + '" alt="" loading="lazy" decoding="async">' : esc(initials(nm.replace(/[^\p{L}\p{N}\s]/gu, "")))) + '</span><span class="hgn-dir-sn">' + esc(nm) + "</span></a>";
+            }).join("") + "</div>" : "") +
+            (shops.length > 8 ? '<a class="hgn-dir-all" href="' + esc(href) + '" data-href="' + esc(href) + '">' + esc(DIR_TXT[L].all(shops.length)) + MIB_CHEV + "</a>" : "") +
+            "</div>";
         }).join("") + "</div></section>";
     }
     box.innerHTML = html;
