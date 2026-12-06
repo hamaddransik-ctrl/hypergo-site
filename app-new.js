@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1100 */
+/* hg-version 2026-12-06-1130 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -4053,10 +4053,25 @@
     }, true);
   }
 
+  /* WELCOME POP-UP (2026-12-06): the FREEDEL pop-up is a HyperZod HTML pop-up (Promotions > Popups); HyperZod runs no
+     script inside it and a link in it would reload the page and show it again. Its "Start shopping" button (.hgw-go)
+     closes it with HyperZod's own close button (so "once" is remembered) and opens the Search page (every category). */
+  function welcomePopupGo() {
+    document.addEventListener("click", (ev) => {
+      const b = ev.target && ev.target.closest && ev.target.closest(".hgw-go");
+      if (!b) return;
+      const box = b.closest(".v-overlay__content, .v-overlay");
+      const x = box && box.querySelector("button.close-touch, .close-btn");
+      if (x) x.click();
+      go("/" + lang() + "/search");
+    });
+  }
+
   let syncFrame = false;
   function start() {
     tick();
     keyboardHandoff();
+    welcomePopupGo();
     csBindLeave();
     new MutationObserver((recs) => {
       if (!relevant(recs)) return;
