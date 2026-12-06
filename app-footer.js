@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0700 */
+/* hg-version 2026-12-06-0830 */
 /* NATIVE APP FLAG: app-only rules in the Global files are scoped to html.hg-native-app (this file loads only in the app). */
 (function () {
   try { document.documentElement.classList.add("hg-native-app"); } catch (e) {}
@@ -226,7 +226,7 @@
 
 })();
 
-/* STATUS BAR STRIP: deep purple (#2D156F) at the top of Home, fades to white as the header scrolls away.
+/* STATUS BAR STRIP: soft lavender (#F1ECFF, the light top of Home) at the top of Home, fades to the page lavender as the header scrolls away.
    While the header is still passing underneath, the strip is see-through (so the header shows through as it turns white);
    the moment the header has scrolled past, it snaps to solid white so the clock stays readable over the page content.
    Reuses the app's own strip element (.native-status-bar-bg) - only its background colour is driven here. */
@@ -234,7 +234,7 @@
   /* run-once guard (2026-10-20) */
   if (window.__hgAFStrip) return;
   window.__hgAFStrip = 1;
-  const PURPLE = [45, 21, 111];    /* #2D156F, the flat top of Home's purple stage (2026-12-06; was #8640FC, the old header) */
+  const PURPLE = [241, 236, 255];  /* #F1ECFF, the top of Home's light top (2026-12-06 option A; was #2D156F, the purple stage, and #8640FC before) */
   const WHITE = [244, 242, 250];   /* the lavender page #F4F2FA (2026-12-06; was white), so the strip blends into the page */
   const FADE = 56;                 /* px of scrolling over which the colour fades (starts on the first pixel, Talabat-style) */
   const A_HEADER = 0.55;           /* strip opacity (white) while the header is still underneath */

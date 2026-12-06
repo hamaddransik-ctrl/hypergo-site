@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0745 */
+/* hg-version 2026-12-06-0830 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -147,31 +147,28 @@ html.hg-new-app .hgn-cat-photo .hgn-cat-ring{width:72px;height:72px;padding:0;bo
 html.hg-new-app .hgn-cat-photo .hgn-cat-ring img{width:100%;height:100%;margin:0;padding:0;border-radius:0;object-fit:cover;background:none;}
 html.hg-new-app .hgn-cat-all .hgn-cat-ring{background:#5A29DE;color:#FFFFFF;padding:0;box-shadow:none;border-radius:20px;}
 
-/* HOME PURPLE STAGE (2026-12-06, chosen by Hamad: "a whole theme lift", on brand): the top of Home is the website footer's
-   deep purple (design-system 10c: #5A29DE glow over #2D156F -> #1B0C43), bottom corners 32, the flag's serrated edge in Opus
-   at 12%. On it: the headline (Plus Jakarta Sans 800 Opus + Instrument Serif italic Appetite; Arabic: phone font 800, no
-   italics), a line in #A3A2B6, the 3D pictures with the footer's drop shadow, Appetite and Ultimate Orange pearls, and the
-   category tiles with white names and an Appetite "See all" tile.
-   Phones: the stage runs up behind the header (app-new.js makes the header see-through and gives #hgn-home the header's
-   height in --hgn-hdr-h); its top 90px fade from flat #2D156F, the app's status bar strip colour (app-footer.js). */
-html.hg-new-app .hgn-stage{position:relative;overflow:hidden;isolation:isolate;border-radius:0 0 32px 32px;color:#CCCBE3;
+/* HOME TOP, LIGHT (2026-12-06, Hamad picked option A "Light & clean": the purple top looked like the footer). The top of
+   Home is soft lavender (#F1ECFF -> the page #F4F2FA, a faint #5A29DE glow at the top end), bottom corners 32. On it: the
+   headline (Plus Jakarta Sans 800 #1B2023 + Instrument Serif italic #5A29DE; Arabic: phone font 800, no italics), a line
+   in #6E6880, the 3D pictures with a soft purple shadow, Appetite and Ultimate Orange pearls, and white category tiles
+   (card shadow) with #1B2023 names and the #5A29DE "See all" tile. The footer stays the only deep purple block.
+   Phones: the top runs up behind the header (app-new.js makes the header see-through with dark text and gives #hgn-home
+   the header's height in --hgn-hdr-h); the app's status bar strip is #F1ECFF there (app-footer.js). */
+html.hg-new-app .hgn-stage{position:relative;overflow:hidden;isolation:isolate;border-radius:0 0 32px 32px;color:#1B2023;
   margin-top:calc(-1 * var(--hgn-hdr-h,0px));padding-top:var(--hgn-hdr-h,0px);
-  background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 100% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 0% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(165deg,#2D156F 0%,#1B0C43 100%);}
+  background:radial-gradient(80% 60% at 100% 0%,rgba(90,41,222,.18) 0%,rgba(90,41,222,0) 60%),linear-gradient(180deg,#F1ECFF 0%,#F4F2FA 100%);}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-stage{
-  background:linear-gradient(180deg,#2D156F 0,rgba(45,21,111,0) 90px),radial-gradient(90% 70% at 0% 0%,#5A29DE 0%,rgba(90,41,222,0) 60%),radial-gradient(60% 60% at 100% 100%,rgba(90,41,222,.35) 0%,rgba(90,41,222,0) 70%),linear-gradient(195deg,#2D156F 0%,#1B0C43 100%);}
-html.hg-new-app .hgn-stage-serr{position:absolute;z-index:-1;top:0;bottom:0;inset-inline-end:0;width:64px;opacity:.12;color:#CCCBE3;pointer-events:none;}
-html.hg-new-app .hgn-stage-serr svg{display:block;width:100%;height:100%;}
-html.hg-new-app #hgn-home[dir="rtl"] .hgn-stage-serr svg{transform:scaleX(-1);}
+  background:radial-gradient(80% 60% at 0% 0%,rgba(90,41,222,.18) 0%,rgba(90,41,222,0) 60%),linear-gradient(180deg,#F1ECFF 0%,#F4F2FA 100%);}
 html.hg-new-app .hgn-hero{position:relative;min-height:150px;padding:14px 20px 6px;}
-html.hg-new-app .hgn-hero-h{position:relative;z-index:1;margin:0;max-width:62%;color:#CCCBE3;}
-html.hg-new-app .hgn-hero-h .hgn-jak{display:block;font-size:30px;line-height:32px;color:#CCCBE3;}
-html.hg-new-app .hgn-hero-h .hgn-serif{display:block;margin-top:2px;font-size:40px;line-height:40px;color:#ACE4AA;white-space:nowrap;}
+html.hg-new-app .hgn-hero-h{position:relative;z-index:1;margin:0;max-width:62%;color:#1B2023;}
+html.hg-new-app .hgn-hero-h .hgn-jak{display:block;font-size:30px;line-height:32px;color:#1B2023;}
+html.hg-new-app .hgn-hero-h .hgn-serif{display:block;margin-top:2px;font-size:40px;line-height:40px;color:#5A29DE;white-space:nowrap;}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-h .hgn-jak{font-size:28px;line-height:35px;}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-h .hgn-serif{font-size:32px;line-height:38px;}
-html.hg-new-app .hgn-hero-p{position:relative;z-index:1;margin:10px 0 0;max-width:56%;font-family:"Plus Jakarta Sans",var(--hg-font);font-size:13px;line-height:18px;font-weight:500;color:#A3A2B6;}
+html.hg-new-app .hgn-hero-p{position:relative;z-index:1;margin:10px 0 0;max-width:56%;font-family:"Plus Jakarta Sans",var(--hg-font);font-size:13px;line-height:18px;font-weight:500;color:#6E6880;}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-p{max-width:50%;font-family:var(--hg-font);}
 html.hg-new-app .hgn-hero-art{position:absolute;inset:0;pointer-events:none;}
-html.hg-new-app .hgn-hero-img{position:absolute;height:auto;filter:drop-shadow(0 24px 30px rgba(27,12,67,.6));user-select:none;}
+html.hg-new-app .hgn-hero-img{position:absolute;height:auto;filter:drop-shadow(0 18px 24px rgba(90,41,222,.28));user-select:none;}
 html.hg-new-app .hgn-hero-img.h1{width:132px;inset-inline-end:6px;top:-6px;transform:rotate(8deg);}
 html.hg-new-app .hgn-hero-img.h2{width:96px;inset-inline-end:104px;top:74px;transform:rotate(-10deg);}
 html.hg-new-app #hgn-home[dir="rtl"] .hgn-hero-img.h2{width:88px;inset-inline-end:96px;top:96px;}
@@ -181,8 +178,8 @@ html.hg-new-app .hgn-pearl.g1{width:16px;height:16px;inset-inline-end:28px;top:1
 html.hg-new-app .hgn-pearl.o1{width:11px;height:11px;inset-inline-end:150px;top:16px;background:radial-gradient(circle at 35% 30%,#FFD9CC 0%,#FF8C66 45%,#E63A00 100%);}
 html.hg-new-app .hgn-pearl.g2{display:none;}
 html.hg-new-app .hgn-stage .hgn-cats{padding-bottom:26px;}
-html.hg-new-app .hgn-stage .hgn-cat-name{color:#FFFFFF;font-weight:600;}
-html.hg-new-app .hgn-stage .hgn-cat-all .hgn-cat-ring{background:#ACE4AA;color:#1B2023;}
+html.hg-new-app .hgn-stage .hgn-cat-name{color:#1B2023;font-weight:600;}
+html.hg-new-app .hgn-stage .hgn-cat-photo .hgn-cat-ring{background:#FFFFFF;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);}
 
 /* (2026-10-20) banner, dots, section head and pill values merged into their first rules above */
 /* Stores near you */
@@ -946,7 +943,6 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
      #hgn-home clips the overshoot), a bigger headline with three 3D pictures */
   html.hg-new-app #hgn-home{overflow-x:clip;}
   html.hg-new-app #hgn-home .hgn-stage{margin:-28px calc(-1 * max(var(--hg-gut),calc((100vw - var(--hg-page)) / 2))) 0;padding:0 max(var(--hg-gut),calc((100vw - var(--hg-page)) / 2)) 30px;border-radius:0 0 40px 40px;}
-  html.hg-new-app #hgn-home .hgn-stage-serr{width:110px;}
   html.hg-new-app #hgn-home .hgn-hero{min-height:300px;padding:54px 0 18px;}
   html.hg-new-app #hgn-home .hgn-hero-h{max-width:560px;}
   html.hg-new-app #hgn-home .hgn-hero-h .hgn-jak{font-size:56px;line-height:58px;letter-spacing:-.03em;}

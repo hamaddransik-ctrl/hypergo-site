@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0730 */
+/* hg-version 2026-12-06-0830 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -153,7 +153,7 @@
     }
 
 
-    /* LOCATION TEXT WHITE */
+    /* LOCATION TEXT DARK (2026-12-06, light Home top: #1B2023 text, #5A29DE pin; was white on the purple stage) */
 
     if (location) {
 
@@ -161,7 +161,7 @@
 
       location.style.setProperty(
         "color",
-        "#FFFFFF",
+        "#1B2023",
         "important"
       );
 
@@ -184,7 +184,7 @@
 
           el.style.setProperty(
             "color",
-            "#FFFFFF",
+            "#1B2023",
             "important"
           );
 
@@ -214,8 +214,8 @@
       const nameEl = locRow ? locRow.querySelector("span.text") : null;
       const subEl = location.children[1];
 
-      sp(pin && pin.querySelector("path"), "fill", "#FFFFFF");
-      sp(chevron && chevron.querySelector("path"), "stroke", "#FFFFFF");
+      sp(pin && pin.querySelector("path"), "fill", "#5A29DE");
+      sp(chevron && chevron.querySelector("path"), "stroke", "#1B2023");
       sp(chevron && chevron.querySelector("path"), "fill", "none");
 
       if (locRow && nameEl && subEl) {
@@ -229,24 +229,24 @@
           locRow.insertBefore(label, nameEl);
         }
 
-        sp(pin && pin.querySelector("path"), "fill", "#FFFFFF");
+        sp(pin && pin.querySelector("path"), "fill", "#5A29DE");
         sp(locRow, "max-width", "none");
 
-        sp(label, "color", "#FFFFFF");
+        sp(label, "color", "#1B2023");
         sp(label, "font-size", "calc(var(--hg-fs, 1px) * 14)"); /* (2026-10-22) Deliver to 14, place 14 semibold, address 12 (were 16 / 16 / 13) */
         sp(label, "font-weight", "400");
         sp(label, "white-space", "nowrap");
         sp(label, "margin-inline-start", "4px");
 
-        sp(nameEl, "color", "#FFFFFF");
+        sp(nameEl, "color", "#1B2023");
         sp(nameEl, "font-size", "calc(var(--hg-fs, 1px) * 14)");
         sp(nameEl, "font-weight", "600");
 
         const chevPath = chevron && chevron.querySelector("path");
-        sp(chevPath, "stroke", "#FFFFFF");
+        sp(chevPath, "stroke", "#1B2023");
         sp(chevPath, "fill", "none");
 
-        sp(subEl, "color", "#FFFFFF");
+        sp(subEl, "color", "#6E6880");
         sp(subEl, "font-size", "calc(var(--hg-fs, 1px) * 12)");
 
       }
@@ -1535,10 +1535,10 @@
 
     let html = "";
 
-    /* (2026-12-06, purple look chosen by Hamad) the top of Home is a deep purple stage like the website footer: the flag's
-       serrated edge, the headline in Plus Jakarta Sans (Opus) with an Instrument Serif word (Appetite), our 3D pictures,
-       and the category tiles on it. On phones it runs up behind the header (app-new.css .hgn-stage). */
-    html += '<div class="hgn-stage"><span class="hgn-stage-serr" aria-hidden="true">' + SERR_SVG + "</span>" +
+    /* (2026-12-06, light top, option A chosen by Hamad) the top of Home is soft lavender: the headline in Plus Jakarta Sans
+       (#1B2023) with an Instrument Serif word (#5A29DE), our 3D pictures, and white category tiles. On phones it runs up
+       behind the (see-through, dark text) header (app-new.css .hgn-stage). */
+    html += '<div class="hgn-stage">' +
       '<section class="hgn-hero"><h1 class="hgn-hero-h"><span class="hgn-jak">' + esc(t.heroA) + '</span> <span class="hgn-serif">' + esc(t.heroB) + "</span></h1>" +
       '<p class="hgn-hero-p">' + esc(t.heroP) + "</p>" +
       '<span class="hgn-hero-art" aria-hidden="true">' +
