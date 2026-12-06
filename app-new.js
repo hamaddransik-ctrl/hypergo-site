@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1130 */
+/* hg-version 2026-12-06-1315 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -899,9 +899,9 @@
   }
 
   const TXT = {
-    en: { nearA: "Stores", nearB: "near you", favsA: "Your", favsB: "favourites", heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
+    en: { nearA: "Stores", nearB: "near you", favsA: "Your", favsB: "favourites", sign: "Made in Bahrain", heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
     },
-    ar: { nearA: "متاجر", nearB: "قريبة منك", favsA: "", favsB: "مفضلتك", heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
+    ar: { nearA: "متاجر", nearB: "قريبة منك", favsA: "", favsB: "مفضلتك", sign: "صُنع في البحرين", heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
     }
   };
 
@@ -1607,6 +1607,12 @@
     /* Free delivery: stores whose delivery fee is 0 (Hyperzod's own delivery data) */
     const free = all.filter((m) => storeFee(m) === 0).sort((a, b) => storeDist(a) - storeDist(b)).slice(0, 10);
     html += storeRow(t.free, free, L, catMap, t, favIds);
+
+    /* (2026-12-06, wordmark option C chosen by Hamad) sign-off at the very end of Home on phones: "Made in Bahrain" over the
+       full-colour HyperGo wordmark, large, fading downwards as it tucks under the floating menu. Hidden on computers
+       (the website footer signs off there). The wordmark comes from global-footer-1.js (window.__hgWordmark). */
+    if (window.__hgWordmark) html += '<section class="hgn-sign" aria-hidden="true"><p class="hgn-sign-t">' + esc(t.sign) + "</p>" +
+      '<img class="hgn-sign-wm" src="' + window.__hgWordmark + '" alt="" draggable="false" decoding="async"></section>';
 
     box.setAttribute("dir", ar ? "rtl" : "ltr");
     box.innerHTML = html;
