@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1715 */
+/* hg-version 2026-12-06-1945 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -713,8 +713,11 @@ html body #app #MultiVendorSearch{
     overflow-x:hidden!important;
     overflow-x:clip!important;
   }
+  /* (2026-12-06, Hamad's video: glitch when going back from Search) .v-application__wrap is no longer in this list.
+     Search now opens as a sheet over Home, so Home stays in the same wrapper; with max-width:none the wrapper grew to
+     Home's widest sideways row (2620px on a 390px phone) while Search was open, and Home showed stretched (one-line
+     title, no categories, a huge purple banner) as Search slid away. The wrapper keeps Hyperzod's own max-width. */
   html body #app:has(#MultiVendorSearch),
-  html body #app:has(#MultiVendorSearch) .v-application__wrap,
   html body #app .v-main:has(#MultiVendorSearch),
   html body #app .v-main:has(#MultiVendorSearch) .v-main__wrap{
     max-width:none!important;
