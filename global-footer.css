@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1200 */
+/* hg-version 2026-12-06-1215 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -695,10 +695,11 @@ html body #app #MultiVendorSearch{
 
 /* v106 (removed 2026-10-20): its width / margins were all set again by the search canvas rule below, which wins. */
 
-/* Global-only Search finish: the live iOS screenshot showed two 16px route
-   insets affecting the right edge. Keep the existing -16px left correction,
-   restore 32px to the narrowed canvas, and let it render through the route
-   wrapper. The page viewport stays clipped to prevent horizontal scrolling. */
+/* Search page canvas on phones (2026-12-06, Hamad: "when you click see all, the screen is moveable in mobile"): the canvas
+   used to be one screen + 32px wide, pulled 16px past the left edge (and in Arabic past the right edge), with Hyperzod's
+   16px container padding inside. That 16px overhang made the whole page 406px wide on a 390px phone, so the page could be
+   dragged sideways. Now the canvas is exactly one screen wide (100vw: a plain 100% let the wrapper grow to its widest row)
+   with no overhang, and Hyperzod's container padding is 0, so everything sits where it did. */
 @media (max-width:959.98px){
   html:has(#MultiVendorSearch),
   html:has(#MultiVendorSearch) body{
@@ -719,13 +720,14 @@ html body #app #MultiVendorSearch{
     overflow-x:visible!important;
   }
   html body #app #MultiVendorSearch{
-    width:calc(100vw + 32px)!important;
+    width:100vw!important;
     max-width:none!important;
-    margin-left:-16px!important;
+    margin-left:0!important;
     margin-right:0!important;
     border-left:0!important;
     border-right:0!important;
   }
+  html body #app #MultiVendorSearch > .v-container{padding-left:0!important;padding-right:0!important;}
   html body #app #MultiVendorSearch .scheme-global-search-mobile-header{
     width:100%!important;
     max-width:none!important;
@@ -1410,20 +1412,6 @@ html body #app .slider-inner-container{scroll-behavior:auto!important;}
   html.hg-native-app body #app #MultiVendorSearch :has(> .scheme-global-search-mobile-header){
     min-height:100vh;
     box-sizing:border-box;
-  }
-}
-
-/* v105 — SEARCH, ARABIC: the search canvas sits where it does in English.
-   The canvas is one screen + 32px wide and pulled 16px past the left edge with margin-left:-16px, so it overhangs both
-   edges by 16px (the 16px side padding inside it then lines the header up with the screen). In right-to-left pages a
-   block whose width and both margins are set ignores margin-left, so the canvas was anchored to the right edge instead:
-   16px short on the right (white strip) and 48px past the left (bag button and rows cut off). Pulling it 16px past the
-   right edge with margin-right does the same job in right-to-left, so both edges overhang by 16px again.
-   (2026-10-20) now on the website too (it was app-only, html.hg-native-app), where Arabic search had the same cut-off.
-   Tested: the app keeps exactly the same layout; a start/end-margin version was tried and moved the whole Arabic app 16px. */
-@media (max-width:959.98px){
-  html:is([dir="rtl"],[lang^="ar"]) body #app #MultiVendorSearch{
-    margin-right:-16px!important; /* !important: beats the margin-right:0!important rule of the search canvas above */
   }
 }
 
