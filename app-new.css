@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1515 */
+/* hg-version 2026-12-06-1645 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1980,3 +1980,13 @@ html body .scheme-checkout-instruction.scheme-checkout-instruction--selected::af
   html.hgn-page-open #MultiVendorBottomNav#MultiVendorBottomNav{z-index:10060!important;} /* !important: beats the menu's own z-index */
   html.hgn-page-open #hgn-page{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));}
 }
+/* (2026-12-06, Hamad: chosen options were hard to tell apart) ADDRESS PICKER SHEET: Hyperzod makes its cards see-through on the
+   lavender sheet; they are white cards now, and the chosen address (Hyperzod marks it only with a small green "Active" tag)
+   gets a 2px #5A29DE ring on #F8F5FF (same as the chosen language card), a purple tick and a purple tag. [data-color-scheme]
+   and !important are needed to beat Hyperzod's colour-scheme rule that clears these backgrounds. */
+html body [data-color-scheme] #SelectAddress.scheme-address-select-panel :is([data-test-id^="test-id-"].tw-cursor-pointer,.add-address-btn){background:#FFFFFF!important;border:1px solid #E6E1F3!important;border-radius:14px!important;}
+html body [data-color-scheme] #SelectAddress.scheme-address-select-panel [data-test-id^="test-id-"].tw-cursor-pointer{box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
+html body [data-color-scheme] #SelectAddress.scheme-address-select-panel [data-test-id^="test-id-"].tw-cursor-pointer:has(.scheme-status-badge--success){border:2px solid #5A29DE!important;background:#F8F5FF!important;padding-inline-end:40px!important;}
+html body [data-color-scheme] #SelectAddress.scheme-address-select-panel [data-test-id^="test-id-"].tw-cursor-pointer:has(.scheme-status-badge--success)::after{content:"";position:absolute;top:12px;inset-inline-end:12px;width:20px;height:20px;border-radius:50%;background:#5A29DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px 12px no-repeat;}
+html body [data-color-scheme] #SelectAddress.scheme-address-select-panel .scheme-status-badge.scheme-status-badge--success{background:#5A29DE!important;color:#FFFFFF!important;}
+
