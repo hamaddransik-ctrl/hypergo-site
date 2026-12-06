@@ -935,8 +935,8 @@
   ];
   /* CATEGORY DIRECTORY words (2026-12-06) */
   const DIR_TXT = {
-    en: { shops: (n) => n + (n === 1 ? " shop" : " shops"), soon: "Shops coming soon", all: (n) => "See all " + n },
-    ar: { shops: (n) => (n === 1 ? "متجر واحد" : n === 2 ? "متجران" : n + (n <= 10 ? " متاجر" : " متجر")), soon: "المتاجر قريبًا", all: (n) => "عرض الكل " + n }
+    en: { shops: (n) => n + (n === 1 ? " shop" : " shops"), soon: "Coming soon", all: (n) => "See all " + n },
+    ar: { shops: (n) => (n === 1 ? "متجر واحد" : n === 2 ? "متجران" : n + (n <= 10 ? " متاجر" : " متجر")), soon: "قريبًا", all: (n) => "عرض الكل " + n }
   };
   function catPhoto(c) {
     const slug = CAT_PHOTOS[c && (c.id || c._id)];
