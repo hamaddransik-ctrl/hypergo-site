@@ -1733,6 +1733,10 @@ html body #checkout div:has(> div > div > #LoginButton){border:0!important;backg
 html body #app #checkout #LoginButton{height:54px!important;min-height:54px!important;border-radius:27px!important;background:#5A29DE!important;box-shadow:none!important;--scheme-button-label:#FFFFFF!important;}
 html body #app #checkout #LoginButton .v-btn__content{color:#FFFFFF!important;font-size:16px!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;}
 html body #checkout div:has(> .tw-flex-col > form#payment-opt:empty):not(:has(#payment-card,#hgn-co-addr)){display:none!important;} /* guests: an empty payment column left a gap between the cards */
+/* Hyperzod's rounded outlined boxes on checkout (Order Rewards, wallet; logged-in customers): our white cards, no outline */
+html body #checkout [class~="tw-border-[#e6e6e6]"][class~="tw-rounded-[14px]"]:not(:has(#LoginButton)){border:0!important;border-radius:20px!important;background:#FFFFFF!important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;padding:6px 4px 4px!important;}
+html body #checkout [class~="tw-border-[#e6e6e6]"][class~="tw-rounded-[14px]"]>h2.tw-uppercase{margin:10px 16px 12px!important;font-size:15px!important;line-height:20px!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;color:#1B2023!important;}
+html body #checkout [class~="tw-border-[#e6e6e6]"][class~="tw-rounded-[14px]"] [class~="tw-text-[#767C8F]"]{color:#6E6880!important;}
 html body .checkout-footer[data-color-scheme]{--scheme-background:#FFFFFF!important;}
 html body .checkout-footer,html body .checkout-footer .place-order{background:#FFFFFF!important;}
 html body .checkout-footer .place-order>.tw-px-3>h2{font-size:15px!important;line-height:20px!important;font-weight:800!important;color:#1B2023!important;}
@@ -1754,6 +1758,11 @@ html[lang^='ar'] body #mobileLocationSearch .scheme-location-search__header>span
 html body #mobileLocationSearch .location-search-input .v-field{background:#FFFFFF!important;border:0!important;border-radius:13px!important;box-shadow:inset 0 0 0 1px #E6E1F3!important;}
 html body #mobileLocationSearch .location-search-input .v-field--focused{box-shadow:inset 0 0 0 1px #5A29DE,0 0 0 4px rgba(90,41,222,.12)!important;}
 html body #mobileLocationSearch [class~="tw-border-[#00000014]"]{border:0!important;border-radius:20px!important;background:#FFFFFF!important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
+
+/* PRODUCT SHEET choices (test flight 2026-12-06): the choices sit on lavender in white cards (Hyperzod paints both with the
+   colour-scheme background, now the page lavender, so the card vanished into the band) */
+html body [data-color-scheme] .product-popup #ProductPopupForm,html body [data-color-scheme] .product-popup #ProductPopupForm .scheme-product-options-surface{background:#F4F2FA!important;}
+html body .scheme-product-options-card{--scheme-background:#FFFFFF!important;background:#FFFFFF!important;border-radius:16px!important;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
 
 /* LOGIN SHEET (2026-12-06, Hamad: "look like a pro team"): Hyperzod's log in / sign up sheet (#continueBtn) in our look:
    white sheet, title Plus Jakarta Sans 800 #1B2023, second line #6E6880, field ring #E6E1F3 r13 (#5A29DE when typing),
