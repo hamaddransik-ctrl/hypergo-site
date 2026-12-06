@@ -1882,3 +1882,6 @@ html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-p
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) #merchant-header-v2 .v-card-text>div>div>div:last-child span span{background:none!important;box-shadow:none!important;}
 html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page:not(.merchant-mobile-view) #merchant-header-v2 #hgn-sinfo{box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35)!important;}
 
+/* "Customize" tag on products (Hyperzod's .product-customizable-tag, was grey 4px corners): the soft purple pill of our
+   secondary buttons (#F1ECFF / #5A29DE), decided in the lavender refresh (2026-12-05) */
+html.hg-new-app body :is(#app,.v-overlay-container) .scheme-merchant-page .product-customizable-tag{background:#F1ECFF!important;color:#5A29DE!important;border-radius:8px!important;font-weight:600!important;}
