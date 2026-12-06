@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-0615 */
+/* hg-version 2026-12-06-0630 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1884,4 +1884,5 @@ html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-p
 
 /* "Customize" tag on products (Hyperzod's .product-customizable-tag, was grey 4px corners): the soft purple pill of our
    secondary buttons (#F1ECFF / #5A29DE), decided in the lavender refresh (2026-12-05) */
-html.hg-new-app body :is(#app,.v-overlay-container) .scheme-merchant-page .product-customizable-tag{background:#F1ECFF!important;color:#5A29DE!important;border-radius:8px!important;font-weight:600!important;}
+html.hg-new-app body :is(#app,.v-overlay-container) .scheme-merchant-page .product-customizable-tag,
+html.hg-new-app.hgn-store body :is(#app,.v-overlay-container) .scheme-merchant-page.merchant-page .scheme-product-recommendation-section .rec-item-title .product-customizable-tag{background:#F1ECFF!important;color:#5A29DE!important;border-radius:8px!important;font-weight:600!important;}
