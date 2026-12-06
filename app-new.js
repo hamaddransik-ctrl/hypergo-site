@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1830 */
+/* hg-version 2026-12-06-2000 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -905,9 +905,9 @@
   }
 
   const TXT = {
-    en: { nearA: "Stores", nearB: "near you", favsA: "Your", favsB: "favourites", sign: "Made in Bahrain", heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
+    en: { nearA: "Stores", nearB: "near you", favsA: "Your", favsB: "favourites", sign: "Made in Bahrain", heroA: "Bahrain's shops,", heroB: "at your door.", heroP: "Food, gifts, flowers and more from shops near you.", back: "Back", near: "Stores near you", nofavs: "No favourites yet. Tap the heart on a store to save it here.", favRow: "Favourites", helpRow: "Help & support", vendorRow: "Join as a vendor", top: "Top rated", free: "Free delivery", favs: "Your favourites", fav: "Save to favourites", unfav: "Remove from favourites", cats: "Categories", seeAll: "See all", less: "Show less", shop: "Shop now", featured: "Featured stores", occ: "Shop by occasion", all: "All"
     },
-    ar: { nearA: "متاجر", nearB: "قريبة منك", favsA: "", favsB: "مفضلتك", sign: "صُنع في البحرين", heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
+    ar: { nearA: "متاجر", nearB: "قريبة منك", favsA: "", favsB: "مفضلتك", sign: "صُنع في البحرين", heroA: "متاجر البحرين،", heroB: "إلى بابك.", heroP: "أكل، هدايا، ورود وأكثر من متاجر قريبة منك.", back: "رجوع", near: "متاجر قريبة منك", nofavs: "لا توجد مفضلة بعد. اضغط على القلب في أي متجر لحفظه هنا.", favRow: "المفضلة", helpRow: "المساعدة والدعم", vendorRow: "انضم كبائع", top: "الأعلى تقييمًا", free: "توصيل مجاني", favs: "مفضلتك", fav: "أضف إلى المفضلة", unfav: "إزالة من المفضلة", cats: "الفئات", seeAll: "عرض الكل", less: "عرض أقل", shop: "تسوق الآن", featured: "متاجر مميزة", occ: "تسوّق حسب المناسبة", all: "الكل"
     }
   };
 
@@ -2676,6 +2676,47 @@
     if (row.previousElementSibling !== orders) orders.insertAdjacentElement("afterend", row);
   }
 
+  /* Help & support and Join as a vendor rows in Account (2026-12-06, Hamad: "in accounts we should have join as vendor and
+     help and support"; HyperZod has neither in the customer account menu). They sit in their own Support group above
+     Log out (global-footer-1.js groups rows with .hgn-acct-help). Help opens our Contact us page (WhatsApp + email);
+     Join as a vendor opens the vendor sign-up form the website footer already links to (Tally). */
+  const VENDOR_FORM = "https://tally.so/r/0Q0pz9";
+  const ACCT_HELP = [
+    { cls: "hgn-acct-sup", key: "helpRow", href: (L) => "/" + L + "/page/contact-us",
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.6h.01"/></svg>' },
+    { cls: "hgn-acct-ven", key: "vendorRow", href: () => VENDOR_FORM, ext: true,
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v7h13v-7"/><path d="M10 19v-4h4v4"/></svg>' }
+  ];
+  function renderAccountHelp() {
+    if (!/^\/(en|ar)\/profile\/?$/.test(currentPath())) return;
+    const list = document.querySelector("#ProfileSideBar .navigation-list");
+    const tpl = list && list.querySelector('a.scheme-profile-nav-item[href$="/profile/language"]');
+    if (!tpl) return;
+    const L = lang(), t = TXT[L];
+    ACCT_HELP.forEach((d) => {
+      let row = list.querySelector("." + d.cls);
+      if (!row) {
+        row = tpl.cloneNode(true);
+        row.classList.add("hgn-acct-help", d.cls);
+        row.classList.remove("hg-g-pref", "hg-last");
+        row.removeAttribute("data-test-id");
+        row.querySelectorAll(".hg-acct-val").forEach((n) => n.remove());
+        row.addEventListener("click", (e) => {
+          if (d.ext) return; /* the vendor form opens in a new tab / the phone's browser */
+          e.preventDefault(); e.stopPropagation(); go(d.href(lang()));
+        });
+        const ic = row.querySelector(".scheme-profile-icon");
+        if (ic) ic.innerHTML = d.icon;
+        if (d.ext) { row.setAttribute("target", "_blank"); row.setAttribute("rel", "noopener"); }
+        list.appendChild(row);
+      }
+      const href = d.href(L);
+      if (row.getAttribute("href") !== href) row.setAttribute("href", href);
+      const ttl = row.querySelector(".nav-text");
+      if (ttl && ttl.textContent !== t[d.key]) ttl.textContent = t[d.key];
+    });
+  }
+
   /* Favourites row at the top of the Search page (only while the start screen shows, not with search results)
      (2026-10-20): it sits right above our start screen (#hgn-sland) and runs after it. Both used to claim the spot above
      Hyperzod's start screen, so they swapped places on every run, which re-ran everything about 25 times a second; it also
@@ -3997,7 +4038,7 @@
      doesn't expect) silently stopped every part after it, so Home or the store design could fail to draw */
   const PARTS = [
     /* renderSearchFav after renderSearchLanding (2026-10-20): it sits above the start screen it draws */
-    hookRouter, hookMedia, unparkMedia, ensureAccentFonts, renderPage, renderAccountFav, renderSearchResults, renderSearchLanding, renderSearchFav, renderCategoryPage,
+    hookRouter, hookMedia, unparkMedia, ensureAccentFonts, renderPage, renderAccountFav, renderAccountHelp, renderSearchResults, renderSearchLanding, renderSearchFav, renderCategoryPage,
     applyHyperGoHeader, applyLocLang, bottomNav,
     () => { if (isHomePath(currentPath())) renderHome(); else if (document.documentElement.classList.contains("hgn-order-on")) document.documentElement.classList.remove("hgn-order-on"); },
     renderStore, renderStoreTags, renderStoreFilter, () => sqApply(false), renderViewCart, renderCartSheet, renderMultiCart, renderEmptyStates, renderCheckoutTop, renderCheckoutCards, renderOrderPlaced, fixArabicWords, sharpenPhotos, warmStores

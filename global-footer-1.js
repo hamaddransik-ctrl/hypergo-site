@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1400 */
+/* hg-version 2026-12-06-2000 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -877,6 +877,7 @@ window.__hgImg = {
       welcome: "Welcome back",
       act: "Activity",
       pref: "Preferences",
+      help: "Support",
       hello: "Welcome to HyperGo",
       sub: "Log in to track your orders and save your addresses",
       cta: "Log in or sign up",
@@ -886,6 +887,7 @@ window.__hgImg = {
       welcome: "أهلاً بعودتك",
       act: "نشاطي",
       pref: "التفضيلات",
+      help: "الدعم",
       hello: "أهلاً بك في HyperGo",
       sub: "سجّل الدخول لتتبّع طلباتك وحفظ عناوينك",
       cta: "تسجيل الدخول / إنشاء حساب",
@@ -941,7 +943,7 @@ window.__hgImg = {
       "#app .hg-acct-root #profile{margin-top:0 !important;}" +
       "#app .hg-acct-root #ProfileSideBar .navigation-list{background:transparent !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin-top:4px !important;overflow:visible !important;}" +
       "#app .hg-acct-root #ProfileSideBar .navigation-list{display:flex !important;flex-direction:column;}" +
-      "#app .hg-acct-root .hg-l-act{order:9;}#app .hg-acct-root .hg-g-act{order:10;}#app .hg-acct-root .hg-l-pref{order:19;}#app .hg-acct-root .hg-g-pref{order:20;}#app .hg-acct-root .hg-l-out{order:29;}#app .hg-acct-root .hg-g-out{order:30;}" +
+      "#app .hg-acct-root .hg-l-act{order:9;}#app .hg-acct-root .hg-g-act{order:10;}#app .hg-acct-root .hg-l-pref{order:19;}#app .hg-acct-root .hg-g-pref{order:20;}#app .hg-acct-root .hg-l-help{order:24;}#app .hg-acct-root .hg-g-help{order:25;}#app .hg-acct-root .hg-l-out{order:29;}#app .hg-acct-root .hg-g-out{order:30;}" +
       "#app .hg-acct-root .hg-acct-label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8A849C;font-weight:600;line-height:1.2;margin:18px 0 2px;}" +
       "#app .hg-acct-root .hg-acct-sep{height:14px;}" +
       "#app .hg-acct-root .scheme-profile-nav-item{background:transparent !important;border:0 !important;border-bottom:1px solid #F0EBFA !important;border-radius:0 !important;margin:0 !important;padding:0 !important;min-height:52px;box-shadow:none !important;overflow:visible;}" +
@@ -1093,7 +1095,7 @@ window.__hgImg = {
     const wmEl = hero.querySelector(".hg-wm");
     if (wmEl && !wmEl.style.backgroundImage) wmEl.style.backgroundImage = 'url("' + LOGO_OUTLINE + '")';
 
-    /* group the rows: Activity / Preferences, Log out on its own */
+    /* group the rows: Activity / Preferences / Support (2026-12-06), Log out on its own */
     const navList = page.querySelector(".navigation-list");
     if (navList) {
       const navRows = Array.prototype.filter.call(navList.children, (c) => c.classList && c.classList.contains("scheme-profile-nav-item"));
@@ -1104,6 +1106,7 @@ window.__hgImg = {
         const groupOf = (r) => {
           const t = ((r.getAttribute("href") || "") + " " + (r.textContent || "")).toLowerCase();
           if (/log\s?out|sign\s?out|\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062E\u0631\u0648\u062C/.test(t)) return "out";
+          if (r.classList.contains("hgn-acct-help")) return "help"; /* (2026-12-06) Help & support / Join as a vendor, app-new.js */
           if (/\/profile\/(orders|address|addresses|wallet|favou?rites?)|my orders|address|wallet|\u0637\u0644\u0628|\u0639\u0646\u0627\u0648\u064A\u0646|\u0645\u062D\u0641\u0638/.test(t)) return "act";
           return "pref";
         };
@@ -1111,12 +1114,12 @@ window.__hgImg = {
         navRows.forEach((r, i) => {
           const g = groupOf(r);
           const cls = "hg-g-" + g;
-          if (!r.classList.contains(cls)) { r.classList.remove("hg-g-act", "hg-g-pref", "hg-g-out"); r.classList.add(cls); }
+          if (!r.classList.contains(cls)) { r.classList.remove("hg-g-act", "hg-g-pref", "hg-g-help", "hg-g-out"); r.classList.add(cls); }
           if (!seen[g]) {
             seen[g] = true;
             const el = document.createElement("div");
             if (g === "out") el.className = "hg-acct-sep hg-l-out";
-            else { el.className = "hg-acct-label hg-l-" + g; el.textContent = g === "act" ? T.act : T.pref; }
+            else { el.className = "hg-acct-label hg-l-" + g; el.textContent = g === "act" ? T.act : g === "help" ? T.help : T.pref; }
             navList.insertBefore(el, r);
           }
           let last = true;
