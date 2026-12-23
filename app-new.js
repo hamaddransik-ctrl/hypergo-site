@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2200 */
+/* hg-version 2026-12-23-1748 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -942,7 +942,7 @@
   /* CATEGORY DIRECTORY words (2026-12-06) */
   const DIR_TXT = {
     en: { shops: (n) => n + (n === 1 ? " shop" : " shops"), soon: "Coming soon", all: (n) => "See all " + n },
-    ar: { shops: (n) => (n === 1 ? "متجر واحد" : n === 2 ? "متجران" : n + (n <= 10 ? " متاجر" : " متجر")), soon: "قريبًا", all: (n) => "عرض الكل " + n }
+    ar: { shops: (n) => (n === 1 ? "متجر واحد" : n === 2 ? "متجران" : n + (n <= 10 ? " متاجر" : " متجرًا")), soon: "قريبًا", all: (n) => "عرض الكل " + n }
   };
   function catPhoto(c) {
     const slug = CAT_PHOTOS[c && (c.id || c._id)];
@@ -1463,7 +1463,7 @@
   }
   function favStoresOf(hd) {
     const byId = {};
-    homeStores(hd).forEach((m) => { byId[m._id || m.id] = m; });
+    nearStores(hd).forEach((m) => { byId[m._id || m.id] = m; }); /* (2026-12-23) every nearby store, not only Home's: a favourite further away showed without its delivery time and fee */
     return favList().map((f) => byId[f.id] || { _id: f.id, name: f.name, slug: f.slug,
       images: { cover: f.cover ? { image_url: f.cover } : null, logo: f.logo ? { image_url: f.logo } : null } });
   }
@@ -1668,6 +1668,7 @@
     }
     const a = e.target.closest("[data-href]");
     if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; /* (2026-12-23) computers: Ctrl / Cmd + click opens the store in a new tab, like any link */
     e.preventDefault();
     go(a.getAttribute("data-href"));
   }
@@ -2237,6 +2238,11 @@
     }
     rows.forEach((r) => prodObs.observe(r));
   }
+  /* (2026-12-23) closed = outside its hours or not taking orders. One test for the "Closed" tag and every "Open now" filter:
+     the filter on Stores near you and Search only looked at the hours, so it kept stores the category page marks Closed */
+  function isShut(m) { return m.is_open === false || m.is_accepting_orders === false; }
+  /* (2026-12-23) what a store's card shows that can change while the app stays open; part of the lists' signatures */
+  function storeSig(m) { const d = m.delivery_data || {}; return [m._id || m.id, isShut(m) ? 0 : 1, d.fee, d.time].join(":"); }
   /* tabs + filter buttons + the list, for one view (its own state object) */
   function newListState() { return { cat: "", sort: "nearest", free: false, open: false, top: false, menu: false }; }
   /* sort + sort menu shared by the lists and the category page (2026-10-20, each was written out twice) */
@@ -2267,7 +2273,7 @@
     let shown = list.slice();
     if (st.cat) shown = shown.filter((m) => (m.merchant_category_ids || []).some((x) => String(x) === st.cat));
     if (st.free) shown = shown.filter((m) => storeFee(m) === 0);
-    if (st.open) shown = shown.filter((m) => m.is_open !== false);
+    if (st.open) shown = shown.filter((m) => !isShut(m));
     if (st.top) shown = shown.filter((m) => storeRating(m) > 0);
     if (st.top) shown.sort((a, b) => storeRating(b) - storeRating(a));
     else if (st.sort !== "nearest" || !prodsOf) sortStores(shown, st.sort, L); /* search results keep their order on "Nearest" */
@@ -2284,7 +2290,7 @@
       if (st.menu) html += sortMenuHtml(st, T);
     }
     html += shown.length ? '<div class="hgn-sblist">' + shown.map((m) => storeBlock(m, L, t, favIds, prodsOf ? prodsOf(m) : undefined)).join("") + "</div>"
-      : '<p class="hgn-page-empty">' + esc(st.top ? T.norated : (list.length ? T.none : T.nores)) + "</p>";
+      : '<p class="hgn-page-empty">' + esc(!list.length ? T.nores : st.top && !list.some((m) => storeRating(m) > 0) ? T.norated : T.none) + "</p>";
     return html;
   }
   /* tab / filter / sort taps; returns true when the tap was one of these */
@@ -2298,7 +2304,8 @@
   }
   /* every store near the customer: Hyperzod's nearby list for the chosen address (the same call Hyperzod's category
      pages use, 20 per page), plus the Home stores. Loaded once per address and language. */
-  const nearAll = { key: "", list: [], busy: false, failKey: "", failAt: 0, fails: 0 };
+  const NEAR_FRESH = 10 * 60000; /* (2026-12-23) the list is asked for again after 10 minutes: it was kept until the app was closed, so an app left open kept showing shops as open or closed from hours ago */
+  const nearAll = { key: "", at: 0, list: [], busy: false, failKey: "", failAt: 0, fails: 0 };
   /* (2026-10-22) gave up on this address: 3 loads in a row failed (then waits 30s before trying again) */
   function nearGaveUp(key) { return nearAll.failKey === key && nearAll.fails >= 3 && Date.now() - nearAll.failAt < 30000; }
   function loadNearAll() {
@@ -2306,7 +2313,7 @@
     const sel = S && S.Utils && S.Utils.selectedLocation && S.Utils.selectedLocation.location;
     if (!sel || typeof sel.latitude !== "number" || typeof sel.longitude !== "number") return;
     const L = lang(), key = sel.latitude.toFixed(5) + "," + sel.longitude.toFixed(5) + "|" + L;
-    if (nearAll.key === key || nearAll.busy) return;
+    if ((nearAll.key === key && Date.now() - nearAll.at < NEAR_FRESH) || nearAll.busy) return;
     /* failed: try again after 2s, up to 3 times, then after 30s (2026-10-22; was always 30s, and Hyperzod's old category
        list showed for those 30s) */
     if (nearAll.failKey === key && Date.now() - nearAll.failAt < (nearAll.fails >= 3 ? 30000 : 2000)) return;
@@ -2323,9 +2330,10 @@
       if (list.length && p < 15) return page(p + 1);
     }).catch((e) => { if (p === 1) throw e; }); /* (2026-10-22) a later page failing keeps the stores already loaded */
     /* (2026-10-20): the key is only stored on success, so a failed load is retried and Hyperzod's own category list stays meanwhile */
-    page(1).then(() => { nearAll.list = all; nearAll.key = key; nearAll.fails = 0; nearAll.failKey = ""; },
+    const again = nearAll.key === key; /* a refresh: the open lists are only redrawn when a store changed (storeSig) */
+    page(1).then(() => { nearAll.list = all; nearAll.key = key; nearAll.at = Date.now(); nearAll.fails = 0; nearAll.failKey = ""; },
       () => { nearAll.fails = nearAll.failKey === key ? nearAll.fails + 1 : 1; nearAll.failKey = key; nearAll.failAt = Date.now(); })
-      .then(() => { nearAll.busy = false; pageSig = ""; catSig = ""; schedule(); });
+      .then(() => { nearAll.busy = false; if (!again) { pageSig = ""; catSig = ""; } schedule(); });
   }
   /* (2026-10-25) true once the nearby stores for this address are in (or can't load, or there is no address yet) */
   let homeWaitAt = 0;
@@ -2363,8 +2371,8 @@
      A store opens as its own page. Grey loading rows show while the nearby stores load (2026-10-22); Hyperzod's own list
      shows only when they can't load (no address, or the load failed). */
   const CTXT = {
-    en: { n1: " store near you", n: " stores near you", sort: "Sort: ", closed: "Closed" },
-    ar: { n1: " متجر قريب منك", n: " متاجر قريبة منك", sort: "ترتيب: ", closed: "مغلق" }
+    en: { n: (n) => n + (n === 1 ? " store near you" : " stores near you"), sort: "Sort: ", closed: "Closed" },
+    ar: { n: (n) => n === 1 ? "متجر واحد قريب منك" : n === 2 ? "متجران قريبان منك" : n > 10 ? n + " متجرًا قريبًا منك" : n + " متاجر قريبة منك", sort: "ترتيب: ", closed: "مغلق" }
   };
   const CICON = {
     sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'
@@ -2402,7 +2410,7 @@
     if (tm) meta.push('<span class="hgn-cc-mi">' + sIcon("clock") + "<bdi>" + esc(tm) + "</bdi></span>");
     if (fl) meta.push('<span class="hgn-cc-mi hgn-cc-fee' + (fee === 0 ? " is-free" : "") + '">' + sIcon("bike") + "<bdi>" + esc(fl) + "</bdi></span>");
     if (cat) meta.push('<span class="hgn-cc-mi">' + esc(catLabel(cat)) + "</span>");
-    const closed = m.is_open === false || m.is_accepting_orders === false;
+    const closed = isShut(m);
     return '<a class="hgn-cc' + (closed ? " is-closed" : "") + '" href="' + esc(href) + '" data-href="' + esc(href) + '">' +
       '<span class="hgn-cc-img' + (cover ? "" : " is-logo") + '">' + ((cover || logo) ? '<img src="' + esc(cover || logo) + '" alt="" loading="lazy" decoding="async">' : '<span class="hgn-cc-ini">' + esc(initials(nameOf(m) || m.name)) + "</span>") + /* (2026-12-06) no cover and no logo: the store's initials on the purple stage, not an empty box */
       (closed ? '<span class="hgn-cc-closed">' + esc(C.closed) + "</span>" : "") + "</span>" +
@@ -2461,18 +2469,18 @@
     const list = all.filter((m) => (m.merchant_category_ids || []).some((x) => String(x) === cid));
     place();
     de.classList.toggle("hgn-cat-native", false);
-    const sig = [cid, L, JSON.stringify(catSt), list.map((m) => m._id || m.id).join(",")].join("|");
+    const sig = [cid, L, JSON.stringify(catSt), list.map(storeSig).join(",")].join("|");
     if (sig === catSig) return;
     catSig = sig;
     let shown = list.slice();
     if (catSt.free) shown = shown.filter((m) => storeFee(m) === 0);
-    if (catSt.open) shown = shown.filter((m) => m.is_open !== false && m.is_accepting_orders !== false);
+    if (catSt.open) shown = shown.filter((m) => !isShut(m));
     sortStores(shown, catSt.sort, L);
     const sortLbl = catSt.sort === "fastest" ? T.fastest : catSt.sort === "az" ? T.az : T.nearest;
     box.setAttribute("dir", ar ? "rtl" : "ltr");
     box.innerHTML =
       '<div class="hgn-cp-top"><button type="button" class="hgn-cp-btn" data-act="back" aria-label="' + esc(t.back) + '">' + BACK_CHEV + "</button>" +
-      '<div class="hgn-cp-title"><h1>' + esc(cat ? catLabel(cat) : "") + "</h1><p>" + list.length + esc(list.length === 1 ? C.n1 : C.n) + "</p></div>" +
+      '<div class="hgn-cp-title"><h1>' + esc(cat ? catLabel(cat) : "") + "</h1><p>" + esc(C.n(list.length)) + "</p></div>" +
       '<button type="button" class="hgn-cp-btn" data-act="csearch" aria-label="' + esc(L === "ar" ? "بحث" : "Search") + '">' + SEARCH_IC + "</button></div>" +
       '<div class="hgn-cp-pills">' +
       '<button type="button" class="hgn-cp-pill is-dark" data-act="lsort" aria-expanded="' + catSt.menu + '">' + CICON.sliders + "<span>" + esc(C.sort + sortLbl) + "</span></button>" +
@@ -2499,6 +2507,12 @@
      Hyperzod has no page for these, so they open on top of Home: /home?hgn=stores, /home?hgn=favs and /home?hgn=new.
      Back goes to where the customer came from. */
   let pageSig = "", pageWas = "", pageSt = newListState();
+  /* (2026-12-23) Back from a store to one of these pages: the page was rebuilt from nothing, at its top and with the chosen
+     category, filters and sort gone. They are kept when the page is left and put back when it is reached with Back (a tap
+     after that Back means a new visit, which starts fresh). */
+  let pageKeep = null, pageTop = 0, popAt = 0;
+  window.addEventListener("popstate", () => { popAt = Date.now(); });
+  document.addEventListener("click", () => { popAt = 0; }, true);
   function pageQuery() {
     const r = curRoute();
     const q = r && r.query && r.query.hgn;
@@ -2525,7 +2539,13 @@
   function renderPage() {
     const q = pageQuery();
     let pg = document.getElementById("hgn-page");
-    if (q !== pageWas) { pageWas = q; pageSt = newListState(); }
+    if (q !== pageWas) {
+      if (pageWas && pg) pageKeep = { q: pageWas, st: pageSt, top: pg.scrollTop };
+      const back = !!q && !!pageKeep && pageKeep.q === q && Date.now() - popAt < 5000;
+      pageSt = back ? pageKeep.st : newListState();
+      pageTop = back ? pageKeep.top : 0;
+      pageWas = q;
+    }
     const hd = q ? homeData() : null;
     /* scroll lock only once the page can be drawn (2026-10-20): it was set before the Home data check, freezing the screen with no page */
     document.documentElement.classList.toggle("hgn-page-open", !!(q && hd));
@@ -2535,7 +2555,7 @@
     const list = q === "favs" ? favStoresOf(hd) : q === "new" ? mibStores(hd) : nearStores(hd);
     const favIds = {};
     favList().forEach((f) => { favIds[f.id] = true; });
-    const sig = [q, L, JSON.stringify(pageSt), list.map((m) => m._id || m.id).join(",")].join("|"); /* no favourites (2026-10-20): hearts flip in place */
+    const sig = [q, L, JSON.stringify(pageSt), list.map(storeSig).join(",")].join("|"); /* no favourites (2026-10-20): hearts flip in place */
     if (!pg) {
       pg = document.createElement("div");
       pg.id = "hgn-page";
@@ -2552,6 +2572,7 @@
       '<h1 class="hgn-page-title">' + stageTitle(q === "favs" ? t.favsA : q === "new" ? ATXT[L].mibA : t.nearA, q === "favs" ? t.favsB : q === "new" ? ATXT[L].mibB : t.nearB) + "</h1></div></div>" + body;
     watchProdRows(pg);
     stageFit(pg, pg, ".hgn-sblist,.hgn-page-empty");
+    if (pageTop) { pg.scrollTop = pageTop; pageTop = 0; }
   }
   function onPageClick(e) {
     const act = e.target.closest("[data-act]");
@@ -3746,9 +3767,9 @@
      - the bill as plain rows (Items, delivery fee when there is one, tax, tip, coupon discount, Total) from Hyperzod's
        own cart numbers, instead of one "Grand Total" line that had to be tapped open. Total is Hyperzod's total. */
   const CC_TXT = {
-    en: { order: "Your order", edit: "Edit", item: "item", items: "items", tip: "Tip your rider", opt: "(optional)", sub: "Items",
+    en: { order: "Your order", edit: "Edit", tip: "Tip your rider", opt: "(optional)", sub: "Items",
       fee: "Delivery fee", free: "Free", tax: "Tax", dtax: "Delivery tax", tipr: "Tip", disc: "Coupon discount", total: "Total" },
-    ar: { order: "طلبك", edit: "تعديل", item: "منتج", items: "منتجات", tip: "إكرامية للسائق", opt: "(اختياري)", sub: "المنتجات",
+    ar: { order: "طلبك", edit: "تعديل", tip: "إكرامية للسائق", opt: "(اختياري)", sub: "المنتجات",
       fee: "رسوم التوصيل", free: "مجاني", tax: "الضريبة", dtax: "ضريبة التوصيل", tipr: "الإكرامية", disc: "خصم القسيمة", total: "المجموع" }
   };
   function ccPut(host, cls, html, first) {
@@ -3771,7 +3792,7 @@
     if (items) {
       const list = (c.cart_items || []).filter((x) => x && x.product_name);
       const n = c.total_items || list.reduce((s, x) => s + (x.quantity || 0), 0);
-      const h = '<div class="hgn-co-oh"><span class="hgn-co-oh-t">' + esc(T.order) + '</span><span class="hgn-co-oh-n">· ' + n + " " + esc(n === 1 ? T.item : T.items) +
+      const h = '<div class="hgn-co-oh"><span class="hgn-co-oh-t">' + esc(T.order) + '</span><span class="hgn-co-oh-n">· ' + esc(CS_TXT[lang()].items(n)) +
         '</span><button type="button" class="hgn-co-edit">' + esc(T.edit) + "</button></div>" +
         list.map((x) => '<div class="hgn-co-it"><span class="hgn-co-it-q">' + (x.quantity || 1) + '×</span><span class="hgn-co-it-n">' + esc(x.product_name) +
           '</span><span class="hgn-co-it-p">' + moneyHtml(num(x.sub_total_amount != null ? x.sub_total_amount : x.total_amount)) + "</span></div>").join("");

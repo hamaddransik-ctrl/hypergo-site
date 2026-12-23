@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2130 */
+/* hg-version 2026-12-23-1748 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -237,6 +237,7 @@ window.__hgImg = {
           wm.setAttribute("aria-label", "HyperGo");
           wm.innerHTML = '<img src="' + HG_WORDMARK + '" alt="" draggable="false">';
           wm.addEventListener("click", (ev) => {
+            if (ev.ctrlKey || ev.metaKey || ev.shiftKey) { ev.stopPropagation(); return; } /* (2026-12-23) new tab, like any link */
             ev.preventDefault();
             ev.stopPropagation();
             hgDeskGo("/" + (hgIsAr() ? "ar" : "en") + "/home");
@@ -253,7 +254,7 @@ window.__hgImg = {
         nav.className = "hg-dnav";
         nav.addEventListener("click", (ev) => {
           const a = ev.target.closest("a[href]");
-          if (!a) return;
+          if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; /* (2026-12-23) Ctrl / Cmd + click: a new tab, like any link */
           ev.preventDefault();
           hgDeskGo(a.getAttribute("href"));
         });
