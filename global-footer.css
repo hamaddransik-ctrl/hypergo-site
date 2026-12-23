@@ -1,4 +1,4 @@
-/* hg-version 2026-12-23-1802 */
+/* hg-version 2026-12-23-1805 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -995,7 +995,7 @@ html body .scheme-cart-panel #cartItems2 .product-name{font-size:14px!important;
 html body .scheme-cart-panel #cartItems2 .product-price{font-size:13px!important;line-height:18px!important;font-weight:600!important;margin-top:4px;}
 html body .scheme-cart-panel .cart-qty-button{background:#F2ECFF!important;color:#5A29DE!important;}
 html body .scheme-cart-panel .cart-qty-button button{background:transparent!important;color:#5A29DE!important;}
-html body .scheme-cart-panel .cart-qty-button .counter-input{color:#341A76!important;}
+html body .scheme-cart-panel .cart-qty-button .counter-input,html body .scheme-cart-panel .cart-qty-button .counter-input span{color:#341A76!important;} /* the span too (2026-12-23): opened from a shop on phones, Hyperzod paints it white on this light pill, so the number was invisible */
 html body .scheme-cart-panel .v-navigation-drawer__append>.scheme-side-panel__surface{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(27,32,35,.07);}
 html body .scheme-cart-panel .scheme-cart-checkout-action{min-height:54px!important;padding:8px 14px!important;border-radius:14px!important;background:#5A29DE!important;color:#fff!important;box-shadow:0 8px 18px rgba(90,41,222,.2)!important;}
 html body .scheme-cart-panel .scheme-cart-checkout-action :is(.scheme-cart-checkout-summary,.scheme-cart-checkout-label,.v-btn__content){color:#fff!important;}
