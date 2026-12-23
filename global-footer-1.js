@@ -1,4 +1,4 @@
-/* hg-version 2026-12-23-1748 */
+/* hg-version 2026-12-23-1802 */
 /* THEME PICTURES (2026-12-06): the pictures now live in HyperZod's own image storage (uploaded from this repo's
    cat-icons/, occasion-cutouts/, occasion-photos/, campaigns/ folders). app-new.js and web-footer.js look a picture up here
    by its repo path; a path missing here still loads from GitHub Pages. A new or changed picture: upload it in the Theme
@@ -1908,7 +1908,7 @@ window.__hgImg = {
     const ar=hgIsAr();
     const attr=(el,key,value)=>{if(el&&el.getAttribute(key)!==value)el.setAttribute(key,value);};
     const label=(el,en,arabic)=>{if(el&&!el.textContent.trim()&&!el.getAttribute('aria-labelledby'))attr(el,'aria-label',ar?arabic:en);};
-    const publicTitles={'about-us':['About Us','من نحن'],'contact-us':['Contact Us','تواصل معنا'],'privacy-policy':['Privacy Policy','سياسة الخصوصية'],'terms-and-conditions':['Terms and Conditions','الشروط والأحكام']};
+    const publicTitles={'about-us':['About Us','من نحن'],'contact-us':['Contact Us','تواصل معنا'],'privacy-policy':['Privacy Policy','سياسة الخصوصية'],'terms-and-conditions':['Terms and Conditions','الشروط والأحكام'],'faq':['FAQ','الأسئلة الشائعة'],'delivery':['Delivery & Returns','التوصيل والإرجاع']};
     const pageKey=location.pathname.match(/^\/(?:en|ar)\/page\/([^/]+)\/?$/)?.[1];
     const publicHeader=document.querySelector('.scheme-mobile-page-header__title');
     if(publicTitles[pageKey]&&publicHeader&&!publicHeader.textContent.trim())publicHeader.textContent=publicTitles[pageKey][ar?1:0];

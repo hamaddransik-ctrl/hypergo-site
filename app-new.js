@@ -1,4 +1,4 @@
-/* hg-version 2026-12-23-1748 */
+/* hg-version 2026-12-23-1802 */
 /* HYPERGO APP: NEW HOME (rebuild started 2026-10-15)
    Loaded by app-footer.js in the app and, since 2026-10-20, by web-footer.js on the website (phones and desktop; desktop
    gets a wide layout in app-new.css). The computer top bar, the Account page, the bottom nav and the forms are drawn by
@@ -1922,11 +1922,14 @@
 
     /* Open now / Closed */
     const nameEl = hdr.querySelector("h1");
+    /* (2026-12-23) isShut, like the store lists: a store that takes no orders said "Open now" next to Hyperzod's "Not
+       accepting orders" */
     if (nameEl && typeof md.is_open === "boolean") {
-      const txt = md.is_open ? T.open : T.closed;
+      const shut = isShut(md);
+      const txt = shut ? T.closed : T.open;
       let b = nameEl.parentNode.querySelector(":scope > .hgn-open");
       if (!b) { b = document.createElement("span"); nameEl.insertAdjacentElement("afterend", b); }
-      const cls = "hgn-open" + (md.is_open ? "" : " is-closed");
+      const cls = "hgn-open" + (shut ? " is-closed" : "");
       if (b.className !== cls) b.className = cls;
       if (b.textContent !== txt) b.textContent = txt;
     }
@@ -2596,6 +2599,15 @@
      stores whose products matched (each with those products; changed 2026-12-06, was products first). Same two searches Hyperzod's own page makes. If they fail,
      Hyperzod's own results stay. */
   let sres = { key: "", busy: false, list: null, prods: {}, failed: false }, sresSig = "", sresSt = newListState(), sresQ = "";
+  /* (2026-12-23) Back from a store to the results started at the top again: the place is kept when a store is opened and put
+     back when the results are reached with Back. The scroller is the page (computers) or Search's own sheet (phones). */
+  let sresKeep = null;
+  function scrollerOf(el) {
+    for (let e = el && el.parentElement; e && e !== document.body; e = e.parentElement) {
+      if (e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)) return e;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
   function searchQuery() {
     const r = curRoute();
     /* just emptied (2026-10-20): the address keeps the old word for ~450ms until global-footer-2.js takes it out; while the
@@ -2705,10 +2717,12 @@
       return p && p.length ? p : undefined;
     }, true);
     watchProdRows(box);
+    if (sresKeep && sresKeep.key === key && Date.now() - popAt < 5000) { scrollerOf(box).scrollTop = sresKeep.top; sresKeep = null; }
   }
   function onSresClick(e) {
     const act = e.target.closest("[data-act]");
     if (act && listClick(act, sresSt)) { sresSig = ""; renderSearchResults(); return; }
+    sresKeep = { key: sres.key, top: scrollerOf(e.currentTarget).scrollTop };
     onHomeClick(e);
   }
 

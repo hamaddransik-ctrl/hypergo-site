@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2130 */
+/* hg-version 2026-12-23-1802 */
 /* 2026-10-19: every store rule starts with :is(#app,.v-overlay-container) instead of #app (same strength). In the phone app a store tapped on a category page, banner, Featured stores, the cart or a notification opens as a sheet outside #app, under body > .v-overlay-container; rules scoped to #app missed it, so those stores lost the product-row and Recommended-row layout. The website never opens stores as a sheet, so it is unchanged. */
 @keyframes hgspin{to{transform:rotate(360deg)}}
 
@@ -643,15 +643,6 @@ html body #app .scheme-merchant-search-page.scheme-merchant-search-page .product
 html[lang^='ar'] body #app .scheme-merchant-search-page.scheme-merchant-search-page .product-horizontal-cards .pro-card-h-img>.tw-absolute{
     right:auto!important;
     left:4px!important;
-  }
-}
-
-/* v103 — the generated discovery sections previously had mobile-only styling and became raw text on desktop. */
-@media (min-width:960px){
-  html body #app #MultiVendorSearch{
-    background:#FFFFFF!important;
-    color:#1B2023!important;
-    min-width:0!important;
   }
 }
 

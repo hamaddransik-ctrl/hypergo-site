@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-2030 */
+/* hg-version 2026-12-23-1802 */
 /* HYPERGO APP: NEW LAYOUT (rebuild started 2026-10-15). Loaded by app-footer.js in the app.
    Everything is scoped to html.hg-new-app. Colours: brand palette plus colours the old app code already used
    Type is kept light (weights 500-650) for a refined look (2026-10-15).
@@ -1027,7 +1027,9 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
      245px cards); the category tiles fill the row, about 120px each */
   html.hg-new-app :is(#hgn-sland,#hgn-stabs,#hgn-stitle){max-width:none;margin:0;padding-inline:max(var(--hg-gut),calc((100% - var(--hg-page)) / 2));box-sizing:border-box;}
   html.hg-new-app #hgn-sland{padding-block:36px 64px;}
-  html.hg-new-app #MultiVendorSearch #hgn-stitle{margin-top:28px;} /* the rule above would zero it */
+  /* padding, not margin (2026-12-23): the margin pushed the whole purple stage 28px down, a gap under the top bar with the
+     title stuck to the stage's top edge */
+  html.hg-new-app #MultiVendorSearch #hgn-stitle{padding-top:28px;}
   /* Hyperzod's own 1200px box around the search screens (start screen and results) */
   html.hg-new-app #MultiVendorSearch>.v-container{max-width:none;padding-left:0;padding-right:0;}
   /* CATEGORY DIRECTORY on computers: 2 cards per row, 16px apart, 5 shops per row inside, short "coming soon" cards 4 per row */
@@ -1038,7 +1040,8 @@ html.hg-new-app #hgn-sland > .hgn-sl-stores .hgn-page-empty{margin-top:40px;}
   html.hg-new-app #hgn-sland > .hgn-sl-stores{margin:0;}
   /* search results */
   html.hg-new-app #hgn-sres{padding-block:24px 72px;}
-  html.hg-new-app #hgn-sres .hgn-filters{padding:0 0 4px;box-shadow:none;background:none;position:static;}
+  html.hg-new-app #hgn-sres .hgn-tabs{padding-inline:0;} /* (2026-12-23) in line with the filters and cards below */
+  html.hg-new-app #hgn-sres .hgn-filters{padding:12px 0 4px;box-shadow:none;background:none;position:static;}
   /* store lists (search results, Stores near you, Favourites): white cards, two per row */
   html.hg-new-app .hgn-sblist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:16px;padding:0;}
   html.hg-new-app .hgn-sblist .hgn-sb{min-width:0;margin:0;padding:18px 18px 14px;border:0;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 0 #F0EDF5,0 8px 24px -18px rgba(27,32,35,.35);}
@@ -1096,6 +1099,7 @@ html.hg-new-app #hgn-home .hgn-slide.hgn-k1{background:radial-gradient(130% 120%
 html.hg-new-app .hgn-k1::before{content:"";position:absolute;z-index:0;inset-inline-start:-60px;top:-80px;width:220px;height:160px;border-radius:50%;background:rgba(255,255,255,.08);}
 html.hg-new-app .hgn-k1 .hgn-k-h{color:#FFFFFF;line-height:28px;}
 html.hg-new-app .hgn-k1-b{display:inline-block;font-size:46px;line-height:48px;padding-inline-end:6px;
+  padding-block:.1em .2em;margin-block:-.1em -.2em; /* (2026-12-23) the text is painted by its background: letter tails below the line were cut off (Arabic) */
   background:linear-gradient(180deg,#F3FFF1 0%,#ACE4AA 55%,#74C470 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 html.hg-new-app .hgn-k1 .hgn-k-cta{background:linear-gradient(180deg,#FFFFFF,#ECE6FF);box-shadow:inset 0 -2px 0 rgba(54,25,133,.12),0 4px 10px rgba(0,0,0,.25);color:#361985;}
 html.hg-new-app .hgn-k1-pic{align-self:flex-end;height:calc(100% - 14px);aspect-ratio:150/198;margin-inline-end:14px;border-radius:999px 999px 0 0;box-shadow:0 0 0 3px rgba(255,255,255,.18);}
