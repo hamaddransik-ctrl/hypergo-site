@@ -1,4 +1,4 @@
-/* hg-version 2026-10-26-1834 */
+/* hg-version 2026-12-23-1802 */
 (function(){
   const CART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2a1 1 0 0 1 1 .92l1 12A2 2 0 0 1 19 23H5a2 2 0 0 1-2-2.08l1-12A1 1 0 0 1 5 8h2Zm2 0h6V7a3 3 0 0 0-6 0v1Z" fill="#111"/></svg>';
   /* the cart badge reads Hyperzod's live store (2026-10-26: it used to read and parse the whole saved copy in localStorage,
@@ -124,9 +124,14 @@
     if(window.requestAnimationFrame)window.requestAnimationFrame(reset);
     setTimeout(reset,40);
   }
+  /* (2026-12-23) not when Search is reached with Back: the results go back to where the customer was (app-new.js, sresKeep) */
+  let backAt=0;
+  window.addEventListener("popstate",()=>{backAt=Date.now();});
+  document.addEventListener("click",()=>{backAt=0;},true);
   function resetSearchPosition(root){
     if(openedRoot===root)return;
     openedRoot=root;
+    if(Date.now()-backAt<5000)return;
     if(isNativeApp())return;
     const reset=()=>{
       if(window.scrollTo)window.scrollTo(0,0);

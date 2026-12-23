@@ -1,4 +1,4 @@
-/* hg-version 2026-12-06-1300 */
+/* hg-version 2026-12-23-1748 */
 /* NEW DESIGN ON THE WEBSITE (2026-10-20): loads app-new.css and app-new.js, the same new design as the app (Home, Search,
    category pages, store pages, Stores near you), on phones and desktop. The app loads the same two files from app-footer.js.
    html.hg-new-app is set right away, so global-footer-1.js stops drawing the old phone header and Home and the loading
@@ -752,11 +752,11 @@
     en: { a: "Everything Bahrain loves,", b: "all in one place.", sub: "Discover shops from all over Bahrain.", cats: "Shop by category",
       hg: "HyperGo", about: "About Us", contact: "Contact Us", faq: "FAQ", deliv: "Delivery &amp; Returns", legal: "Legal", priv: "Privacy Policy", terms: "Terms And Conditions",
       follow: "Follow us", sellT: "Grow your business with HyperGo.", sellP: "Open your shop online and reach more customers.",
-      join: "Join as a Vendor", copy: "© 2026 HyperGo. All rights reserved." },
+      join: "Join as a Vendor", copy: "© " + new Date().getFullYear() + " HyperGo. All rights reserved." },
     ar: { a: "كل اللي تحبه في البحرين،", b: "في مكان واحد.", sub: "اكتشف محلات من كل أنحاء البحرين.", cats: "تسوّق حسب الفئة",
       hg: "HyperGo", about: "من نحن", contact: "تواصل معنا", faq: "الأسئلة الشائعة", deliv: "التوصيل والإرجاع", legal: "قانوني", priv: "سياسة الخصوصية", terms: "الشروط والأحكام",
       follow: "تابعنا", sellT: "طوّر نشاطك التجاري مع HyperGo.", sellP: "افتح محلك أونلاين ووصل لعملاء أكثر.",
-      join: "انضم كبائع", copy: "© 2026 HyperGo. جميع الحقوق محفوظة." }
+      join: "انضم كبائع", copy: "© " + new Date().getFullYear() + " HyperGo. جميع الحقوق محفوظة." }
   };
   var SERR = '<svg viewBox="0 0 84 300" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M84 0H30L0 30L30 60L0 90L30 120L0 150L30 180L0 210L30 240L0 270L30 300H84Z"/></svg>';
   var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>';
